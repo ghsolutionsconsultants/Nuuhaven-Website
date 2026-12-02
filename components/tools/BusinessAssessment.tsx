@@ -51,9 +51,9 @@ function getOverallScore(answers: Record<string, Answer>) {
 
 function getScoreLabel(score: number) {
   if (score >= 80) return { label: "Strong", color: "#dfff00" };
-  if (score >= 60) return { label: "Developing", color: "#ff9500" };
-  if (score >= 40) return { label: "Needs Work", color: "#ff6b00" };
-  return { label: "Critical Gaps", color: "#ff4444" };
+  if (score >= 60) return { label: "Developing", color: "var(--orange-ink)" };
+  if (score >= 40) return { label: "Needs Work", color: "var(--orange2-ink)" };
+  return { label: "Critical Gaps", color: "var(--red-ink)" };
 }
 
 const CATEGORIES = ["Brand", "Digital", "Documentation", "Marketing", "Strategy"];
@@ -206,7 +206,7 @@ export default function BusinessAssessment() {
                             padding: "1.5rem 1rem", borderRadius: 12, textAlign: "center", cursor: "pointer",
                             background: `${ANSWER_COLORS[ans]}0a`,
                             border: `1px solid ${ANSWER_COLORS[ans]}35`,
-                            color: ANSWER_COLORS[ans],
+                            color: ans === "partial" ? "var(--orange-ink)" : ANSWER_COLORS[ans],
                             transition: "all 0.2s",
                             display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem",
                           }}
@@ -308,12 +308,12 @@ export default function BusinessAssessment() {
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                       {QUESTIONS.filter((q) => answers[q.id] !== "yes").slice(0, 5).map((q) => (
                         <div key={q.id} style={{ display: "flex", alignItems: "flex-start", gap: "0.875rem", padding: "0.875rem 1rem", background: "rgba(var(--ink-rgb),0.02)", borderRadius: 10, border: "1px solid rgba(var(--ink-rgb),0.05)" }}>
-                          <span style={{ color: answers[q.id] === "partial" ? "#ff9500" : "#ff4444", flexShrink: 0, marginTop: "0.1rem", fontSize: "0.8rem" }}>
+                          <span style={{ color: answers[q.id] === "partial" ? "var(--orange-ink)" : "var(--red-ink)", flexShrink: 0, marginTop: "0.1rem", fontSize: "0.8rem" }}>
                             {answers[q.id] === "partial" ? "◑" : "○"}
                           </span>
                           <div style={{ flex: 1 }}>
                             <span style={{ fontSize: "0.78rem", color: "rgba(var(--ink-rgb),0.55)", lineHeight: 1.6 }}>{q.text}</span>
-                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", color: answers[q.id] === "partial" ? "#ff9500" : "#ff4444", marginTop: "0.25rem", letterSpacing: "0.06em" }}>
+                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", color: answers[q.id] === "partial" ? "var(--orange-ink)" : "var(--red-ink)", marginTop: "0.25rem", letterSpacing: "0.06em" }}>
                               {answers[q.id] === "partial" ? "PARTIALLY IN PLACE" : "NOT YET IN PLACE"}
                             </div>
                           </div>

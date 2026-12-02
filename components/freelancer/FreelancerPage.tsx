@@ -429,7 +429,7 @@ export default function FreelancerPage() {
                       </div>
                       <div>
                         <label style={labelStyle}>Expected Rate (optional)</label>
-                        <input type="text" placeholder="e.g. R 500/hr or R 3,000/project" value={form.rate}
+                        <input type="text" placeholder="e.g. R 650/hr or R 5,000/project" value={form.rate}
                           onChange={e => setForm(f => ({ ...f, rate: e.target.value }))} style={inputStyle}
                           onFocus={e => e.currentTarget.style.borderColor = "rgba(var(--accent-rgb),0.45)"}
                           onBlur={e => e.currentTarget.style.borderColor = "rgba(var(--ink-rgb),0.1)"} />

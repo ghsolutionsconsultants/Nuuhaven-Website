@@ -1,4 +1,5 @@
 import React from "react";
+import { product, range, zar } from "@/lib/pricing";
 
 type Answer = "yes" | "partial" | "no";
 
@@ -33,17 +34,17 @@ const CATEGORY_WHY: Record<string, string> = {
 const GAP_RECOMMENDATIONS: Record<string, { fix: string; investment: string; impact: string }> = {
   "logo": {
     fix: "Invest in a professional logo and full visual identity system",
-    investment: "R 2,000 – R 4,000",
+    investment: range("brand-basic"),
     impact: "First impressions determine whether prospects trust you before reading a single word.",
   },
   "brand-guide": {
     fix: "Develop formal brand guidelines documenting your visual standards",
-    investment: "Included in Premium Brand Identity (R 5,000 – R 10,000)",
+    investment: `Included in Premium Brand Identity (${range("brand-premium")})`,
     impact: "Without guidelines, every touchpoint looks slightly different,eroding the consistency that builds recognition.",
   },
   "website": {
     fix: "Build or commission a professional, modern website",
-    investment: "R 2,500 – R 18,000 depending on scope",
+    investment: `${zar(product("essential").min)} – ${zar(product("ecommerce").max)} depending on scope`,
     impact: "Over 70% of B2B buyers visit a company website before making a purchasing decision.",
   },
   "mobile": {
@@ -52,23 +53,23 @@ const GAP_RECOMMENDATIONS: Record<string, { fix: string; investment: string; imp
     impact: "Over 60% of web traffic is mobile. A site that breaks on a phone is worse than no website at all.",
   },
   "social": {
-    fix: "Set up and consistently brand your social media profiles",
-    investment: "R 1,000 – R 2,500",
+    fix: "Brand your social profiles to match, and keep LinkedIn active with a page management retainer",
+    investment: `Profile branding comes with the Brand Identity Pack · LinkedIn management ${range("linkedin")}`,
     impact: "Unbranded social profiles look like placeholder accounts. They miss every credibility signal.",
   },
   "profile": {
     fix: "Create a professional company profile or capability statement",
-    investment: "R 1,500 – R 6,000",
+    investment: `${zar(product("profile-std").min)} – ${zar(product("profile-prem").max)}`,
     impact: "Without a company profile, you cannot respond professionally to RFPs, tender opportunities, or referral introductions.",
   },
   "proposals": {
     fix: "Develop professional proposal and pitch templates",
-    investment: "R 1,500 – R 4,000",
+    investment: range("proposal"),
     impact: "A poorly formatted proposal undermines even the strongest offering. Professional proposals win significantly more business.",
   },
   "marketing": {
     fix: "Create a core set of consistent marketing materials",
-    investment: "R 1,500 – R 4,000",
+    investment: range("marketing"),
     impact: "Inconsistent collateral makes your business look fragmented. Professionally designed materials extend your brand into every interaction.",
   },
   "email": {
@@ -78,7 +79,7 @@ const GAP_RECOMMENDATIONS: Record<string, { fix: string; investment: string; imp
   },
   "positioning": {
     fix: "Define and document your brand messaging and market positioning",
-    investment: "R 2,000 – R 8,000 (Strategic Advisory)",
+    investment: `${range("advisory")} (Strategic Advisory)`,
     impact: "Unclear positioning means your message doesn't resonate with the right clients,and you attract the wrong ones.",
   },
 };

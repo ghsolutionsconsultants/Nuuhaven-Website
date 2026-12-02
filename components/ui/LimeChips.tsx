@@ -55,7 +55,7 @@ export default function LimeChips() {
       }
       document.querySelectorAll<HTMLElement>("body *").forEach((el) => {
         if (el.classList.contains("lime-band") || el.classList.contains("lime-fill") || el.classList.contains("lime-chip")) return;
-        if (el.closest("[data-hero-text].on-eclipse, svg")) return;
+        if (el.closest("[data-hero-text].on-eclipse, svg, [data-festive-fx]")) return;
         if (!Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent?.trim())) return;
         if (!limeColor(el)) return;
         if (backgroundLuma(el.parentElement) < 90) return;
@@ -82,7 +82,12 @@ export default function LimeChips() {
     const queue = () => { if (!frame) frame = window.setTimeout(scan, 60); };
 
     queue();
-    const content = new MutationObserver(queue);
+    // Festive effects (snow, sleigh sparkles, Santa) change the DOM constantly
+    // and never carry lime text, so their churn doesn't trigger a rescan.
+    const content = new MutationObserver((recs) => {
+      if (recs.every((r) => (r.target as Element).closest?.("[data-festive-fx]"))) return;
+      queue();
+    });
     content.observe(document.body, { subtree: true, childList: true });
     const theme = new MutationObserver(queue);
     theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] });

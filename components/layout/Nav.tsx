@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { LIGHT_MODE_ENABLED } from "@/lib/theme";
 
 const leftLinks = [
   { href: "/", label: "Home" },
@@ -60,6 +61,7 @@ export default function Nav() {
           {/* Logo, left, fades in after hero logo scrolls away */}
           <Link href="/" data-cursor="HOME" className="flex items-center flex-shrink-0">
             <motion.div
+              className="festive-hat"
               animate={{ opacity: logoOpacity }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
@@ -92,7 +94,7 @@ export default function Nav() {
 
           {/* Theme toggle + CTA */}
           <div className="flex items-center gap-3 flex-shrink-0">
-            <ThemeToggle />
+            {LIGHT_MODE_ENABLED && <ThemeToggle />}
             <Link
               href="/contact"
               data-cursor="OPEN"
@@ -107,7 +109,7 @@ export default function Nav() {
         {/* Mobile: logo left, hamburger right */}
         <div className="flex md:hidden items-center justify-between h-full">
           <Link href="/" data-cursor="HOME">
-            <motion.div animate={{ opacity: logoOpacity }} transition={{ duration: 0.4 }}>
+            <motion.div className="festive-hat" animate={{ opacity: logoOpacity }} transition={{ duration: 0.4 }}>
               <Image
                 src="/images/brand/logo-transparent.png"
                 alt="Nuuhaven"
@@ -120,7 +122,7 @@ export default function Nav() {
             </motion.div>
           </Link>
           <div className="flex items-center gap-2">
-          <ThemeToggle size={34} />
+          {LIGHT_MODE_ENABLED && <ThemeToggle size={34} />}
           <button
             className="flex flex-col gap-1.5 p-2"
             onClick={() => setOpen((o) => !o)}

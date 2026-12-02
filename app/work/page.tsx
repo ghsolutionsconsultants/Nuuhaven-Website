@@ -9,6 +9,84 @@ import { getLenis } from "@/components/layout/LenisProvider";
 // ── Client data ───────────────────────────────────────────────────────────────
 const CLIENTS = [
   {
+    id: "consoledealers",
+    name: "Console Dealers",
+    code: "CDL-010",
+    industry: "Gaming & Marketplaces",
+    status: "Ongoing",
+    statusColor: "#dfff00",
+    phase: "Build",
+    statusLabel: "In build · demo live",
+    progress: 70,
+    startDate: "Nov 2026",
+    endDate: "Ongoing",
+    lastUpdate: "Dec 2026",
+    nextMilestone: "Seller accounts & payments",
+    health: "green",
+    url: "https://ghsolutionsconsultants.github.io/consoledealers/",
+    accent: "#ff7a14",
+    tagline: "A South African gaming marketplace: find it, verify it, game on.",
+    about: "Console Dealers is a marketplace where South African gamers buy, sell, repair and trade consoles, games and accessories. It is a Nuuhaven venture: we designed it, built it and run it.",
+    challenge: "Buying a second-hand console means sifting through classifieds, WhatsApp groups and strangers. Console Dealers had to make every listing trustworthy at a glance and feel like it was made by gamers, for gamers.",
+    services: ["Brand Identity & Mascot","Marketplace Platform","Condition Grades & Trust Tags","Repairs & Trade-In Services","Animated Companion Character","Mobile-First Product Design"],
+    outcomes: ["A check tag and condition grade on every listing","Model-aware search and filters for every platform","A roaming mascot, CJ, who guides and reacts to shoppers","A full brand world: logo, keyart, crew and film"],
+    colors: ["#050507","#ff7a14","#3ddc97"],
+    colorNames: ["Ink","Ember","Trust Green"],
+    ganttStart: 10,
+    ganttEnd: 12,
+    isOngoing: true,
+    timeline: [
+      { label: "Product brief", done: true, date: "Nov 2026" },
+      { label: "Brand & mascot", done: true, date: "Nov 2026" },
+      { label: "Marketplace demo", done: true, date: "Nov 2026" },
+      { label: "Accounts & payments", done: false, date: "Dec 2026" },
+      { label: "Public launch", done: false, date: "2027" },
+    ],
+    activity: [
+      { text: "Brand film and 4K keyart shipped", time: "Dec 2026", type: "delivery" },
+      { text: "Marketplace demo went live", time: "Nov 2026", type: "milestone" },
+    ],
+  },
+  {
+    id: "zante",
+    name: "Zante Beauty",
+    code: "ZAN-009",
+    industry: "Beauty & E-Commerce",
+    status: "Ongoing",
+    statusColor: "#dfff00",
+    phase: "Retainer",
+    progress: 100,
+    startDate: "Nov 2026",
+    endDate: "Ongoing",
+    lastUpdate: "Dec 2026",
+    nextMilestone: "Final logo direction",
+    health: "green",
+    url: "https://zantebeauty.co.za",
+    accent: "#d9558f",
+    tagline: "An online hair store that explains, counts down and sells, in seasonal drops.",
+    about: "Zante Beauty sells kinky straight Half Wigs and U-Part Wigs in 100% virgin human hair, released in seasonal drops and delivered across South Africa.",
+    challenge: "Two wig types that customers often mix up, sold in limited drops with order deadlines. The store had to explain the difference in seconds, turn a countdown into orders and take payment on a phone.",
+    services: ["E-Commerce Website","Brand Identity (7 logo directions)","Card Payments & Checkout","Seasonal Drop Countdown","Hair Guide & Comparison","Link Previews & SEO"],
+    outcomes: ["Half Wig vs U-Part explained with tap-to-compare photos","Drop countdown that drives order deadlines","Card payments and WhatsApp order receipts","Light and dark mode, built mobile first"],
+    colors: ["#2b1433","#d9558f","#f6b8cf"],
+    colorNames: ["Plum","Zante Pink","Petal"],
+    ganttStart: 10,
+    ganttEnd: 12,
+    isOngoing: true,
+    timeline: [
+      { label: "Discovery", done: true, date: "Nov 2026" },
+      { label: "Store build", done: true, date: "Nov 2026" },
+      { label: "Payments", done: true, date: "Nov 2026" },
+      { label: "Revision 2", done: true, date: "Nov 2026" },
+      { label: "Brand identity", done: false, date: "Dec 2026" },
+    ],
+    activity: [
+      { text: "Year End Drop campaign live", time: "Dec 2026", type: "milestone" },
+      { text: "Logo concepts, round 2 presented", time: "Nov 2026", type: "review" },
+      { text: "Card payments switched on", time: "Nov 2026", type: "delivery" },
+    ],
+  },
+  {
     id: "nucleus",
     name: "Nucleus Systems",
     code: "NUC-001",
@@ -32,7 +110,7 @@ const CLIENTS = [
     colors: ["#0b50c8","#f4801e","#0a192f"],
     colorNames: ["Trust Blue","Signal Orange","Deep Navy"],
     ganttStart: 0,  // Jan 2026
-    ganttEnd: 11,
+    ganttEnd: 12,
     isOngoing: true,
     timeline: [
       { label: "Discovery", done: true, date: "Mar 2024" },
@@ -71,7 +149,7 @@ const CLIENTS = [
     colors: ["#e8001c","#f00892","#020408"],
     colorNames: ["Cinema Red","Neon Pink","Midnight"],
     ganttStart: 5,  // Jun 2026
-    ganttEnd: 11,
+    ganttEnd: 12,
     isOngoing: true,
     timeline: [
       { label: "Discovery", done: true, date: "Jun 2026" },
@@ -110,7 +188,7 @@ const CLIENTS = [
     colors: ["#a78bfa","#c4b5fd","#05051a"],
     colorNames: ["Violet","Lavender","Night Indigo"],
     ganttStart: 2,  // Mar 2026
-    ganttEnd: 11,
+    ganttEnd: 12,
     isOngoing: true,
     timeline: [
       { label: "Discovery", done: true, date: "Mar 2026" },
@@ -149,7 +227,7 @@ const CLIENTS = [
     colors: ["#c9a84c","#fef8e8","var(--surface-2)"],
     colorNames: ["Champagne Gold","Ivory","Charcoal"],
     ganttStart: 4,  // May 2026
-    ganttEnd: 11,
+    ganttEnd: 12,
     isOngoing: true,
     timeline: [
       { label: "Discovery", done: true, date: "May 2026" },
@@ -188,7 +266,7 @@ const CLIENTS = [
     colors: ["#f2ff00","#0c0c0d","#f4f4f2"],
     colorNames: ["Volt Yellow","Pitch Black","Chalk"],
     ganttStart: 7,
-    ganttEnd: 11,
+    ganttEnd: 12,
     isOngoing: true,
     timeline: [
       { label: "Discovery", done: true, date: "Aug 2026" },
@@ -225,7 +303,7 @@ const CLIENTS = [
     colors: ["#31310f","#c69036","#fdfaf5"],
     colorNames: ["Deep Olive","Gold","Cream"],
     ganttStart: 8,
-    ganttEnd: 11,
+    ganttEnd: 12,
     isOngoing: true,
     timeline: [
       { label: "Discovery", done: true, date: "Sep 2026" },
@@ -262,7 +340,7 @@ const CLIENTS = [
     colors: ["#0e2143","#0b50c8","#f4801e"],
     colorNames: ["Midnight Navy","Trust Blue","Signal Orange"],
     ganttStart: 9,
-    ganttEnd: 11,
+    ganttEnd: 12,
     isOngoing: true,
     timeline: [
       { label: "Discovery", done: true, date: "Oct 2026" },
@@ -299,7 +377,7 @@ const CLIENTS = [
     colors: ["#0e2b4a","#bc5012","#f2f0ec"],
     colorNames: ["Deep Navy","Rust","Stone"],
     ganttStart: 9,
-    ganttEnd: 11,
+    ganttEnd: 12,
     isOngoing: true,
     timeline: [
       { label: "Discovery", done: true, date: "Oct 2026" },
@@ -548,9 +626,9 @@ function CaseStudy({ c, list, onOpen, onClose, isMobile }: { c: Client; list: Cl
 }
 
 // ── Command Centre dashboard ──
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const GANTT_SPAN = MONTHS.length;
-const monthIndex = (t: string) => { const [m, y] = t.split(" "); return (+y) * 12 + MONTHS.concat(["Dec"]).indexOf(m); };
+const monthIndex = (t: string) => { const [m, y] = t.split(" "); return (+y) * 12 + MONTHS.indexOf(m); };
 const SERVICE_GROUPS: [string, RegExp][] = [
   ["Websites", /website|platform|hub/i],
   ["Brand identity", /brand/i],
@@ -584,18 +662,25 @@ function Panel({ title, right, children, style }: { title: string; right?: React
 
 function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isMobile: boolean }) {
   const industries = new Set(CLIENTS.map(c => c.industry)).size;
-  const retainers = CLIENTS.filter(c => c.isOngoing).length;
+  const retainers = CLIENTS.filter(c => c.isOngoing && c.phase === "Retainer").length;
   const launched2026 = CLIENTS.filter(c => /2026/.test(c.startDate)).length;
   const kpis = [
     { v: CLIENTS.length, l: "Live projects", sub: "All sites online", pct: 100 },
     { v: retainers, l: "On retainer", sub: `${Math.round((retainers / CLIENTS.length) * 100)}% of clients`, pct: (retainers / CLIENTS.length) * 100 },
     { v: industries, l: "Industries", sub: "Across SA & beyond", pct: (industries / CLIENTS.length) * 100 },
-    { v: launched2026, l: "Shipped in 2026", sub: "Jan → Nov", pct: (launched2026 / CLIENTS.length) * 100 },
+    { v: launched2026, l: "Shipped in 2026", sub: "Jan → Dec", pct: (launched2026 / CLIENTS.length) * 100 },
   ];
   const feed = CLIENTS.flatMap(c => c.activity.map(a => ({ ...a, id: c.id, name: c.name, accent: c.accent })))
     .sort((a, b) => monthIndex(b.time) - monthIndex(a.time)).slice(0, 7);
   const services = SERVICE_GROUPS.map(([label, re]) => ({ label, n: CLIENTS.filter(c => c.services.some(s => re.test(s))).length }));
   const labelW = isMobile ? 96 : 170;
+  // Where "today" falls on the 2026 timeline (worked out in the browser).
+  const [today, setToday] = useState(GANTT_SPAN);
+  useEffect(() => {
+    const d = new Date();
+    const pos = d.getFullYear() > 2026 ? GANTT_SPAN : d.getMonth() + (d.getDate() - 0.5) / new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    setToday(Math.min(GANTT_SPAN, Math.max(0, pos)));
+  }, []);
 
   return (
     <div style={{ display: "grid", gap: 12 }}>
@@ -647,10 +732,11 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
               ))}
             </div>
             {/* today marker */}
-            <div aria-hidden style={{ position: "absolute", top: -6, bottom: 0, right: 0, width: 2, borderRadius: 2, background: "var(--accent)", boxShadow: "0 0 12px rgba(var(--accent-rgb),0.55)" }} />
+            <div aria-hidden style={{ position: "absolute", top: -6, bottom: 0, left: `calc(${labelW}px + (100% - ${labelW}px) * ${(today / GANTT_SPAN).toFixed(4)} - 1px)`, width: 2, borderRadius: 2, background: "var(--accent)", boxShadow: "0 0 12px rgba(var(--accent-rgb),0.55)" }} />
             {CLIENTS.map((c, i) => {
               const left = (c.ganttStart / GANTT_SPAN) * 100;
-              const width = Math.max(((c.ganttEnd - c.ganttStart) / GANTT_SPAN) * 100, 100 / GANTT_SPAN);
+              const end = c.isOngoing ? Math.min(c.ganttEnd, today) : c.ganttEnd;
+              const width = Math.max(((end - c.ganttStart) / GANTT_SPAN) * 100, 100 / GANTT_SPAN / 3);
               return (
                 <button key={c.id} onClick={() => onOpen(c.id)} className="gantt-row"
                   style={{ position: "relative", display: "grid", gridTemplateColumns: `${labelW}px 1fr`, alignItems: "center", background: "none", border: "none", borderTop: i ? "1px solid rgba(var(--ink-rgb),0.05)" : "none", padding: "0 0 0 4px", cursor: "pointer", color: "var(--text)", textAlign: "left", borderRadius: 6 }}>
@@ -724,7 +810,7 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
 // ── Per-project status strip (case study) ──
 function ProjectStatus({ c, isMobile }: { c: Client; isMobile: boolean }) {
   const cells = [
-    { l: "Status", v: c.isOngoing ? "Retainer · ongoing" : "Live", dot: true },
+    { l: "Status", v: c.statusLabel ?? (c.isOngoing ? "Retainer · ongoing" : "Live"), dot: true },
     { l: "Started", v: c.startDate },
     { l: "Project code", v: c.code },
     { l: "Next milestone", v: c.nextMilestone },

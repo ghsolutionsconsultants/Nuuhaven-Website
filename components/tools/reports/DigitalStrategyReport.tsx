@@ -81,7 +81,7 @@ const PACKAGE_INSIGHTS: Record<string, { headline: string; context: string; prio
   "Foundation Package": {
     headline: "Start right. First impressions are permanent.",
     context: "At this stage, every touchpoint your business makes is either building or eroding trust. Without a professional brand, website, and company profile, opportunities slip away before a conversation even starts. The Foundation Package gives you everything you need to show up credibly from day one.",
-    priority: ["Brand identity first,it informs everything else.", "Website second,your digital home base.", "Company profile third,for B2B credibility.", "Social media setup,amplify what's in place."],
+    priority: ["Brand identity first,it informs everything else.", "Website second,your digital home base.", "Company profile third,for B2B credibility.", "LinkedIn presence next,amplify what's in place."],
   },
   "Growth Package": {
     headline: "Your business has momentum,your presentation must match it.",

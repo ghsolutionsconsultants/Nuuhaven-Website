@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { fromPrice, group, product } from "@/lib/pricing";
 
 const nodes = [
   {
@@ -16,7 +17,7 @@ const nodes = [
     deliverables: ["Custom design", "Mobile-optimised", "Fast loading", "SEO-ready", "Contact forms", "CMS integration"],
     bestFor: "Any business that needs to be found and trusted online",
     timeline: "2–4 weeks",
-    price: "From R2,500",
+    price: fromPrice("essential"),
   },
   {
     id: "brand",
@@ -29,7 +30,7 @@ const nodes = [
     deliverables: ["Logo design", "Colour system", "Typography", "Brand guidelines", "Icon set", "Brand stationery"],
     bestFor: "New businesses or businesses ready to professionalise their image",
     timeline: "1–2 weeks",
-    price: "From R2,000",
+    price: fromPrice("brand-basic"),
   },
   {
     id: "profile",
@@ -42,20 +43,20 @@ const nodes = [
     deliverables: ["8–24 page document", "Custom design", "Print & digital ready", "Services breakdown", "Team section", "Portfolio pages"],
     bestFor: "B2B businesses, tenders, corporate clients, and investor conversations",
     timeline: "5–10 days",
-    price: "From R1,500",
+    price: fromPrice("profile-std"),
   },
   {
     id: "social",
-    label: "Social Media",
+    label: "LinkedIn",
     angle: 154,
     icon: "◐",
-    tagline: "Presence on every platform",
-    desc: "Professionally set up and branded social profiles across LinkedIn, Facebook, Instagram, and more, so every touchpoint your clients reach tells the same credible story.",
-    whyItMatters: "Potential clients check social media before calling. Inconsistent or empty profiles kill deals before they start.",
-    deliverables: ["Profile setup", "Cover images", "Bio copywriting", "Branded templates", "Content calendar", "Platform strategy"],
-    bestFor: "Businesses entering the market or cleaning up their digital footprint",
-    timeline: "3–7 days",
-    price: "From R1,000",
+    tagline: "A company page that works for you",
+    desc: "Monthly LinkedIn page management: we plan, write, design and post on-brand content, so decision-makers who look you up see an active, credible business.",
+    whyItMatters: "B2B buyers check LinkedIn before they call. An empty or dormant company page quietly kills deals before they start.",
+    deliverables: ["Page optimisation", "Content calendar", "Branded post designs", "Copywriting", "Scheduling & posting", "Monthly performance report"],
+    bestFor: "B2B businesses that sell to corporates, government and professionals",
+    timeline: "Monthly retainer",
+    price: `From R${group(product("linkedin").min)}/mo`,
   },
   {
     id: "marketing",
@@ -68,7 +69,7 @@ const nodes = [
     deliverables: ["Flyers & brochures", "Social graphics", "Email headers", "Event banners", "Digital ads", "Print-ready files"],
     bestFor: "Businesses running campaigns, attending events, or scaling their outreach",
     timeline: "3–7 days per batch",
-    price: "From R1,500",
+    price: fromPrice("marketing"),
   },
   {
     id: "sales",
@@ -81,7 +82,7 @@ const nodes = [
     deliverables: ["Proposal templates", "Pitch decks", "Quote documents", "Capability statements", "Case study layouts", "Presentation kits"],
     bestFor: "B2B businesses, consultants, agencies, and service providers",
     timeline: "5–10 days",
-    price: "From R1,000",
+    price: fromPrice("docs"),
   },
   {
     id: "strategy",
@@ -94,7 +95,7 @@ const nodes = [
     deliverables: ["Positioning workshop", "Growth roadmap", "Competitor analysis", "Brand strategy", "Communication framework", "Quarterly priorities"],
     bestFor: "Founders and leaders who want to move faster with less waste",
     timeline: "1–3 sessions",
-    price: "From R2,000",
+    price: fromPrice("advisory"),
   },
 ];
 

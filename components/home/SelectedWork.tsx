@@ -8,6 +8,28 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 
 const projects = [
   {
+    id: "consoledealers",
+    name: "Console Dealers",
+    industry: "Gaming Marketplace",
+    status: "In Build",
+    statusColor: "#ff7a14",
+    services: ["Marketplace Platform", "Brand & Mascot", "Trust Tags", "Brand Film"],
+    url: "https://ghsolutionsconsultants.github.io/consoledealers/",
+    accent: "#ff7a14",
+    outcome: "A South African gaming marketplace with trust tags on every listing and a mascot who roams the site.",
+  },
+  {
+    id: "zante",
+    name: "Zante Beauty",
+    industry: "Beauty & E-Commerce",
+    status: "Active Retainer",
+    statusColor: "#dfff00",
+    services: ["Online Store", "Card Payments", "Drop Countdown", "Brand Identity"],
+    url: "https://zantebeauty.co.za",
+    accent: "#d9558f",
+    outcome: "An online hair store that explains, counts down and sells in seasonal drops.",
+  },
+  {
     id: "nucleus",
     name: "Nucleus Systems",
     industry: "Technology & Digital Solutions",

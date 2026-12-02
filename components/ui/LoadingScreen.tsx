@@ -46,11 +46,18 @@ export default function LoadingScreen() {
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const doneRef = useRef(false);
 
+  // Lets the festive layer wait for the intro before the sleigh flies in.
+  const announce = () => {
+    (window as unknown as { __nuuIntroDone?: boolean }).__nuuIntroDone = true;
+    window.dispatchEvent(new Event("nuu:intro-done"));
+  };
+
   const finish = () => {
     if (doneRef.current) return;
     doneRef.current = true;
     timersRef.current.forEach(clearTimeout);
     setPhase("done");
+    window.setTimeout(announce, 900);
   };
 
   useEffect(() => {
@@ -59,6 +66,7 @@ export default function LoadingScreen() {
     const TWENTY_FOUR_H = 24 * 60 * 60 * 1000;
     if (Date.now() - last < TWENTY_FOUR_H) {
       setPhase("done");
+      announce();
       return;
     }
     localStorage.setItem(KEY, String(Date.now()));

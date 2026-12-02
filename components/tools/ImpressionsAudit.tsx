@@ -92,6 +92,9 @@ const GAPS: Record<string, { title: string; gap: string; fix: string }> = {
   },
 };
 
+// Text versions of the score colours that stay readable on the light theme.
+const INK: Record<string, string> = { "#ff9500": "var(--orange-ink)", "#ff6b00": "var(--orange2-ink)", "#ff4444": "var(--red-ink)" };
+
 function getLabel(score: number) {
   if (score >= 85) return { text: "Outstanding", color: "var(--accent)", sub: "Your business makes an exceptional first impression. You're competing at the highest level." };
   if (score >= 65) return { text: "Developing", color: "#ff9500", sub: "Solid foundation, but visible gaps are costing you deals right now." };
@@ -332,12 +335,12 @@ export default function ImpressionsAudit() {
                     initial={{ scale: 0.5, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
-                    style={{ fontFamily: "var(--font-geist-mono)", fontSize: "clamp(5rem,14vw,8rem)", fontWeight: 900, color: label.color, lineHeight: 1, marginBottom: "0.25rem" }}
+                    style={{ fontFamily: "var(--font-geist-mono)", fontSize: "clamp(5rem,14vw,8rem)", fontWeight: 900, color: INK[label.color] ?? label.color, lineHeight: 1, marginBottom: "0.25rem" }}
                   >
                     {pct}
                   </motion.div>
                   <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.12em", color: "rgba(var(--ink-rgb),0.25)", marginBottom: "1.25rem" }}>out of 100</div>
-                  <div style={{ fontSize: "1.75rem", fontWeight: 800, color: label.color, marginBottom: "1rem", letterSpacing: "-0.02em" }}>{label.text}</div>
+                  <div style={{ fontSize: "1.75rem", fontWeight: 800, color: INK[label.color] ?? label.color, marginBottom: "1rem", letterSpacing: "-0.02em" }}>{label.text}</div>
                   <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.8, maxWidth: "34rem", margin: "0 auto" }}>{label.sub}</p>
                 </div>
 

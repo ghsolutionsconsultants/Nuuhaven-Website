@@ -7,27 +7,29 @@ import ToolContactForm from "@/components/tools/ToolContactForm";
 import ReportModal from "@/components/tools/ReportModal";
 import DigitalStrategyReport from "@/components/tools/reports/DigitalStrategyReport";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { range } from "@/lib/pricing";
 
+// Ranges come from the site-wide price list (lib/pricing.ts).
 const SERVICE_COSTS: Record<string, string> = {
-  "Brand Identity (Logo + Colours + Typography)": "R 2,000 – R 4,000",
-  "Multi-Page Corporate Website": "R 5,000 – R 8,000",
-  "Company Profile (8–12 pages)": "R 1,500 – R 3,000",
-  "Social Media Setup (3 platforms)": "R 1,000 – R 2,500",
-  "Website Redesign & Upgrade": "R 3,500 – R 7,000",
-  "Brand Identity Refresh & Guidelines": "R 3,000 – R 6,000",
-  "Premium Brand Identity": "R 5,000 – R 10,000",
-  "Premium Company Profile (16–24 pages)": "R 3,000 – R 6,000",
-  "Marketing Assets Pack": "R 1,500 – R 4,000",
-  "Business Documentation Templates": "R 1,000 – R 2,500",
-  "Professional Multi-Page Website": "R 5,000 – R 8,000",
-  "Strategic Advisory & Commercial Roadmap": "R 2,000 – R 8,000",
-  "Enterprise Website (10+ pages)": "R 10,000 – R 20,000",
-  "E-Commerce Website (Online Store)": "R 5,000 – R 18,000",
-  "Monthly Retainer Support": "R 1,000 – R 3,000/mo",
-  "Strategic Advisory Session": "R 2,000 – R 4,000",
-  "Business Positioning Assessment": "Complimentary",
+  "Brand Identity (Logo + Colours + Typography)": range("brand-basic"),
+  "Essential Website": range("essential"),
+  "Multi-Page Corporate Website": range("multi"),
+  "Company Profile (8–12 pages)": range("profile-std"),
+  "Website Redesign & Upgrade": range("redesign"),
+  "Brand Identity Refresh & Guidelines": range("brand-refresh"),
+  "Premium Brand Identity": range("brand-premium"),
+  "Premium Company Profile (16–24 pages)": range("profile-prem"),
+  "Marketing Assets Pack": range("marketing"),
+  "Business Documentation Templates": range("docs"),
+  "Professional Multi-Page Website": range("multi"),
+  "Strategic Advisory & Commercial Roadmap": range("advisory"),
+  "Enterprise Website (10+ pages)": range("enterprise"),
+  "E-Commerce Website (Online Store)": range("ecommerce"),
+  "Monthly Retainer Support": range("retainer"),
+  "Strategic Advisory Session": range("advisory-session"),
+  "Business Positioning Assessment": "Included with every project",
   "Custom Deliverable Mix": "Scoped per project",
-  "Ongoing Support": "R 1,000 – R 3,000/mo",
+  "Ongoing Support": range("retainer"),
 };
 
 interface Question {
@@ -158,12 +160,12 @@ function getRecommendation(answers: Answers) {
         ? "Everything you need to launch professionally — brand identity, an e-commerce store to sell directly online, and core documentation that makes you look established from day one."
         : "Everything you need to launch professionally — brand identity, website, and core documentation that makes you look established from day one.",
       services: isConsumer
-        ? ["Brand Identity (Logo + Colours + Typography)", "E-Commerce Website (Online Store)", "Company Profile (8–12 pages)", "Social Media Setup (3 platforms)"]
-        : ["Brand Identity (Logo + Colours + Typography)", "Multi-Page Corporate Website", "Company Profile (8–12 pages)", "Social Media Setup (3 platforms)"],
+        ? ["Brand Identity (Logo + Colours + Typography)", "E-Commerce Website (Online Store)", "Company Profile (8–12 pages)"]
+        : ["Brand Identity (Logo + Colours + Typography)", "Essential Website", "Company Profile (8–12 pages)"],
       why: isConsumer
         ? "You're starting fresh and you sell to consumers — an e-commerce store lets you generate revenue online from day one, paired with a brand that earns instant trust."
         : "You're starting fresh and every touchpoint matters. The Foundation Package sets a professional baseline that gets you taken seriously — immediately.",
-      estimatorParams: isConsumer ? "brand-basic,ecommerce,profile-std,social" : "brand-basic,multi,profile-std,social",
+      estimatorParams: isConsumer ? "brand-basic,ecommerce,profile-std" : "brand-basic,essential,profile-std",
     };
   }
   if (stage === "growing" || outcome === "credibility") {

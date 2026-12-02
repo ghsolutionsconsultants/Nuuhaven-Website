@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
 import Link from "next/link";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { CAMPAIGN, isCampaignLive } from "@/lib/festive";
 
 const SERVICES = [
   { icon: "◎", label: "Website Development" },
@@ -12,6 +13,7 @@ const SERVICES = [
   { icon: "◳", label: "Company Profile" },
   { icon: "◐", label: "Marketing Assets" },
   { icon: "◑", label: "Strategic Marketing" },
+  { icon: "◍", label: "LinkedIn Page Management" },
   { icon: "◉", label: "Retainer Support" },
   { icon: "◆", label: "Strategic Advisory" },
   { icon: "◳", label: "Proposal Development" },
@@ -19,8 +21,8 @@ const SERVICES = [
 ];
 
 const BUDGETS = [
-  "Under R 5,000",
-  "R 5,000 – R 15,000",
+  "R 3,500 – R 7,500",
+  "R 7,500 – R 15,000",
   "R 15,000 – R 30,000",
   "R 30,000 – R 60,000",
   "R 60,000+",
@@ -42,6 +44,15 @@ export default function ContactPage() {
     service: "", budget: "", timeline: "", message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  // Arriving from the festive offer (/contact?offer=...) tags the enquiry.
+  const [offer, setOffer] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    if (q.get("offer") === CAMPAIGN.id && isCampaignLive()) {
+      setOffer(true);
+      setForm((f) => (f.message ? f : { ...f, message: `I'd like to claim the ${CAMPAIGN.name} offer (10% off, plus free hosting and a domain for a year). ` }));
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,9 +63,10 @@ export default function ContactPage() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: "New Contact Enquiry — Nuuhaven Website",
+          subject: offer ? `🎁 ${CAMPAIGN.name} enquiry — Nuuhaven Website` : "New Contact Enquiry — Nuuhaven Website",
           from_name: "Nuuhaven Website",
           type: "contact",
+          campaign: offer ? CAMPAIGN.name : "",
           ...form,
         }),
       });
@@ -219,6 +231,16 @@ export default function ContactPage() {
                     onSubmit={handleSubmit}
                     style={{ display: "flex", flexDirection: "column", gap: "2rem", background: "var(--bg-card)", padding: "2.5rem", borderRadius: 20, border: "1px solid rgba(var(--ink-rgb),0.09)" }}
                   >
+                    {offer && (
+                      <div className="festive-quote" style={{ display: "flex", alignItems: "center", gap: "0.9rem", padding: "0.9rem 1rem", borderRadius: 12, border: "1px solid rgba(214,40,57,0.35)", background: "linear-gradient(135deg, rgba(214,40,57,0.12), rgba(22,120,74,0.10))" }}>
+                        <span aria-hidden style={{ fontSize: "1.4rem" }}>🎁</span>
+                        <span style={{ flex: 1, minWidth: 0, fontSize: "0.8rem", lineHeight: 1.5, color: "var(--text)" }}>
+                          <strong>{CAMPAIGN.name} offer applied.</strong> 10% off, plus free hosting and a domain for a year. Ends {CAMPAIGN.endsLabel}.
+                        </span>
+                        <button type="button" onClick={() => setOffer(false)} aria-label="Remove offer" style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(var(--ink-rgb),0.5)", fontSize: "0.8rem" }}>✕</button>
+                      </div>
+                    )}
+
                     {/* Personal details */}
                     <div>
                       <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>

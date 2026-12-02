@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { pageMeta } from "@/lib/seo";
+import { LIGHT_MODE_ENABLED } from "@/lib/theme";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import LenisProvider from "@/components/layout/LenisProvider";
@@ -11,6 +13,7 @@ import LoadingScreen from "@/components/ui/LoadingScreen";
 import FloatingActions from "@/components/ui/FloatingActions";
 import LimeChips from "@/components/ui/LimeChips";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import FestiveLayer from "@/components/festive/FestiveLayer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,9 +25,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
+const HOME = pageMeta({
+  path: "/",
   title: "Nuuhaven | Your Digital Haven For Business",
-  description: "Nuuhaven helps South African businesses establish professional brand identities, websites, company profiles, and marketing assets. 10+ clients, 98% satisfaction. Based in Johannesburg.",
+  description: "Nuuhaven helps South African businesses establish professional brand identities, websites, company profiles and marketing assets. Websites from R3,500. 10 live client projects. Based in Johannesburg.",
+  shareTitle: "Nuuhaven: brands and websites that make your business look established",
+  shareDescription: "Brand identity, websites, company profiles and marketing for South African businesses. Websites from R3,500. See 10 live client projects.",
+  image: "home",
+  imageAlt: "Nuuhaven: your digital haven for business",
   keywords: [
     "brand development South Africa",
     "website design Johannesburg",
@@ -37,23 +45,13 @@ export const metadata: Metadata = {
     "digital presence",
     "Nuuhaven",
   ],
+});
+
+export const metadata: Metadata = {
+  ...HOME,
   authors: [{ name: "Nuuhaven" }],
   creator: "Nuuhaven",
   metadataBase: new URL("https://nuuhaven.com"),
-  alternates: { canonical: "https://nuuhaven.com" },
-  openGraph: {
-    title: "Nuuhaven | Your Digital Haven For Business",
-    description: "10+ South African businesses transformed. Professional brand identities, websites, and digital assets that build real credibility.",
-    type: "website",
-    url: "https://nuuhaven.com",
-    siteName: "Nuuhaven",
-    locale: "en_ZA",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nuuhaven | Your Digital Haven For Business",
-    description: "Professional brand identities, websites, and digital assets for South African businesses.",
-  },
   robots: {
     index: true,
     follow: true,
@@ -71,7 +69,9 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("nuu-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+            __html: LIGHT_MODE_ENABLED
+              ? `try{if(localStorage.getItem("nuu-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`
+              : `delete document.documentElement.dataset.theme`,
           }}
         />
         <Script
@@ -99,6 +99,7 @@ export default function RootLayout({
         </LenisProvider>
         <FloatingActions />
         <LimeChips />
+        <FestiveLayer />
       </body>
     </html>
   );

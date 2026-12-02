@@ -6,6 +6,8 @@ import ToolContactForm from "@/components/tools/ToolContactForm";
 import ReportModal from "@/components/tools/ReportModal";
 import ProjectScopeReport from "@/components/tools/reports/ProjectScopeReport";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { PRODUCTS, zar } from "@/lib/pricing";
+import { CAMPAIGN, festivePrice, useFestive, openOffer } from "@/lib/festive";
 
 interface Service {
   id: string;
@@ -18,34 +20,27 @@ interface Service {
   complexity: number;
 }
 
-const SERVICES: Service[] = [
-  { id: "landing", category: "Website", label: "Landing Page", subLabel: "Single page, conversion-focused", baseMin: 1000, baseMax: 2000, durationWeeks: 1, complexity: 1 },
-  { id: "basic", category: "Website", label: "Basic Website", subLabel: "3–5 pages, custom design", baseMin: 2500, baseMax: 4000, durationWeeks: 2, complexity: 1 },
-  { id: "multi", category: "Website", label: "Professional Website", subLabel: "5–8 pages, full corporate site", baseMin: 5000, baseMax: 8000, durationWeeks: 3, complexity: 2 },
-  { id: "enterprise", category: "Website", label: "Enterprise Website", subLabel: "10+ pages, advanced functionality", baseMin: 10000, baseMax: 20000, durationWeeks: 6, complexity: 3 },
-  { id: "ecommerce", category: "Website", label: "E-Commerce Website", subLabel: "Online store — sell products or services directly", baseMin: 5000, baseMax: 18000, durationWeeks: 4, complexity: 3 },
-  { id: "brand-basic", category: "Brand", label: "Brand Identity", subLabel: "Logo, colours, typography", baseMin: 2000, baseMax: 4000, durationWeeks: 1, complexity: 1 },
-  { id: "brand-premium", category: "Brand", label: "Premium Brand Identity", subLabel: "Full brand standards + guidelines", baseMin: 5000, baseMax: 10000, durationWeeks: 2, complexity: 2 },
-  { id: "profile-std", category: "Documentation", label: "Company Profile", subLabel: "Standard (8–12 pages)", baseMin: 1500, baseMax: 3000, durationWeeks: 1, complexity: 1 },
-  { id: "profile-prem", category: "Documentation", label: "Premium Company Profile", subLabel: "Executive (16–24 pages)", baseMin: 3000, baseMax: 6000, durationWeeks: 2, complexity: 2 },
-  { id: "docs", category: "Documentation", label: "Business Documentation", subLabel: "Proposals, presentations, templates", baseMin: 1000, baseMax: 2500, durationWeeks: 1, complexity: 1 },
-  { id: "proposal", category: "Documentation", label: "Proposal Development", subLabel: "Professional proposals that win business", baseMin: 1500, baseMax: 4000, durationWeeks: 1, complexity: 1 },
-  { id: "social", category: "Marketing", label: "Social Media Setup", subLabel: "Profile setup & optimisation (3 platforms)", baseMin: 1000, baseMax: 2500, durationWeeks: 1, complexity: 1 },
-  { id: "marketing", category: "Marketing", label: "Marketing Assets Pack", subLabel: "Collateral, banners, templates", baseMin: 1500, baseMax: 4000, durationWeeks: 1, complexity: 1 },
-  { id: "retainer", category: "Support", label: "Monthly Retainer", subLabel: "Ongoing updates & brand management", baseMin: 1000, baseMax: 3000, durationWeeks: 4, complexity: 1 },
-  { id: "advisory", category: "Support", label: "Strategic Advisory", subLabel: "1-on-1 strategy sessions & commercial roadmap", baseMin: 2000, baseMax: 8000, durationWeeks: 2, complexity: 2 },
-];
+// Prices come from the one site-wide price list (lib/pricing.ts).
+const SERVICES: Service[] = PRODUCTS.filter((p) => p.id !== "advisory-session").map((p) => ({
+  id: p.id,
+  category: p.category,
+  label: p.label,
+  subLabel: p.subLabel + (p.monthly ? " · per month" : ""),
+  baseMin: p.min,
+  baseMax: p.max,
+  durationWeeks: p.durationWeeks,
+  complexity: p.complexity,
+}));
 
 const CATEGORIES = ["Website", "Brand", "Documentation", "Marketing", "Support"];
 const COMPLEXITY_LABELS = ["", "Starter", "Professional", "Premium", "Enterprise"];
-const COMPLEXITY_COLORS = ["", "#a0a0a0", "#dfff00", "#ff9500", "#ff4444"];
+const COMPLEXITY_COLORS = ["", "var(--text-subtle)", "#dfff00", "var(--orange-ink)", "var(--red-ink)"];
 
-function formatZAR(n: number) {
-  return `R ${n.toLocaleString("en-ZA")}`;
-}
+const formatZAR = zar;
 
 export default function CostEstimator() {
   const isMobile = useIsMobile();
+  const { campaign } = useFestive();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [showForm, setShowForm] = useState(false);
@@ -227,11 +222,11 @@ export default function CostEstimator() {
                         </div>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
                           <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem", fontWeight: 700, color: isSelected ? "var(--accent)" : "rgba(var(--ink-rgb),0.35)" }}>
-                            {formatZAR(service.baseMin)} – {formatZAR(service.baseMax)}
+                            {service.baseMin === service.baseMax ? formatZAR(service.baseMin) : <>{formatZAR(service.baseMin)} – {formatZAR(service.baseMax)}</>}
                           </div>
-                          {service.id === "ecommerce" && (
+                          {service.id === "multi" && (
                             <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.5rem", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.15rem 0.4rem", borderRadius: 3, flexShrink: 0 }}>
-                              Popular
+                              Most popular
                             </div>
                           )}
                         </div>
@@ -295,6 +290,25 @@ export default function CostEstimator() {
                           <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "1.75rem", fontWeight: 900, color: "var(--accent)", lineHeight: 1, marginBottom: "0.3rem" }}>{formatZAR(totalMin)}</div>
                           <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.4)" }}>to {formatZAR(totalMax)}</div>
                         </div>
+
+                        {/* 2027 New Business Owner campaign */}
+                        {campaign && (
+                          <div className="festive-quote" style={{ padding: "1.1rem 1.25rem", borderRadius: 12, border: "1px solid rgba(214,40,57,0.35)", background: "linear-gradient(135deg, rgba(214,40,57,0.12), rgba(22,120,74,0.10))" }}>
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: "0.6rem" }}>
+                              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.56rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--festive-red-ink)" }}>🎁 {CAMPAIGN.name}</span>
+                              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.56rem", letterSpacing: "0.1em", color: "rgba(var(--ink-rgb),0.5)" }}>−10%</span>
+                            </div>
+                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "1.35rem", fontWeight: 900, color: "var(--text)", lineHeight: 1.1 }}>
+                              {formatZAR(festivePrice(totalMin))} <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "rgba(var(--ink-rgb),0.5)" }}>to {formatZAR(festivePrice(totalMax))}</span>
+                            </div>
+                            <div style={{ fontSize: "0.74rem", color: "rgba(var(--ink-rgb),0.7)", marginTop: "0.45rem", lineHeight: 1.5 }}>
+                              {hasWebsite ? "Plus free hosting and a free domain for your first year." : "Add a website and get hosting and a domain free for a year."}
+                            </div>
+                            <button onClick={() => openOffer("estimator")} style={{ marginTop: "0.6rem", background: "none", border: "none", padding: 0, cursor: "pointer", fontSize: "0.72rem", fontWeight: 600, color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                              Offer details · ends {CAMPAIGN.endsLabel}
+                            </button>
+                          </div>
+                        )}
 
                         {/* Timeline + Complexity */}
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
@@ -392,7 +406,7 @@ export default function CostEstimator() {
             </p>
             <ToolContactForm
               toolName="Project Cost Estimator"
-              toolSummary={`Selected services: ${selectedServices.map(s => s.label).join(", ")}. Estimated investment: ${formatZAR(totalMin)} – ${formatZAR(totalMax)}. Timeline: ${totalWeeks} week(s).`}
+              toolSummary={`Selected services: ${selectedServices.map(s => s.label).join(", ")}. Estimated investment: ${formatZAR(totalMin)} – ${formatZAR(totalMax)}. Timeline: ${totalWeeks} week(s).${campaign ? ` ${CAMPAIGN.name} offer applied: ${formatZAR(festivePrice(totalMin))} – ${formatZAR(festivePrice(totalMax))} after 10% off${hasWebsite ? ", plus free hosting and domain for 1 year" : ""}.` : ""}`}
               summaryLabel={`Estimated: ${formatZAR(totalMin)} – ${formatZAR(totalMax)} · ${totalWeeks} week${totalWeeks !== 1 ? "s" : ""}`}
               onReset={() => { setSelected(new Set()); setShowForm(false); }}
             />

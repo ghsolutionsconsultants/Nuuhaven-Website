@@ -12,6 +12,8 @@ import * as THREE from "three";
 import Image from "next/image";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import Link from "next/link";
+import { CAMPAIGN, useFestive } from "@/lib/festive";
 
 const HEADLINE = ["Your Digital", "Haven For", "Business."];
 
@@ -33,6 +35,7 @@ const STARS = [
 export default function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isMobile = useIsMobile();
+  const festive = useFestive();
 
   const { scrollY } = useScroll();
   const heroLogoOpacity = useTransform(scrollY, [0, 260], [1, 0]);
@@ -93,7 +96,14 @@ export default function HeroSection() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    // Some browsers (locked-down work machines, old phones) have no WebGL:
+    // keep the page working and simply skip the 3D layer.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    } catch {
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
@@ -299,7 +309,7 @@ export default function HeroSection() {
           style={{ marginBottom: isMobile ? "2rem" : "2.5rem" }}
         >
           <motion.div style={{ opacity: heroLogoOpacity, y: heroLogoY }}>
-            <motion.div style={{ y: logoY }}>
+            <motion.div className="festive-hat" style={{ y: logoY }}>
               <Image
                 src="/images/brand/logo-transparent.png"
                 alt="Nuuhaven"
@@ -330,15 +340,24 @@ export default function HeroSection() {
               fontSize: isMobile ? "0.55rem" : "0.62rem",
               letterSpacing: isMobile ? "0.1em" : "0.15em",
               textTransform: "uppercase",
-              color: "var(--accent)",
+              color: festive.campaign ? "var(--festive-red-ink)" : "var(--accent)",
               padding: "0.45rem 0.875rem",
-              border: "1px solid rgba(var(--accent-rgb),0.2)",
+              border: festive.campaign ? "1px solid rgba(214,40,57,0.45)" : "1px solid rgba(var(--accent-rgb),0.2)",
               borderRadius: 999,
-              background: "rgba(var(--accent-rgb),0.05)",
+              background: festive.campaign ? "rgba(214,40,57,0.1)" : "rgba(var(--accent-rgb),0.05)",
             }}
           >
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
-            Brand · Systems · Strategy
+            {festive.campaign ? (
+              <Link href={CAMPAIGN.href} className="hero-festive-pill" data-cursor="OPEN">
+                <span aria-hidden="true">{festive.season ? "🎄" : "🎁"}</span>
+                {festive.season ? "Season's greetings" : CAMPAIGN.name} · 10% off + free hosting →
+              </Link>
+            ) : (
+              <>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
+                Brand · Systems · Strategy
+              </>
+            )}
           </motion.span>
         </motion.div>
 
