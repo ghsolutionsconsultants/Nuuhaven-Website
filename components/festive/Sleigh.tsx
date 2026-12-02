@@ -58,7 +58,7 @@ export default function Sleigh({ dropSanta }: { dropSanta: boolean }) {
         node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(-slope * dir).toFixed(2)}deg) scaleX(${dir})`;
 
         // sparkle trail from the runners
-        if (t - lastSpark > 70 && trail.current) {
+        if (t - lastSpark > (mobile ? 150 : 70) && trail.current) {
           lastSpark = t;
           const sp = document.createElement("i");
           sp.className = "sleigh-spark";

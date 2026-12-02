@@ -323,9 +323,11 @@ export default function SantaCompanion() {
 
       // place him
       el.style.transform = `translate3d(${(st.x - W / 2).toFixed(1)}px, ${(st.y - feetOff()).toFixed(1)}px, 0)`;
-      body.style.transform = `scaleX(${st.facing})`;
-      el.dataset.side = st.x < 170 ? "left" : st.x > innerWidth - 170 ? "right" : "mid";
-      el.dataset.ready = st.mode === "wait" ? "0" : "1";
+      if (body.dataset.facing !== String(st.facing)) { body.dataset.facing = String(st.facing); body.style.transform = `scaleX(${st.facing})`; }
+      const side = st.x < 170 ? "left" : st.x > innerWidth - 170 ? "right" : "mid";
+      if (el.dataset.side !== side) el.dataset.side = side;
+      const ready = st.mode === "wait" ? "0" : "1";
+      if (el.dataset.ready !== ready) el.dataset.ready = ready;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);

@@ -474,7 +474,6 @@ export function logoDressingSvg() {
     <linearGradient id="lg-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8e4ef"/></linearGradient>
     ${cols.map((c, i) => `<radialGradient id="lg-glow${i}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("")}
   </defs>
-  <style>.lb{animation:lgtw 2.6s ease-in-out infinite}@keyframes lgtw{0%,100%{opacity:1}50%{opacity:.35}}@media (prefers-reduced-motion: reduce){.lb{animation:none}}</style>
   <path d="M ${f1(acx + Math.cos(-Math.PI * 0.95) * (ar + 10))} ${f1(acy + Math.sin(-Math.PI * 0.95) * (ar + 10))} A ${ar + 10} ${ar + 10} 0 0 1 ${f1(acx + Math.cos(-Math.PI * 0.05) * (ar + 10))} ${f1(acy + Math.sin(-Math.PI * 0.05) * (ar + 10))}" stroke="#1d3b2a" stroke-width="14" fill="none" opacity=".9"/>
   ${bulbs}
   <path d="${top} ${under} Z" fill="url(#lg-fur)"/>

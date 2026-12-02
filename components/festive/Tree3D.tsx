@@ -156,7 +156,8 @@ export default function Tree3D({ className = "" }: { className?: string }) {
       setFailed(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
+    const phone = small || matchMedia("(pointer: coarse)").matches;
+    renderer.setPixelRatio(phone ? 1 : Math.min(devicePixelRatio || 1, 1.75));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -408,7 +409,7 @@ export default function Tree3D({ className = "" }: { className?: string }) {
     }
 
     // falling snow
-    const ns = small ? 700 : 1500;
+    const ns = phone ? 350 : 1500;
     const snowPos = new Float32Array(ns * 3);
     const snowVel = new Float32Array(ns);
     for (let i = 0; i < ns; i++) {
@@ -425,8 +426,9 @@ export default function Tree3D({ className = "" }: { className?: string }) {
     // post-processing: bloom makes the lights and star glow
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.75, 0.42, 1.05);
+    const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), phone ? 0.65 : 0.75, phone ? 0.3 : 0.42, 1.05);
     composer.addPass(bloom);
+    if (phone) composer.setPixelRatio(0.75);
     composer.addPass(new OutputPass());
 
     let w = 0, h = 0;
@@ -489,9 +491,11 @@ export default function Tree3D({ className = "" }: { className?: string }) {
 
     const clock = new THREE.Clock();
     let raf = 0;
+    let odd = false;
     const frame = () => {
       raf = requestAnimationFrame(frame);
       if (!visible || document.hidden) return;
+      if (phone && (odd = !odd)) return; // 30 fps on phones
       const dt = Math.min(0.05, clock.getDelta());
       const t = clock.elapsedTime;
       if (!dragging) {

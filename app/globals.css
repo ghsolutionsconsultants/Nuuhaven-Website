@@ -526,9 +526,9 @@ html[data-theme="light"] {
   position: fixed; top: 64px; left: 0; z-index: 101; pointer-events: none;
   overflow: visible;
 }
-.nav-garland .bulb { animation: nuu-bulb 3s ease-in-out infinite; filter: drop-shadow(0 0 4px currentColor); }
-@keyframes nuu-bulb { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-html[data-theme="light"] .nav-garland .bulb { filter: drop-shadow(0 0 2px rgba(0,0,0,0.25)); }
+.nav-garland .bulb { animation: nuu-bulb 3s steps(3, end) infinite; }
+@keyframes nuu-bulb { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@media (pointer: coarse), (max-width: 700px) { .nav-garland .bulb { animation: none; } }
 
 /* Christmas logo: Santa hat on the N, snow on the arc, fairy lights along it.
    The dressing is drawn in the logo's own pixel space, so "contain" lines it
@@ -557,7 +557,6 @@ html[data-festive="on"] footer::before {
 .santa-fig {
   width: 100%; height: 100%; pointer-events: none; outline: none;
   transform-origin: 50% 100%;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
 }
 .santa-fig:focus-visible { outline: 2px dashed var(--festive-red); outline-offset: 4px; border-radius: 12px; }
 .santa-fig svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -650,7 +649,6 @@ html[data-festive="on"] footer::before {
 .sleigh {
   position: fixed; left: 0; top: 0; z-index: 160; display: none;
   pointer-events: none; will-change: transform;
-  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.3));
 }
 .sleigh svg { width: 100%; height: auto; display: block; overflow: visible; }
 .sleigh .rd-leg { transform-box: fill-box; transform-origin: 50% 0; }
@@ -705,8 +703,14 @@ html[data-theme="light"] .sleigh-spark { text-shadow: 0 0 2px rgba(0,0,0,0.35); 
   color: #ffffff; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.01em;
   border: 1px solid rgba(255,255,255,0.28);
   box-shadow: 0 10px 26px rgba(214,40,57,0.35);
-  animation: dock-glow 2.8s ease-in-out infinite;
+  position: relative;
   transition: max-width 0.35s ease, padding 0.35s ease;
+}
+/* The pulse is a separate layer that only fades, so it never repaints the button. */
+.festive-dock-offer::after {
+  content: ""; position: absolute; inset: -5px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 5px rgba(214,40,57,0.18), 0 10px 34px rgba(214,40,57,0.55);
+  opacity: 0; animation: dock-glow 2.8s ease-in-out infinite; will-change: opacity;
 }
 .festive-dock-offer > span:first-child { font-size: 1.15rem; flex-shrink: 0; width: 26px; text-align: center; }
 .festive-dock[data-compact="1"] .festive-dock-offer:not(:hover):not(:focus-visible) { max-width: 46px; padding: 0 0 0 9px; }
@@ -717,7 +721,7 @@ html[data-theme="light"] .sleigh-spark { text-shadow: 0 0 2px rgba(0,0,0,0.35); 
 }
 html[data-theme="light"] .festive-dock-toggle { background: #ffffff; border-color: rgba(0,0,0,0.14); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
 .festive-dock-toggle[aria-pressed="false"] { opacity: 0.55; filter: grayscale(1); }
-@keyframes dock-glow { 0%, 100% { box-shadow: 0 10px 26px rgba(214,40,57,0.35); } 50% { box-shadow: 0 10px 34px rgba(214,40,57,0.6), 0 0 0 5px rgba(214,40,57,0.12); } }
+@keyframes dock-glow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @media (max-width: 640px) {
   .festive-dock { left: 1rem; bottom: 1.5rem; gap: 0.45rem; }
   .festive-dock-offer { max-width: 46px; padding: 0 0 0 9px; }
@@ -951,7 +955,7 @@ html[data-theme="light"] .festive-dock-toggle { background: #ffffff; border-colo
 .festive-quote { color: var(--text); }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-garland .bulb, .festive-dock-offer, .gift-drop.landed .gift-box { animation: none !important; }
+  .nav-garland .bulb, .festive-dock-offer::after, .gift-drop.landed .gift-box { animation: none !important; }
 }
 .hero-festive-pill { display: inline-flex; align-items: center; gap: 0.45rem; color: inherit; text-decoration: none; }
 .hero-festive-pill:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -976,3 +980,17 @@ html[data-theme="light"] .festive-dock-toggle { background: #ffffff; border-colo
   background: rgba(0,0,0,0.35); padding: 0.4rem 0.75rem; border-radius: 999px; backdrop-filter: blur(6px); }
 .tree3d--loading { background: radial-gradient(60% 50% at 50% 55%, rgba(47,179,111,0.25), transparent 70%), linear-gradient(180deg, #050a18, #13261f); }
 @media (max-width: 900px) { .tree3d { max-width: 360px; margin: 0 auto; } }
+
+/* Phones: a live background blur has to be recomputed every frame while
+   anything animates behind it, which makes scrolling stutter. The bars it
+   was used on are already nearly opaque, so drop the blur there. */
+@media (pointer: coarse), (max-width: 700px) {
+  [style*="backdrop-filter"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .tree3d-hint { backdrop-filter: none; }
+}
+/* Phones: Santa only repaints while he's actually doing something. */
+.santa-fig { contain: layout style paint; }
+@media (pointer: coarse), (max-width: 700px) {
+  .santa-fig[data-pose="idle"] :is(.sc-body, .sc-eyes, .sc-pom),
+  .santa-fig:is([data-pose="sit"], [data-pose="walk"]) :is(.sc-eyes, .sc-pom) { animation: none !important; }
+}

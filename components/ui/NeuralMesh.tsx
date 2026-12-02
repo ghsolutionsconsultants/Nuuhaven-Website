@@ -36,8 +36,12 @@ export default function GalaxyBackground() {
     };
     setSize();
 
+    // Phones get fewer stars at 30 fps; everyone gets pre-rendered sprites
+    // instead of building a gradient per star per frame.
+    const phone = window.matchMedia("(pointer: coarse)").matches || W < 700;
+
     // ── Stars ──
-    const STAR_COUNT = 900;
+    const STAR_COUNT = phone ? 260 : 900;
     const stars: Star[] = Array.from({ length: STAR_COUNT }, () => {
       const rnd = Math.random();
       let color: string;
@@ -103,7 +107,33 @@ export default function GalaxyBackground() {
       },
     ];
 
+    if (phone) auroras.splice(2);
+
+    const sprites = new Map<string, HTMLCanvasElement>();
+    const sprite = (color: string, glow: boolean) => {
+      const key = color + (glow ? "g" : "");
+      let c = sprites.get(key);
+      if (c) return c;
+      c = document.createElement("canvas");
+      c.width = c.height = 32;
+      const g = c.getContext("2d")!;
+      const grd = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      if (glow) {
+        grd.addColorStop(0, `rgba(${color},0.5)`);
+        grd.addColorStop(1, `rgba(${color},0)`);
+      } else {
+        grd.addColorStop(0, `rgba(${color},1)`);
+        grd.addColorStop(0.55, `rgba(${color},1)`);
+        grd.addColorStop(0.7, `rgba(${color},0)`);
+      }
+      g.fillStyle = grd;
+      g.fillRect(0, 0, 32, 32);
+      sprites.set(key, c);
+      return c;
+    };
+
     let t = 0;
+    let skip = false;
 
     const drawAurora = (a: Aurora) => {
       const y0 = a.baseY * H;
@@ -151,8 +181,11 @@ export default function GalaxyBackground() {
     };
 
     const draw = () => {
+      rafRef.current = requestAnimationFrame(draw);
+      if (document.hidden) return;
+      if (phone && (skip = !skip)) return;
       ctx.clearRect(0, 0, W, H);
-      t += 1;
+      t += phone ? 2 : 1;
 
       // Aurora
       for (const a of auroras) drawAurora(a);
@@ -163,25 +196,16 @@ export default function GalaxyBackground() {
         if (s.alpha > 0.88) { s.alpha = 0.88; s.alphaSpeed *= -1; }
         if (s.alpha < 0.04) { s.alpha = 0.04; s.alphaSpeed *= -1; }
 
+        ctx.globalAlpha = s.alpha;
         // Glow for accent/big stars
         if (s.isAccent || s.r > 1.2) {
           const glowR = s.r * (s.isAccent ? 4.5 : 3);
-          const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowR);
-          glow.addColorStop(0, `rgba(${s.color},${s.alpha * 0.5})`);
-          glow.addColorStop(1, "transparent");
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, glowR, 0, Math.PI * 2);
-          ctx.fillStyle = glow;
-          ctx.fill();
+          ctx.drawImage(sprite(s.color, true), s.x - glowR, s.y - glowR, glowR * 2, glowR * 2);
         }
-
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.color},${s.alpha})`;
-        ctx.fill();
+        const d = s.r * 2.9;
+        ctx.drawImage(sprite(s.color, false), s.x - d / 2, s.y - d / 2, d, d);
       }
-
-      rafRef.current = requestAnimationFrame(draw);
+      ctx.globalAlpha = 1;
     };
 
     rafRef.current = requestAnimationFrame(draw);

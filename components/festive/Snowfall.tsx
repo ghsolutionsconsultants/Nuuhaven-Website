@@ -62,6 +62,9 @@ export default function Snowfall() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones: native resolution is plenty for soft flakes, and 30 fps keeps scrolling smooth.
+    const phone = matchMedia("(pointer: coarse)").matches || innerWidth < 700;
+    let skip = false;
 
     let w = 0, h = 0, dpr = 1;
     const flakes: Flake[] = [];
@@ -91,13 +94,13 @@ export default function Snowfall() {
     };
 
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      dpr = phone ? 0.5 : Math.min(devicePixelRatio || 1, 1.5);
       w = innerWidth;
       h = innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const target = Math.round(Math.min(w < 700 ? 70 : 170, (w * h) / 8500));
+      const target = Math.round(Math.min(phone ? 45 : 170, (w * h) / 8500));
       while (flakes.length < target) flakes.push(make(false));
       flakes.length = target;
     };
@@ -111,7 +114,8 @@ export default function Snowfall() {
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      if (phone && (skip = !skip)) { raf = requestAnimationFrame(tick); return; }
+      const dt = Math.min(0.08, (now - last) / 1000);
       last = now;
       wind += (windTarget + Math.sin(now / 4200) * 14 - wind) * Math.min(1, dt * 0.8);
       scrollKick *= Math.pow(0.02, dt);

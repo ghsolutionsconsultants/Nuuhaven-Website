@@ -55,6 +55,8 @@ export default function HeroSection() {
   useAnimationFrame((t) => {
     // Wait for entry animations to finish before floating begins
     if (t < 3500) return;
+    // Nothing to float once the hero has scrolled away.
+    if (window.scrollY > window.innerHeight * 1.2) return;
     if (startedAt.current === null) startedAt.current = t;
 
     const elapsed = (t - startedAt.current) / 1000; // seconds
@@ -104,7 +106,12 @@ export default function HeroSection() {
     } catch {
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const phone = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 700;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.25 : 2));
+    // Only draw while the hero is on screen.
+    let heroVisible = true;
+    const io = new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; });
+    io.observe(canvas);
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     const scene  = new THREE.Scene();
@@ -207,6 +214,7 @@ export default function HeroSection() {
 
     const animate = () => {
       animFrame = requestAnimationFrame(animate);
+      if (!heroVisible || document.hidden) return;
       const t = Date.now() * 0.001;
 
       const rise    = Math.min(scrollYVal / (window.innerHeight * 0.8), 1);
@@ -248,6 +256,7 @@ export default function HeroSection() {
 
     return () => {
       cancelAnimationFrame(animFrame);
+      io.disconnect();
       themeObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);

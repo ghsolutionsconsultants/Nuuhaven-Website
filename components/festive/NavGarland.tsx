@@ -37,8 +37,9 @@ export default function NavGarland() {
       <path d={d} stroke="#1d3b2a" strokeWidth="1.6" fill="none" />
       {bulbs.map((b) => (
         <g key={b.i} transform={`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`}>
+          <circle cx="0" cy="9" r="8" fill={b.c} opacity="0.22" />
           <rect x="-2" y="0" width="4" height="4" rx="1" fill="#2a2a2a" />
-          <ellipse className="bulb" cx="0" cy="9" rx="3.6" ry="5.4" fill={b.c} style={{ animationDelay: `${((b.i * 0.53) % 3).toFixed(2)}s`, color: b.c }} />
+          <ellipse className="bulb" cx="0" cy="9" rx="3.6" ry="5.4" fill={b.c} style={{ animationDelay: `${((b.i * 0.53) % 3).toFixed(2)}s` }} />
         </g>
       ))}
     </svg>
