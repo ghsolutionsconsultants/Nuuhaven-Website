@@ -330,7 +330,7 @@ await send("Page.enable");
 const previewAt = val("--preview", null);
 await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: previewAt ? 1 : SCALE, mobile: false });
 await send("Page.navigate", { url: `${BASE}/__video/cinematic.html` });
-await sleep(3000);
+for (let i = 0; i < 240 && !(await ev(`typeof window.ready === "function"`).catch(() => false)); i++) await sleep(250);
 console.log("missing images:", JSON.stringify(await ev("window.ready()")));
 if (previewAt) {
   for (const t of previewAt.split(",").map(Number)) {
