@@ -1,9 +1,8 @@
 // The action cut of the 2027 New Business Owner campaign: 60 s, 4K, edited
 // like a creator's reel (CapCut-style velocity zooms, whip and zoom-blur
-// transitions, RGB split, strobe, word-pop captions, stickers) over an original
-// kwaito score (kwaito.js). 100 BPM: one beat is exactly 18 frames and 25 bars
-// are 60 s, so every cut, punch and flash sits on the beat. amapiano.js and
-// afrobeats.js are alternative scores on the earlier 112.5 BPM grid.
+// transitions, RGB split, strobe, word-pop captions) over an original
+// South African house score (sahouse.js). 120 BPM: one beat is exactly 15
+// frames and 30 bars are 60 s, so every cut, punch and flash sits on the beat.
 //
 //   node --experimental-strip-types scripts/video/action.mjs out.mp4 [--scale 2] [--shots DIR] [--preview 6.5,12] [--encode-only]
 // Needs the built site served at http://localhost:3031 (it reads /images and
@@ -24,8 +23,8 @@ const args = process.argv.slice(2);
 const val = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const target = path.resolve(args.find((a) => a.endsWith(".mp4")) || path.join(ROOT, "nuuhaven-2027-action.mp4"));
 const FPS = 30, W = 1920, H = 1080;
-const BEAT = 0.6, BAR = BEAT * 4;
-const DURATION = 25 * BAR;
+const BEAT = 0.5, BAR = BEAT * 4;
+const DURATION = 30 * BAR;
 const SCALE = Number(val("--scale", 2));
 const FRAMES = Number(val("--frames", Math.round(DURATION * FPS)));
 const SHOTS = val("--shots", null);
@@ -35,7 +34,7 @@ const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const VDIR = path.join(OUT, "__video");
 fs.mkdirSync(path.join(VDIR, "shots"), { recursive: true });
 for (const f of ["encode-av.html", "mux.js"]) fs.copyFileSync(path.join(HERE, f), path.join(VDIR, f));
-fs.copyFileSync(path.join(HERE, "kwaito.js"), path.join(VDIR, "soundtrack.js"));
+fs.copyFileSync(path.join(HERE, "sahouse.js"), path.join(VDIR, "soundtrack.js"));
 
 const SITES = [
   ["consoledealers", "Console Dealers", "Gaming marketplace"],
@@ -70,20 +69,20 @@ const at = (bar, beat = 0) => (bar * 4 + beat) * BEAT;
 const SHAKES = [
   [at(2), "M"], [at(2, 1), "M"], [at(2, 2), "M"], [at(2, 3), "B"],
   [at(3), "M"], [at(3, 1), "M"], [at(3, 2), "B"], [at(4), "X"],
-  [at(4, 1), "S"], [at(4, 2), "S"], [at(4, 3), "S"], [at(6), "M"], [at(7), "B"], [at(7, 1), "M"],
-  [at(8, 1), "X"], [at(9), "M"], [at(9, 1), "M"], [at(9, 2), "M"], [at(10), "M"], [at(12), "S"],
-  [at(13), "X"], ...Array.from({ length: 9 }, (_, i) => [at(13, 2 * (i + 1)), "S"]), [at(18, 1), "X"],
-  [at(20), "M"], [at(20, 1), "M"], [at(20, 2), "M"], [at(20, 3), "X"], [at(21), "B"], [at(22), "X"], [at(24), "X"],
+  [at(4, 1), "S"], [at(4, 2), "S"], [at(4, 3), "S"], [at(7), "M"], [at(8), "B"], [at(8, 1), "M"],
+  [at(9, 1), "X"], [at(10), "M"], [at(10, 1), "M"], [at(10, 2), "M"], [at(11), "M"], [at(13), "S"],
+  [at(14), "X"], ...Array.from({ length: 9 }, (_, i) => [at(14, 3 * (i + 1)), "S"]), [at(21, 3), "X"],
+  [at(23), "M"], [at(23, 1), "M"], [at(23, 2), "M"], [at(23, 3), "X"], [at(24), "B"], [at(25), "X"], [at(29), "X"],
 ];
 const FLASHES = [
   [at(2), 0.5], [at(2, 1), 0.5], [at(2, 2), 0.5], [at(2, 3), 0.7], [at(3), 0.4], [at(3, 1), 0.4], [at(3, 2), 0.5],
-  [at(4), 1], [at(7), 0.7], [at(8, 1), 0.9], [at(13), 0.9], [at(18, 1), 0.8], [at(20, 3), 1], [at(22), 0.9], [at(24), 1],
-  ...Array.from({ length: 9 }, (_, i) => [at(13, 2 * (i + 1)), 0.25]),
+  [at(4), 1], [at(8), 0.7], [at(9, 1), 0.9], [at(14), 0.9], [at(21, 3), 0.8], [at(23, 3), 1], [at(25), 0.9], [at(29), 1],
+  ...Array.from({ length: 9 }, (_, i) => [at(14, 3 * (i + 1)), 0.25]),
 ];
-const GLITCHES = [at(2) - 0.12, at(3) - 0.1, at(6) - 0.1, at(8) - 0.12, at(9), at(9, 1), at(9, 2), at(10) - 0.1, at(12) - 0.1, at(20) - 0.14, at(22) - 0.12, at(15, 2), at(16, 2)];
-const BURNS = [at(4), at(6), at(8, 1), at(13), at(21), at(22)];
-const PULSES = [[at(4), 32], [at(13), 15], [at(21), 12]];
-const SPEED = [at(3, 3), at(4), at(20, 3)];
+const GLITCHES = [at(2) - 0.12, at(3) - 0.1, at(7) - 0.1, at(9) - 0.12, at(10), at(10, 1), at(10, 2), at(11) - 0.1, at(13) - 0.1, at(23) - 0.14, at(25) - 0.12, at(17, 3), at(19, 1)];
+const BURNS = [at(4), at(7), at(9, 1), at(14), at(24), at(25)];
+const PULSES = [[at(4), 36], [at(14), 35], [at(24), 20]];
+const SPEED = [at(3, 3), at(4), at(23, 3)];
 
 const shakeAnim = SHAKES.map(([t, k]) => `shake${k} ${k === "X" ? 0.62 : k === "B" ? 0.5 : 0.4}s cubic-bezier(.2,.8,.3,1) ${s3(t)}s`).join(",");
 const pulseAnim = PULSES.map(([t, n]) => `pulse ${s3(BEAT)}s ease-out ${s3(t)}s ${n}`).join(",");
@@ -130,20 +129,19 @@ const garland = (() => {
 const logo = (w, extra = "") => `<div class="logo" style="width:${w}px;${extra}"><img src="${BASE}/images/brand/logo-clean-transparent.png"><img src="${BASE}/images/festive/logo-festive.svg"></div>`;
 // Word-by-word pop captions, the way creators caption a reel.
 const caption = (words, t0, step, cls = "") => `<div class="cap ${cls}">${words.map(([w, k], i) => (w === "/" ? "<br>" : `<span class="w ${k || ""}" style="animation-delay:${s3(t0 + i * step)}s">${w}</span>`)).join(" ")}</div>`;
-const sticker = (emoji, t, x, y, size = 150, rot = 0) => `<div class="stk" style="left:${x}px;top:${y}px;font-size:${size}px;--r:${rot}deg;animation-delay:${s3(t)}s,${s3(t + 0.5)}s">${emoji}</div>`;
 
 const priceRows = [
   ["Essential website", "essential"], ["Professional website", "multi"], ["Enterprise website", "enterprise", "+"],
   ["Brand identity pack", "brand-basic"], ["LinkedIn page management", "linkedin"],
 ].map(([t, id, plus = ""], i) => {
-  const p = P[id], mo = p.monthly ? "<small>/mo</small>" : plus, d = at(10, 1 + i);
+  const p = P[id], mo = p.monthly ? "<small>/mo</small>" : plus, d = at(11, 1 + i);
   return `<div class="row" style="animation-delay:${s3(d)}s"><span class="rn">${t}</span><span class="rp"><b class="old" style="animation-delay:${s3(d + BEAT / 2)}s">${R(p.min)}${mo}</b><b class="new" style="animation-delay:${s3(d + BEAT / 2)}s">${F(p.min)}${mo}</b></span></div>`;
 }).join("");
 
 const WHIPS = ["whipL", "zoomIn", "whipR", "spinIn", "dropIn", "whipL", "zoomOut", "whipR", "spinIn", "zoomIn"];
 const montage = SITES.map(([id, name, kind], i) => {
-  const t = at(13, 2 * i);
-  return `<div class="cut" style="animation-delay:${s3(t)}s"><div class="inner" style="animation:${WHIPS[i]} .18s cubic-bezier(.2,.9,.3,1) ${s3(t)}s both,drift ${s3(BEAT * 2)}s linear ${s3(t)}s both">
+  const t = at(14, 3 * i);
+  return `<div class="cut" style="animation-delay:${s3(t)}s"><div class="inner" style="animation:${WHIPS[i]} .18s cubic-bezier(.2,.9,.3,1) ${s3(t)}s both,drift ${s3(BEAT * 3)}s linear ${s3(t)}s both">
     <div class="laptop"><div class="lscreen"><img src="${shot(id, "desktop")}"></div><div class="lbase"></div></div>
     <div class="phone" style="--pr:${i % 2 ? -5 : 5}deg"><div class="pscreen"><img src="${shot(id, "phone")}"></div></div></div>
     <div class="idx">${String(i + 1).padStart(2, "0")}<small>/10</small></div>
@@ -207,9 +205,6 @@ ${flashKeys}
 .cap .w{display:inline-block;opacity:0;animation:pop .24s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pop{0%{opacity:0;transform:scale(.3) translateY(24px)}60%{opacity:1;transform:scale(1.18) rotate(var(--wr,0deg))}100%{opacity:1;transform:rotate(var(--wr,0deg))}}
 .cap .hl{color:#dfff00;--wr:-3deg}.cap .gd{color:#ffd34d;--wr:2deg}.cap .rd{color:#ff5a6a;--wr:-2deg}
-.stk{position:absolute;line-height:1;opacity:0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));animation:stk .45s cubic-bezier(.2,1.7,.4,1) both,wig 1.07s ease-in-out infinite alternate}
-@keyframes stk{0%{opacity:0;transform:scale(0) rotate(-40deg)}100%{opacity:1;transform:scale(1) rotate(var(--r))}}
-@keyframes wig{from{rotate:-6deg}to{rotate:6deg}}
 .logo{position:relative;aspect-ratio:4521/1644}.logo img{position:absolute;inset:0;width:100%;height:100%}
 .eyebrow{display:inline-flex;gap:12px;align-items:center;font-family:'Geist Mono';font-size:24px;letter-spacing:.22em;text-transform:uppercase;color:#ffd34d;padding:12px 24px;border-radius:999px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.4)}
 .shock{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px;border-radius:50%;border:8px solid #dfff00;box-shadow:0 0 40px #dfff00,inset 0 0 40px #dfff00;opacity:0;animation:shock .8s cubic-bezier(.1,.8,.3,1) forwards}
@@ -250,31 +245,33 @@ ${flashKeys}
 @keyframes fly1{0%{opacity:1;transform:translate(-700px,60px) rotate(-6deg)}100%{opacity:1;transform:translate(2200px,-40px) rotate(4deg)}}
 /* 4 · giving back */
 #s4 .treeimg{position:absolute;right:0;top:0;bottom:0;width:60%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)}
-#s4 .treeimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:push ${s3(BAR * 2)}s linear ${s3(at(6))}s both}
+#s4 .treeimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:push ${s3(BAR * 2)}s linear ${s3(at(7))}s both}
 @keyframes push{from{transform:scale(1.05)}to{transform:scale(1.3) translateX(-40px)}}
-#s4 .cap.a{position:absolute;left:110px;top:250px;font-size:112px;width:1100px;animation:zout .2s ease-in ${s3(at(7) - 0.2)}s forwards}
-#s4 .gifts{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;background:rgba(0,0,0,.72);opacity:0;animation:fin .05s linear ${s3(at(7))}s both}
+#s4 .cap.a{position:absolute;left:110px;top:250px;font-size:112px;width:1100px;animation:zout .2s ease-in ${s3(at(8) - 0.2)}s forwards}
+#s4 .gifts{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;background:rgba(0,0,0,.72);opacity:0;animation:fin .05s linear ${s3(at(8))}s both}
 #s4 .gifts h1{font-size:250px;font-weight:900;letter-spacing:-.05em;line-height:.9}
 #s4 .gifts h1 .serif{font-size:1.1em;color:#ffd34d;letter-spacing:-.02em}
 /* 5 · the gift */
 #s5{perspective:1600px}
-.giftwrap{position:absolute;left:50%;top:620px;width:340px;height:340px;margin-left:-170px;transform-style:preserve-3d;animation:antic ${s3(BEAT)}s linear ${s3(at(8))}s both,gshift .5s cubic-bezier(.65,0,.35,1) ${s3(at(8, 3))}s forwards}
+.giftwrap{position:absolute;left:50%;top:620px;width:340px;height:340px;margin-left:-170px;transform-style:preserve-3d;animation:antic ${s3(BEAT)}s linear ${s3(at(9))}s both,gshift .5s cubic-bezier(.65,0,.35,1) ${s3(at(9, 3))}s forwards}
 @keyframes antic{0%{transform:rotate(0)}20%{transform:rotate(-5deg) scale(1.02)}40%{transform:rotate(6deg) scale(1.04)}60%{transform:rotate(-7deg) scale(1.06)}80%{transform:rotate(8deg) scale(1.08)}100%{transform:rotate(0) scale(1.1)}}
 @keyframes gshift{from{transform:scale(1.1)}to{transform:translate(-560px,-40px) scale(.6)}}
-.box{position:absolute;inset:0;transform-style:preserve-3d;animation:bspin ${s3(BAR * 2)}s linear ${s3(at(8))}s both}
+.box{position:absolute;inset:0;transform-style:preserve-3d;animation:bspin ${s3(BAR * 2)}s linear ${s3(at(9))}s both}
 @keyframes bspin{from{transform:rotateX(-18deg) rotateY(-40deg)}to{transform:rotateX(-18deg) rotateY(320deg)}}
 .face{position:absolute;width:340px;height:280px;top:60px;background:linear-gradient(135deg,#ef3b4d,#8e1222);border:1px solid rgba(255,255,255,.15)}
 .face:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:44px;margin-left:-22px;background:linear-gradient(90deg,#c9961a,#ffe27a,#c9961a)}
 .f1{transform:translateZ(170px)}.f2{transform:rotateY(90deg) translateZ(170px)}.f3{transform:rotateY(180deg) translateZ(170px)}.f4{transform:rotateY(-90deg) translateZ(170px)}
-.lid{position:absolute;left:-14px;top:30px;width:368px;height:368px;transform-style:preserve-3d;animation:lid .7s cubic-bezier(.2,1.2,.5,1) ${s3(at(8, 1))}s both}
-@keyframes lid{to{transform:translateY(-640px) rotateX(40deg) rotateZ(-60deg);opacity:0}}
-.lid .top{position:absolute;inset:0;transform:rotateX(90deg) translateZ(14px);background:linear-gradient(135deg,#ff6b7a,#a3172a)}
-.lid .top:before,.lid .top:after{content:"";position:absolute;background:linear-gradient(90deg,#c9961a,#ffe27a,#c9961a)}
-.lid .top:before{left:50%;top:0;bottom:0;width:44px;margin-left:-22px}.lid .top:after{top:50%;left:0;right:0;height:44px;margin-top:-22px}
-.bow{position:absolute;left:50%;top:-96px;width:210px;margin-left:-105px;font-size:150px;line-height:1;text-align:center}
-.rays{position:absolute;left:50%;top:560px;width:2200px;height:2200px;margin:-1100px;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.4) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 58%);opacity:0;animation:rays ${s3(BAR * 2)}s ease-out ${s3(at(8, 1))}s both}
+.f5{top:-110px;height:340px;background:linear-gradient(135deg,#ff6b7a,#a3172a);transform:rotateX(90deg);animation:lidfly .7s cubic-bezier(.2,1.2,.5,1) ${s3(at(9, 1))}s forwards}
+.f5:after{content:"";position:absolute;top:50%;left:0;right:0;height:44px;margin-top:-22px;background:linear-gradient(180deg,#c9961a,#ffe27a,#c9961a)}
+@keyframes lidfly{to{transform:translateY(-720px) rotateX(150deg) rotateZ(-55deg);opacity:0}}
+.bow{position:absolute;left:50%;top:-40px;width:220px;height:110px;margin-left:-110px;animation:bowfly .7s cubic-bezier(.2,1.2,.5,1) ${s3(at(9, 1))}s forwards}
+@keyframes bowfly{to{transform:translate(-160px,-760px) rotate(-80deg);opacity:0}}
+.bow i{position:absolute;top:10px;width:100px;height:80px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:radial-gradient(circle at 70% 50%,#ffe27a,#c9961a 70%);box-shadow:inset 0 -8px 16px rgba(0,0,0,.25)}
+.bow i:first-child{left:4px;transform:rotate(-18deg)}.bow i:nth-child(2){right:4px;transform:rotate(18deg) scaleX(-1)}
+.bow b{position:absolute;left:50%;top:32px;width:44px;height:44px;margin-left:-22px;border-radius:12px;background:linear-gradient(135deg,#ffe27a,#b8820f)}
+.rays{position:absolute;left:50%;top:560px;width:2200px;height:2200px;margin:-1100px;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.4) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 58%);opacity:0;animation:rays ${s3(BAR * 2)}s ease-out ${s3(at(9, 1))}s both}
 @keyframes rays{0%{opacity:0;transform:scale(.1) rotate(0)}10%{opacity:1}100%{opacity:.6;transform:scale(1) rotate(70deg)}}
-.big10{position:absolute;left:0;right:0;top:120px;text-align:center;opacity:0;animation:rise .55s cubic-bezier(.2,1.4,.4,1) ${s3(at(8, 1))}s both,gshift2 .5s cubic-bezier(.65,0,.35,1) ${s3(at(8, 3))}s forwards}
+.big10{position:absolute;left:0;right:0;top:120px;text-align:center;opacity:0;animation:rise .55s cubic-bezier(.2,1.4,.4,1) ${s3(at(9, 1))}s both,gshift2 .5s cubic-bezier(.65,0,.35,1) ${s3(at(9, 3))}s forwards}
 @keyframes rise{from{opacity:0;transform:translateY(300px) scale(.3);filter:blur(20px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes gshift2{to{transform:translate(-560px,40px) scale(.7)}}
 .big10 b{display:block;font-size:380px;font-weight:900;letter-spacing:-.06em;line-height:.85;background:linear-gradient(180deg,#fff6c8,#ffd34d 55%,#c48d0e);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 50px rgba(255,211,77,.55))}
@@ -288,7 +285,7 @@ ${flashKeys}
 #s6{display:grid;align-content:center;justify-items:center;gap:36px}
 #s6 h2{font-size:100px;font-weight:900;letter-spacing:-.04em}
 .list{position:relative;width:1420px;border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);padding:18px 56px;box-shadow:0 60px 140px rgba(0,0,0,.6);overflow:hidden}
-.list:after{content:"";position:absolute;top:0;bottom:0;width:240px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sheen .6s ease-in ${s3(at(11, 2))}s both}
+.list:after{content:"";position:absolute;top:0;bottom:0;width:240px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sheen .6s ease-in ${s3(at(12, 2))}s both}
 @keyframes sheen{to{left:1700px}}
 .row{display:grid;grid-template-columns:1fr 540px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:44px;opacity:0;animation:rowin .3s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes rowin{from{opacity:0;transform:translateX(-200px) skewX(10deg);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
@@ -301,20 +298,20 @@ ${flashKeys}
 .new{font-size:58px;color:#dfff00;text-shadow:0 0 30px rgba(223,255,0,.55);opacity:0;animation:in .3s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes in{from{opacity:0;transform:scale(2);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 .tag2{font-family:'Geist Mono';font-size:26px;letter-spacing:.2em;color:#ff8a96;text-transform:uppercase}
-.badge{position:absolute;right:150px;top:150px;padding:22px 34px;border-radius:22px;background:#ff3045;color:#fff;font-weight:900;font-size:56px;line-height:1;text-align:center;border:5px dashed rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(255,48,69,.5);opacity:0;animation:badge .35s cubic-bezier(.2,1.6,.4,1) ${s3(at(11, 2))}s both}
+.badge{position:absolute;right:150px;top:150px;padding:22px 34px;border-radius:22px;background:#ff3045;color:#fff;font-weight:900;font-size:56px;line-height:1;text-align:center;border:5px dashed rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(255,48,69,.5);opacity:0;animation:badge .35s cubic-bezier(.2,1.6,.4,1) ${s3(at(12, 2))}s both}
 .badge small{display:block;font-size:24px;letter-spacing:.2em;margin-top:6px}
 @keyframes badge{from{opacity:0;transform:scale(3.5) rotate(-40deg)}to{opacity:1;transform:rotate(-9deg)}}
 /* 7 · 10+ */
 #s7{display:grid;place-items:center;align-content:center;text-align:center}
-#s7 .zoom{animation:slowz ${s3(BAR - 0.2)}s linear ${s3(at(12))}s both}
+#s7 .zoom{animation:slowz ${s3(BAR - 0.2)}s linear ${s3(at(13))}s both}
 @keyframes slowz{from{transform:scale(.94)}to{transform:scale(1.06)}}
-.count{font-weight:900;font-size:420px;letter-spacing:-.06em;line-height:.85;counter-reset:n var(--n);animation:count 1s steps(10,end) ${s3(at(12) + 0.05)}s both;background:linear-gradient(180deg,#fff,#dfff00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(223,255,0,.4))}
+.count{font-weight:900;font-size:420px;letter-spacing:-.06em;line-height:.85;counter-reset:n var(--n);animation:count 1s steps(10,end) ${s3(at(13) + 0.05)}s both;background:linear-gradient(180deg,#fff,#dfff00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(223,255,0,.4))}
 .count:before{content:counter(n)}
 @keyframes count{from{--n:0}to{--n:10}}
 .count i{font-style:normal}
 #s7 .cap{font-size:84px;margin-top:20px}
 /* 8 · montage */
-.cut{position:absolute;inset:0;opacity:0;animation:vis ${s3(BEAT * 2)}s linear}
+.cut{position:absolute;inset:0;opacity:0;animation:vis ${s3(BEAT * 3)}s linear}
 .cut:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 45% 50%,rgba(223,255,0,.1),transparent 70%)}
 .inner{position:absolute;inset:0}
 @keyframes drift{from{scale:1}to{scale:1.05}}
@@ -332,13 +329,13 @@ ${flashKeys}
 .pscreen{border-radius:40px;overflow:hidden}.pscreen img{display:block;width:100%;aspect-ratio:390/760;object-fit:cover;object-position:top}
 .idx{position:absolute;right:90px;top:70px;font-family:'Geist Mono';font-weight:700;font-size:84px;color:#dfff00;text-shadow:0 0 30px rgba(223,255,0,.5)}
 .idx small{font-size:.45em;color:rgba(255,255,255,.7)}
-.cap.lbl{position:absolute;left:140px;bottom:50px;font-size:72px}
+.cap.lbl{position:absolute;left:140px;bottom:70px;font-size:72px}
 .cap.lbl .tag{font-family:'Geist Mono';font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:#dfff00;font-weight:700}
 /* 9 · wall */
 #s9{perspective:2000px;background:#000}
-.wallwrap{position:absolute;inset:0;animation:tape ${s3(BEAT)}s cubic-bezier(.4,0,1,1) ${s3(at(19, 3))}s both}
+.wallwrap{position:absolute;inset:0;animation:tape ${s3(BEAT)}s cubic-bezier(.4,0,1,1) ${s3(at(22, 3))}s both}
 @keyframes tape{from{filter:none;transform:none}to{filter:grayscale(1) brightness(.2) blur(4px);transform:translateY(80px) scale(.94)}}
-.wall{position:absolute;left:50%;top:50%;width:3600px;margin-left:-1800px;margin-top:-1100px;display:grid;grid-template-columns:repeat(6,1fr);gap:26px;transform:rotateX(48deg) rotateZ(-22deg);animation:wall ${s3(BAR * 2)}s linear ${s3(at(18))}s both}
+.wall{position:absolute;left:50%;top:50%;width:3600px;margin-left:-1800px;margin-top:-1100px;display:grid;grid-template-columns:repeat(6,1fr);gap:26px;transform:rotateX(48deg) rotateZ(-22deg);animation:wall ${s3(BEAT * 6)}s linear ${s3(at(21, 2))}s both}
 @keyframes wall{from{translate:0 0}to{translate:-420px -560px}}
 .wall img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 #s9 .shade{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.25),rgba(0,0,0,.85))}
@@ -348,11 +345,11 @@ ${flashKeys}
 #s9 .cap{font-size:64px;margin-top:24px}
 /* 10 · nobody */
 #s10{display:grid;place-items:center;align-content:center;text-align:center}
-#s10 .beam{position:absolute;left:50%;top:-200px;width:1100px;height:1500px;margin-left:-550px;background:radial-gradient(50% 60% at 50% 40%,rgba(223,255,0,.16),transparent 70%);opacity:0;animation:fin .3s ease ${s3(at(20, 3))}s both}
+#s10 .beam{position:absolute;left:50%;top:-200px;width:1100px;height:1500px;margin-left:-550px;background:radial-gradient(50% 60% at 50% 40%,rgba(223,255,0,.16),transparent 70%);opacity:0;animation:fin .3s ease ${s3(at(23, 3))}s both}
 #s10 h2{font-size:150px;font-weight:900;letter-spacing:-.05em;line-height:.95;text-transform:uppercase}
 #s10 h2 .huge{font-size:2.1em;color:#dfff00;text-shadow:0 0 60px rgba(223,255,0,.55);letter-spacing:-.06em}
-.ticker{position:absolute;left:0;right:0;height:96px;display:flex;align-items:center;overflow:hidden;background:#dfff00;color:#000;font-weight:900;font-size:48px;letter-spacing:-.01em;text-transform:uppercase;opacity:0;animation:fin .05s linear ${s3(at(21))}s both}
-.ticker div{white-space:nowrap;animation:tick 5s linear ${s3(at(21))}s both}
+.ticker{position:absolute;left:0;right:0;height:96px;display:flex;align-items:center;overflow:hidden;background:#dfff00;color:#000;font-weight:900;font-size:48px;letter-spacing:-.01em;text-transform:uppercase;opacity:0;animation:fin .05s linear ${s3(at(24))}s both}
+.ticker div{white-space:nowrap;animation:tick 5s linear ${s3(at(24))}s both}
 .ticker.t1{top:40px;transform:rotate(-2deg) scale(1.05)}.ticker.t2{bottom:40px;transform:rotate(2deg) scale(1.05);background:#fff}
 .ticker.t2 div{animation-direction:reverse}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-1600px)}}
@@ -362,14 +359,15 @@ ${flashKeys}
 #s11 .url{font-size:96px;font-weight:900;letter-spacing:-.03em;color:#dfff00;text-shadow:0 0 40px rgba(223,255,0,.45)}
 .chips{display:flex;gap:22px}.chip{font-size:36px;font-weight:800;padding:18px 34px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
 .chip.wa{background:#25d366;color:#04210f;border-color:#25d366}
+.legal{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:21px;line-height:1.4;color:rgba(255,255,255,.72);padding:0 330px}
 .red{color:#ff5a6a}.gold{color:#ffd34d}.lime{color:#dfff00}
-.santa{position:absolute;right:90px;bottom:60px;width:260px;opacity:0;animation:up .7s cubic-bezier(.16,1,.3,1) ${s3(at(23))}s both}
+.santa{position:absolute;right:90px;bottom:150px;width:230px;opacity:0;animation:up .7s cubic-bezier(.16,1,.3,1) ${s3(at(26))}s both}
 .santa svg{width:100%;height:auto;overflow:visible}.santa .sc-chute{display:none}
 .santa .sc-arm-r{transform-origin:69px 51px;animation:wave .27s ease-in-out infinite alternate}
 @keyframes wave{from{transform:rotate(-104deg)}to{transform:rotate(-146deg)}}
-.sl2{top:70px;animation:fly2 2.6s cubic-bezier(.5,0,.5,1) ${s3(at(22, 2))}s both}
+.sl2{top:70px;animation:fly2 2.6s cubic-bezier(.5,0,.5,1) ${s3(at(25, 2))}s both}
 @keyframes fly2{0%{opacity:1;transform:translate(2200px,30px) scaleX(-1)}100%{opacity:1;transform:translate(-700px,-10px) scaleX(-1)}}
-.rays2{position:absolute;left:50%;top:40%;width:2400px;height:2400px;margin:-1200px;background:repeating-conic-gradient(from 0deg,rgba(223,255,0,.22) 0 4deg,transparent 4deg 14deg);-webkit-mask-image:radial-gradient(circle,#000 6%,transparent 55%);opacity:0;animation:rays 2.2s ease-out ${s3(at(24))}s both}
+.rays2{position:absolute;left:50%;top:40%;width:2400px;height:2400px;margin:-1200px;background:repeating-conic-gradient(from 0deg,rgba(223,255,0,.22) 0 4deg,transparent 4deg 14deg);-webkit-mask-image:radial-gradient(circle,#000 6%,transparent 55%);opacity:0;animation:rays 2.2s ease-out ${s3(at(29))}s both}
 .fade{position:absolute;inset:0;background:#000;opacity:0;animation:fin 1.2s ease-in ${s3(DURATION - 1.25)}s both}
 </style></head><body><div class="stage"><div class="rgbw"><div class="cam"><div class="pulse"><div class="hand">
 <div class="night"></div>
@@ -378,13 +376,13 @@ ${flashKeys}
 <section class="sc" id="s0" style="--a:0s;--b:${s3(at(2) - 0.2)}s;--out:zout">
   <div class="bgshot" style="background-image:url(${shot("consoledealers", "desktop")})"></div>
   <div class="rec">REC · 2027</div>
-  ${caption([["POV:", "hl"], ["you're"], ["starting"], ["/"], ["a"], ["business"], ["in"], ["2027", "gd"], ["👀"]], 0.2, 0.26, "first")}
-  ${caption([["…and"], ["nobody"], ["can"], ["/"], ["find"], ["you", "rd"], ["online.", "rd"], ["😬"]], at(1) + 0.1, 0.26, "second")}
+  ${caption([["POV:", "hl"], ["you're"], ["starting"], ["/"], ["a"], ["business"], ["in"], ["2027.", "gd"]], 0.2, 0.22, "first")}
+  ${caption([["…and"], ["nobody"], ["can"], ["/"], ["find"], ["you", "rd"], ["online.", "rd"]], at(1) + 0.1, 0.22, "second")}
 </section>
 
 <section class="sc hard" id="s1" style="--a:${s3(at(2))}s;--b:${s3(at(3))}s">
   ${[["New year.", "#000", "#fff"], ["New hustle.", "#dfff00", "#000"], ["New brand.", "#fff", "#000"], ["New website?", "#000", "#dfff00"]].map(([w, bg, c], i) => `<div class="word" style="background:${bg};animation-delay:${s3(at(2, i))}s"><b style="color:${c}">${w}</b></div>`).join("")}
-  ${sticker("🤔", at(2, 3) + 0.08, 1480, 640, 170, 10)}
+  
 </section>
 
 <section class="sc hard" id="s2" style="--a:${s3(at(3))}s;--b:${s3(at(4))}s">
@@ -393,75 +391,76 @@ ${flashKeys}
   <div class="fly">2027</div>
 </section>
 
-<section class="sc" id="s3" style="--a:${s3(at(4))}s;--b:${s3(at(6) - 0.2)}s;--out:zout">
+<section class="sc" id="s3" style="--a:${s3(at(4))}s;--b:${s3(at(7) - 0.2)}s;--out:zout">
   <div class="shock" style="animation-delay:${s3(at(4))}s"></div><div class="shock" style="animation-delay:${s3(at(4) + 0.12)}s;border-color:#ffd34d"></div>
   ${logo(1240)}
-  <div class="eyebrow up" style="animation-delay:${s3(at(5))}s">🎄 Season's greetings from Nuuhaven</div>
-  ${sticker("🔥", at(5, 1), 230, 640, 140, -12)}${sticker("🎄", at(5, 2), 1560, 600, 160, 10)}${sticker("✨", at(5, 3), 1420, 170, 110, 0)}
+  <div class="eyebrow up" style="animation-delay:${s3(at(5))}s">Season's greetings from Nuuhaven</div>
+  
 </section>
 <div>${fireworks(480, 330, at(4), 46, "#ffd34d")}${fireworks(1440, 300, at(4, 1), 46, "#ff6b78")}${fireworks(960, 220, at(4, 2), 54, "#dfff00")}${fireworks(300, 560, at(4, 3), 36, "#7ee0ff")}${fireworks(1650, 580, at(5), 36, "#ff9ae0")}${fireworks(800, 700, at(5, 2), 30, "#ffd34d")}</div>
 <div class="sleigh sl1">${sleighSvg(true)}</div>
 
-<section class="sc" id="s4" style="--a:${s3(at(6))}s;--b:${s3(at(8) - 0.2)}s;--in:win;--out:zout">
+<section class="sc" id="s4" style="--a:${s3(at(7))}s;--b:${s3(at(9) - 0.2)}s;--in:win;--out:zout">
   <div class="treeimg"><img src="${BASE}/images/festive/tree-3d.jpg"></div>
-  ${caption([["This"], ["festive"], ["season,"], ["/"], ["Nuuhaven", "hl"], ["/"], ["is"], ["giving"], ["back", "gd"], ["🎁"]], at(6) + 0.05, 0.16, "a")}
-  <div class="gifts"><h1><span class="slam" style="animation-delay:${s3(at(7))}s"><span class="serif">The gifts</span></span><span class="slam red" style="animation-delay:${s3(at(7, 1))}s">are on us.</span></h1></div>
-  ${confetti(at(7), 80, 960, 420)}
+  ${caption([["This"], ["festive"], ["season,"], ["/"], ["Nuuhaven", "hl"], ["/"], ["is"], ["giving"], ["back.", "gd"]], at(7) + 0.05, 0.16, "a")}
+  <div class="gifts"><h1><span class="slam" style="animation-delay:${s3(at(8))}s"><span class="serif">The gifts</span></span><span class="slam red" style="animation-delay:${s3(at(8, 1))}s">are on us.</span></h1></div>
+  ${confetti(at(8), 80, 960, 420)}
 </section>
 
-<section class="sc" id="s5" style="--a:${s3(at(8))}s;--b:${s3(at(10) - 0.2)}s;--in:zin;--out:wout">
+<section class="sc" id="s5" style="--a:${s3(at(9))}s;--b:${s3(at(11) - 0.2)}s;--in:zin;--out:wout">
   <div class="rays"></div>
-  <div class="giftwrap"><div class="box"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="lid"><div class="top"></div><div class="bow">🎀</div></div></div></div>
-  ${confetti(at(8, 1), 120, 960, 660)}
+  <div class="giftwrap"><div class="box"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div></div><div class="bow"><i></i><i></i><b></b></div></div>
+  ${confetti(at(9, 1), 120, 960, 660)}
   <div class="big10"><b>10%</b><span>Off everything</span></div>
   <div class="cards">
-    <div class="card" style="animation-delay:${s3(at(9))}s"><b>FREE</b><span>Website hosting<small>Fast, secure hosting for 12 months</small></span></div>
-    <div class="card" style="animation-delay:${s3(at(9, 1))}s"><b>FREE</b><span>Domain name<small>Your business name online, 12 months</small></span></div>
-    <div class="card" style="animation-delay:${s3(at(9, 2))}s"><b>2027</b><span>New Business Owner<small>Ends ${CAMPAIGN.endsLabel}</small></span></div>
+    <div class="card" style="animation-delay:${s3(at(10))}s"><b>FREE</b><span>Website hosting<small>Fast, secure hosting for 12 months</small></span></div>
+    <div class="card" style="animation-delay:${s3(at(10, 1))}s"><b>FREE</b><span>Domain name<small>Your business name online, 12 months</small></span></div>
+    <div class="card" style="animation-delay:${s3(at(10, 2))}s"><b>2027</b><span>New Business Owner<small>Ends ${CAMPAIGN.endsLabel}</small></span></div>
   </div>
-  ${sticker("💸", at(9, 3), 250, 160, 150, -14)}
+  
 </section>
 
-<section class="sc" id="s6" style="--a:${s3(at(10))}s;--b:${s3(at(12) - 0.2)}s;--in:win;--out:zout">
-  <div class="tag2 up" style="animation-delay:${s3(at(10))}s">Festive prices</div>
-  <h2 class="slam" style="animation-delay:${s3(at(10))}s">Every product, <span class="lime">10% off.</span></h2>
+<section class="sc" id="s6" style="--a:${s3(at(11))}s;--b:${s3(at(13) - 0.2)}s;--in:win;--out:zout">
+  <div class="tag2 up" style="animation-delay:${s3(at(11))}s">Festive prices</div>
+  <h2 class="slam" style="animation-delay:${s3(at(11))}s">Every product, <span class="lime">10% off.</span></h2>
   <div class="list">${priceRows}</div>
   <div class="badge">10% OFF<small>EVERYTHING</small></div>
 </section>
 
-<section class="sc" id="s7" style="--a:${s3(at(12))}s;--b:${s3(at(13) - 0.2)}s;--in:zin;--out:zout">
+<section class="sc" id="s7" style="--a:${s3(at(13))}s;--b:${s3(at(14) - 0.2)}s;--in:zin;--out:zout">
   <div class="zoom"><div class="count"><i>+</i></div>
-  ${caption([["websites"], ["in"], ["the"], ["past"], ["/"], ["6", "hl"], ["months", "hl"], ["alone.", "gd"], ["🤯"]], at(12) + 0.6, 0.15)}</div>
+  ${caption([["websites"], ["in"], ["the"], ["past"], ["/"], ["6", "hl"], ["months", "hl"], ["alone.", "gd"]], at(13) + 0.6, 0.15)}</div>
 </section>
 
-<section class="sc hard" id="s8" style="--a:${s3(at(13))}s;--b:${s3(at(18))}s">${montage}</section>
+<section class="sc hard" id="s8" style="--a:${s3(at(14))}s;--b:${s3(at(21, 2))}s">${montage}</section>
 
-<section class="sc hard" id="s9" style="--a:${s3(at(18))}s;--b:${s3(at(20))}s">
+<section class="sc hard" id="s9" style="--a:${s3(at(21, 2))}s;--b:${s3(at(23))}s">
   <div class="wallwrap"><div class="wall">${wallTiles}</div><div class="shade"></div>
-  <div class="mid"><h2><span class="slam" style="animation-delay:${s3(at(18, 1))}s"><span class="lime">10+</span> live</span><span class="slam" style="animation-delay:${s3(at(18, 2))}s">websites.</span></h2>
-  ${caption([["Built"], ["by"], ["Nuuhaven", "hl"], ["in"], ["6"], ["months.", "gd"]], at(18, 3), 0.13)}</div></div>
-  ${sticker("🤯", at(19), 1500, 200, 150, 12)}
+  <div class="mid"><h2><span class="slam" style="animation-delay:${s3(at(21, 3))}s"><span class="lime">10+</span> live</span><span class="slam" style="animation-delay:${s3(at(22))}s">websites.</span></h2>
+  ${caption([["Built"], ["by"], ["Nuuhaven", "hl"], ["in"], ["6"], ["months.", "gd"]], at(22, 1), 0.13)}</div></div>
+  
 </section>
 
-<section class="sc hard" id="s10" style="--a:${s3(at(20))}s;--b:${s3(at(22) - 0.02)}s">
-  <div class="beam"></div><div class="shock" style="animation-delay:${s3(at(20, 3))}s"></div>
-  <h2><span class="slam" style="animation-delay:${s3(at(20))}s">Nobody</span><span class="slam" style="animation-delay:${s3(at(20, 1))}s">builds websites</span><span class="slam" style="animation-delay:${s3(at(20, 2))}s">like</span><span class="slam huge" style="animation-delay:${s3(at(20, 3))}s">Nuuhaven.</span></h2>
+<section class="sc hard" id="s10" style="--a:${s3(at(23))}s;--b:${s3(at(25) - 0.02)}s">
+  <div class="beam"></div><div class="shock" style="animation-delay:${s3(at(23, 3))}s"></div>
+  <h2><span class="slam" style="animation-delay:${s3(at(23))}s">Nobody</span><span class="slam" style="animation-delay:${s3(at(23, 1))}s">builds websites</span><span class="slam" style="animation-delay:${s3(at(23, 2))}s">like</span><span class="slam huge" style="animation-delay:${s3(at(23, 3))}s">Nuuhaven.</span></h2>
   <div class="ticker t1"><div>${"Custom-built ✦ No templates ✦ Every one live ✦ ".repeat(6)}</div></div>
   <div class="ticker t2"><div>${"Design ✦ Build ✦ Launch ✦ Grow ✦ ".repeat(8)}</div></div>
 </section>
 
-<section class="sc" id="s11" style="--a:${s3(at(22))}s;--b:${s3(DURATION + 5)}s;--in:zin">
+<section class="sc" id="s11" style="--a:${s3(at(25))}s;--b:${s3(DURATION + 5)}s;--in:zin">
   <div class="rays2"></div>
-  ${logo(600, `opacity:0;animation:slam .45s cubic-bezier(.2,1.4,.4,1) ${s3(at(22))}s both`)}
-  <div class="eyebrow up" style="animation-delay:${s3(at(22, 1))}s">Offer ends ${CAMPAIGN.endsLabel}</div>
-  <h2 class="slam" style="animation-delay:${s3(at(22, 2))}s">10% off. <span class="red">Hosting & domain free.</span></h2>
-  <div class="url slam" style="animation-delay:${s3(at(23))}s">nuuhaven.com/offer</div>
-  <div class="chips up" style="animation-delay:${s3(at(23, 1))}s"><span class="chip wa">WhatsApp 067 717 9269</span><span class="chip">tshepang@nuuhaven.com</span></div>
-  ${sticker("👆", at(23, 2), 1330, 650, 110, -10)}
+  ${logo(600, `opacity:0;animation:slam .45s cubic-bezier(.2,1.4,.4,1) ${s3(at(25))}s both`)}
+  <div class="eyebrow up" style="animation-delay:${s3(at(25, 1))}s">Offer ends ${CAMPAIGN.endsLabel}</div>
+  <h2 class="slam" style="animation-delay:${s3(at(25, 2))}s">10% off. <span class="red">Hosting & domain free.</span></h2>
+  <div class="url slam" style="animation-delay:${s3(at(26))}s">nuuhaven.com/offer</div>
+  <div class="chips up" style="animation-delay:${s3(at(26, 1))}s"><span class="chip wa">WhatsApp 067 717 9269</span><span class="chip">tshepang@nuuhaven.com</span></div>
+  <div class="legal up" style="animation-delay:${s3(at(27))}s">Terms and conditions apply. 10% off every Nuuhaven product, plus free hosting and a free domain for 12 months on new websites. Valid until ${CAMPAIGN.endsLabel}.</div>
+  
 </section>
 <div class="sleigh sl2">${sleighSvg(false)}</div>
 <div class="santa">${SANTA_SVG}</div>
-${confetti(at(24), 140, 960, 300)}
+${confetti(at(29), 140, 960, 300)}
 <div class="fg flakes">${flakes(12, true)}</div>${garland}
 </div></div></div>
 <div class="speed"></div><div class="burn"></div><div class="flash"></div><div class="gl">${slices}</div>
