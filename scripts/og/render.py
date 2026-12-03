@@ -445,9 +445,10 @@ TRANSPARENT = page(
 )
 
 
-def clean_logo(size):
-    """The neon logo as light over black, turned into real transparency: the
-    glow stays (semi-transparent), the dark smoky halo baked into the artwork goes."""
+def clean_logo(size, keep_haze=False):
+    """The neon logo as light over black, turned into real transparency: the dark
+    smoky halo baked into the artwork goes, and so does the soft glow unless
+    keep_haze (for compositing before a single dehaze pass)."""
     import numpy as np
     from PIL import Image
     src = Image.open(os.path.join(PUB, "images", "brand", "logo-transparent.png")).convert("RGBA").resize(size, Image.LANCZOS)
@@ -455,7 +456,24 @@ def clean_logo(size):
     c = np.asarray(Image.alpha_composite(black, src)).astype(np.float32)[..., :3] / 255.0
     a = np.clip((c.max(axis=2) - 0.04) / 0.96, 0, 1)
     rgb = np.where(a[..., None] > 1e-4, c / np.maximum(c.max(axis=2, keepdims=True), 1e-4), 0)
-    return Image.fromarray((np.dstack([np.clip(rgb, 0, 1), a]) * 255).astype(np.uint8), "RGBA")
+    logo = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), a]) * 255).astype(np.uint8), "RGBA")
+    return logo if keep_haze else dehaze(logo)
+
+
+def dehaze(img):
+    """Fully transparent logo: drop the soft semi-transparent glow that reads as a
+    cloud behind the logo on light or coloured backgrounds, keeping crisp edges.
+    The flare under the letters keeps only its bright core line."""
+    import numpy as np
+    from PIL import Image
+    px = np.asarray(img.convert("RGBA")).astype(np.float32)
+    a = px[..., 3] / 255.0
+    rows = np.arange(a.shape[0], dtype=np.float32)[:, None] / a.shape[0]
+    flare = np.clip((rows - 0.78) / 0.034, 0, 1)
+    a = np.clip((a - 0.5) / 0.35, 0, 1) * (1 - flare) + np.clip((a - 0.82) / 0.12, 0, 1) * flare
+    px[..., 3] = a * 255
+    px[..., :3][a == 0] = 0
+    return Image.fromarray(px.astype(np.uint8), "RGBA")
 
 
 def shoot(name, html, out, w, h, transparent=False):
@@ -486,7 +504,7 @@ if __name__ == "__main__":
         shoot("profile", PROFILE, os.path.join(PUB, "images", "festive", "nuuhaven-festive-profile.png"), 1080, 1080)
         dressing = os.path.join(PUB, "images", "festive", "nuuhaven-festive-logo.png")
         shoot("logo", TRANSPARENT, dressing, 2400, 873, transparent=True)
-        Image.alpha_composite(clean_logo((2400, 873)), Image.open(dressing).convert("RGBA")).save(dressing, optimize=True)
+        dehaze(Image.alpha_composite(clean_logo((2400, 873), keep_haze=True), Image.open(dressing).convert("RGBA"))).save(dressing, optimize=True)
         shoot("profile-hd", PROFILE_HD, os.path.join(PUB, "images", "festive", "nuuhaven-festive-profile-hd.png"), 2048, 2048)
     os.makedirs(os.path.join(PUB, "og"), exist_ok=True)
     os.makedirs(os.path.join(PUB, "images", "campaign"), exist_ok=True)
