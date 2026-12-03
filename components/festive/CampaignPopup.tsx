@@ -45,12 +45,16 @@ export default function CampaignPopup() {
       const last = Number(localStorage.getItem(SEEN) ?? 0);
       if (Date.now() - last < QUIET_DAYS * 864e5) return;
     } catch {}
+    // Never over an intro: wait until the opening animation is done, give the
+    // visitor time with the first screen, then offer it once they've scrolled
+    // past it.
     let timer = 0;
     let fired = false;
-    const go = () => { if (fired) return; fired = true; window.clearTimeout(timer); removeEventListener("scroll", onScroll); show(); };
-    const onScroll = () => { if (scrollY > document.documentElement.scrollHeight * 0.35) go(); };
+    let armed = false;
+    const go = () => { if (fired) return; fired = true; removeEventListener("scroll", onScroll); show(); };
+    const onScroll = () => { if (armed && scrollY > innerHeight * 1.2) go(); };
     const off = afterIntro(() => {
-      timer = window.setTimeout(go, 14000);
+      timer = window.setTimeout(() => { armed = true; onScroll(); }, 9000);
       addEventListener("scroll", onScroll, { passive: true });
     });
     return () => { off(); window.clearTimeout(timer); removeEventListener("scroll", onScroll); };

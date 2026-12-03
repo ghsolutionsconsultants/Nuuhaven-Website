@@ -373,8 +373,62 @@ LOGO_FESTIVE_SVG = os.path.join(PUB, "images", "festive", "logo-festive.svg")
 def festive_logo(width):
     """The Nuuhaven logo with its Christmas dressing on top (hat, snow, lights)."""
     return (f'<div style="position:relative;width:{width}px;aspect-ratio:4521/1644;margin:0 auto">'
-            f'<img src="{img("images/brand/logo-transparent.png")}" style="position:absolute;inset:0;width:100%;height:100%">'
+            f'<img src="{img("images/brand/logo-clean-transparent.png")}" style="position:absolute;inset:0;width:100%;height:100%">'
             f'<img src="file://{LOGO_FESTIVE_SVG}" style="position:absolute;inset:0;width:100%;height:100%"></div>')
+
+
+def ornament(x, y, r, string):
+    return (f'<line x1="{x}" y1="-10" x2="{x}" y2="{y - r - 14}" stroke="#d9b25a" stroke-width="3"/>'
+            f'<rect x="{x - r * 0.28}" y="{y - r - 16}" width="{r * 0.56}" height="{r * 0.36}" rx="4" fill="url(#gold)"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#{string})"/>'
+            f'<ellipse cx="{x - r * 0.35}" cy="{y - r * 0.38}" rx="{r * 0.3}" ry="{r * 0.18}" fill="#fff" opacity=".7" transform="rotate(-30 {x - r * 0.35} {y - r * 0.38})"/>'
+            f'<path d="M {x - r} {y} Q {x} {y + r * 0.35} {x + r} {y}" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>')
+
+
+def holly(x, y, s, flip):
+    t = f'translate({x} {y}) scale({-s if flip else s} {s})'
+    leaf = 'M0 0 C 20 -18 46 -14 64 -34 C 60 -22 74 -16 70 -6 C 82 -4 84 8 76 14 C 84 22 74 32 64 30 C 60 40 46 38 40 30 C 26 38 8 22 0 0 Z'
+    return (f'<g transform="{t}"><path d="{leaf}" fill="url(#leaf)"/><path d="M0 0 C 24 4 46 10 70 6" stroke="#0b3d22" stroke-width="3" fill="none"/>'
+            f'<g transform="rotate(64)"><path d="{leaf}" fill="url(#leaf)"/><path d="M0 0 C 24 4 46 10 70 6" stroke="#0b3d22" stroke-width="3" fill="none"/></g>'
+            f'<circle cx="-6" cy="-14" r="15" fill="url(#berry)"/><circle cx="14" cy="-22" r="13" fill="url(#berry)"/><circle cx="4" cy="4" r="14" fill="url(#berry)"/>'
+            f'<circle cx="-10" cy="-19" r="4" fill="#fff" opacity=".6"/><circle cx="10" cy="-27" r="3.5" fill="#fff" opacity=".6"/></g>')
+
+
+def bokeh_dots(w, h, n, seed):
+    import random
+    rr = random.Random(seed)
+    cols = ["255,179,92", "255,107,107", "125,211,255", "255,224,138", "157,255,154", "255,154,224"]
+    out = ""
+    for _ in range(n):
+        c = rr.choice(cols)
+        s = rr.uniform(60, 220)
+        out += f'<div style="position:absolute;left:{rr.uniform(0, w):.0f}px;top:{rr.uniform(0, h):.0f}px;width:{s:.0f}px;height:{s:.0f}px;margin:-{s/2:.0f}px 0 0 -{s/2:.0f}px;border-radius:50%;background:radial-gradient(circle,rgba({c},.5),rgba({c},0) 70%);filter:blur(8px)"></div>'
+    return out
+
+
+# 2048x2048 Christmas profile picture, composed to sit inside a round crop.
+PROFILE_HD = page(
+    '<div class="pbg"></div>' + bokeh_dots(2048, 2048, 34, 5) + snow(2048, 2048, 260, 9)
+    + f"""<svg viewBox="0 0 2048 2048" width="2048" height="2048" style="position:absolute;inset:0">
+      <defs>
+        <radialGradient id="o1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a88"/><stop offset="1" stop-color="#8e1222"/></radialGradient>
+        <radialGradient id="o2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#b5850f"/></radialGradient>
+        <radialGradient id="o3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7ef0b0"/><stop offset="1" stop-color="#0d5a35"/></radialGradient>
+        <radialGradient id="o4" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f2ff7a"/><stop offset="1" stop-color="#7f9300"/></radialGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#b98a12"/></linearGradient>
+        <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fbf74"/><stop offset="1" stop-color="#0f5a33"/></linearGradient>
+        <radialGradient id="berry" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff6b78"/><stop offset="1" stop-color="#9c0f20"/></radialGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd36b" stop-opacity=".35"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="1024" cy="1040" rx="900" ry="560" fill="url(#glow)"/>
+      {ornament(700, 330, 62, "o1")}{ornament(860, 250, 48, "o2")}{ornament(1024, 380, 70, "o3")}{ornament(1190, 260, 50, "o4")}{ornament(1350, 340, 60, "o2")}
+      {holly(430, 1520, 2.1, False)}{holly(1618, 1520, 2.1, True)}
+    </svg>
+    <div style="position:absolute;inset:0;display:grid;place-items:center"><div style="margin-top:60px">{festive_logo(1640)}</div></div>
+    <div style="position:absolute;left:0;right:0;top:1395px;text-align:center"><span style="font-family:'Geist Mono';font-size:46px;letter-spacing:.28em;color:#ffd34d;text-transform:uppercase">Season's greetings · 2027</span></div>""",
+    """.pbg{position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 52%,rgba(223,255,0,.12),transparent 70%),radial-gradient(70% 60% at 20% 15%,rgba(214,40,57,.35),transparent 60%),radial-gradient(70% 60% at 85% 90%,rgba(31,122,77,.45),transparent 60%),linear-gradient(180deg,#0a1d12,#020403)}""",
+    w=2048, h=2048,
+)
 
 
 PROFILE = page(
@@ -383,11 +437,25 @@ PROFILE = page(
     """.pbg{position:absolute;inset:0;background:radial-gradient(48% 48% at 50% 52%,rgba(223,255,0,.10),transparent 70%),radial-gradient(70% 70% at 50% 50%,#101010,#000)}""",
     w=1080, h=1080,
 )
+# Only the Christmas dressing; the logo underneath is cleaned up in Python (see clean_logo).
 TRANSPARENT = page(
-    festive_logo(2400),
+    f'<img src="file://{LOGO_FESTIVE_SVG}" style="position:absolute;inset:0;width:2400px;height:873px">',
     "html,body{background:transparent !important}",
     w=2400, h=873,
 )
+
+
+def clean_logo(size):
+    """The neon logo as light over black, turned into real transparency: the
+    glow stays (semi-transparent), the dark smoky halo baked into the artwork goes."""
+    import numpy as np
+    from PIL import Image
+    src = Image.open(os.path.join(PUB, "images", "brand", "logo-transparent.png")).convert("RGBA").resize(size, Image.LANCZOS)
+    black = Image.new("RGBA", size, (0, 0, 0, 255))
+    c = np.asarray(Image.alpha_composite(black, src)).astype(np.float32)[..., :3] / 255.0
+    a = np.clip((c.max(axis=2) - 0.04) / 0.96, 0, 1)
+    rgb = np.where(a[..., None] > 1e-4, c / np.maximum(c.max(axis=2, keepdims=True), 1e-4), 0)
+    return Image.fromarray((np.dstack([np.clip(rgb, 0, 1), a]) * 255).astype(np.uint8), "RGBA")
 
 
 def shoot(name, html, out, w, h, transparent=False):
@@ -413,8 +481,13 @@ if __name__ == "__main__":
     with open(LOGO_FESTIVE_SVG, "w") as fh:
         fh.write(ART["logo"])
     if not want or "profile" in want:
+        from PIL import Image
+        clean_logo((2400, 873)).save(os.path.join(PUB, "images", "brand", "logo-clean-transparent.png"), optimize=True)
         shoot("profile", PROFILE, os.path.join(PUB, "images", "festive", "nuuhaven-festive-profile.png"), 1080, 1080)
-        shoot("logo", TRANSPARENT, os.path.join(PUB, "images", "festive", "nuuhaven-festive-logo.png"), 2400, 873, transparent=True)
+        dressing = os.path.join(PUB, "images", "festive", "nuuhaven-festive-logo.png")
+        shoot("logo", TRANSPARENT, dressing, 2400, 873, transparent=True)
+        Image.alpha_composite(clean_logo((2400, 873)), Image.open(dressing).convert("RGBA")).save(dressing, optimize=True)
+        shoot("profile-hd", PROFILE_HD, os.path.join(PUB, "images", "festive", "nuuhaven-festive-profile-hd.png"), 2048, 2048)
     os.makedirs(os.path.join(PUB, "og"), exist_ok=True)
     os.makedirs(os.path.join(PUB, "images", "campaign"), exist_ok=True)
     for name, html in PAGES.items():

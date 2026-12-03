@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>encode a/v</title>
+<script src="mux.js"></script>
+<script src="soundtrack.js"></script>
+<script>
+// Encodes captured frames (H.264) plus the synthesised soundtrack (AAC) into one MP4.
+window.encodeAV = async function (n, fps, w, h, base, vBitrate, duration) {
+  const vs = []; let avcC = null; let err = null;
+  const venc = new VideoEncoder({
+    output: (c, meta) => { if (!avcC && meta && meta.decoderConfig && meta.decoderConfig.description) avcC = new Uint8Array(meta.decoderConfig.description); const b = new Uint8Array(c.byteLength); c.copyTo(b); vs.push({ data: b, key: c.type === "key" }); },
+    error: (e) => { err = String(e); },
+  });
+  venc.configure({ codec: "avc1.640034", width: w, height: h, bitrate: vBitrate, framerate: fps, avc: { format: "avc" }, latencyMode: "quality", bitrateMode: "variable" });
+  for (let i = 0; i < n; i++) {
+    const blob = await (await fetch(`${base}/f${String(i).padStart(5, "0")}.jpg`)).blob();
+    const bmp = await createImageBitmap(blob);
+    const vf = new VideoFrame(bmp, { timestamp: Math.round((i * 1e6) / fps), duration: Math.round(1e6 / fps) });
+    venc.encode(vf, { keyFrame: i % (fps * 2) === 0 });
+    vf.close(); bmp.close();
+    while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4));
+    if (err) throw new Error(err);
+  }
+  await venc.flush();
+
+  const sr = 48000, bitrate = 192000;
+  const buf = await window.renderSoundtrack(duration, sr);
+  const as = []; let asc = null;
+  const aenc = new AudioEncoder({
+    output: (c, meta) => { if (!asc && meta && meta.decoderConfig && meta.decoderConfig.description) asc = new Uint8Array(meta.decoderConfig.description); const b = new Uint8Array(c.byteLength); c.copyTo(b); as.push({ data: b }); },
+    error: (e) => { err = String(e); },
+  });
+  aenc.configure({ codec: "mp4a.40.2", sampleRate: sr, numberOfChannels: 2, bitrate });
+  const L = buf.getChannelData(0), R = buf.getChannelData(1);
+  for (let i = 0; i < buf.length; i += 1024) {
+    const k = Math.min(1024, buf.length - i);
+    const data = new Float32Array(k * 2);
+    data.set(L.subarray(i, i + k), 0); data.set(R.subarray(i, i + k), k);
+    const ad = new AudioData({ format: "f32-planar", sampleRate: sr, numberOfFrames: k, numberOfChannels: 2, timestamp: Math.round((i * 1e6) / sr), data });
+    aenc.encode(ad); ad.close();
+  }
+  await aenc.flush();
+  if (err) throw new Error(err);
+  if (!asc) asc = new Uint8Array([0x11, 0x90]); // AAC-LC, 48 kHz, stereo
+  window.__mp4 = window.muxMp4(vs, avcC, w, h, fps, { samples: as, asc, sampleRate: sr, channels: 2, bitrate });
+  return [window.__mp4.length, vs.length, as.length];
+};
+</script>
