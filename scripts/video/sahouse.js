@@ -181,7 +181,7 @@
         for (let k = 0; k < 4; k++) if (on(k * 4)) { kick(at(bar, k * 4), k ? 0.84 : 0.92); if (k % 2) clap(at(bar, k * 4)); }
         for (let s = 0; s < 16; s++) if (on(s)) {
           const sw = s % 2 ? 0.028 : 0;
-          hat(at(bar, s) + sw, s % 4 === 2 ? 0 : s % 2 ? 0.03 : 0.02, false, 0.2);
+          if (s % 4 !== 2) hat(at(bar, s) + sw, s % 2 ? 0.03 : 0.02, false, 0.2);
           shaker(at(bar, s) + sw, s % 4 === 2 ? 0.045 : 0.022, s % 2 ? 0.45 : -0.45);
         }
         [2, 6, 10, 14].forEach((s) => on(s) && hat(at(bar, s), 0.06, true, -0.1));

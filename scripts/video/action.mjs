@@ -509,8 +509,8 @@ if (previewAt) {
 } else {
   const t0 = Date.now();
   for (let i = 0; i < (encodeOnly ? 0 : FRAMES); i++) {
-    await ev(`seek(${(i / FPS).toFixed(5)}); new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))`);
-    const s = await send("Page.captureScreenshot", { format: "jpeg", quality: 94 });
+    await ev(`seek(${(i / FPS).toFixed(5)}); Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), new Promise(r => setTimeout(r, 400))])`);
+    const s = await Promise.race([send("Page.captureScreenshot", { format: "jpeg", quality: 94 }), sleep(20000).then(() => { throw new Error(`frame ${i} capture timed out`); })]);
     fs.writeFileSync(path.join(FRAMES_DIR, `f${String(i).padStart(5, "0")}.jpg`), Buffer.from(s.result.data, "base64"));
     if (i % 120 === 0) console.log(`frame ${i}/${FRAMES}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   }
