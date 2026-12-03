@@ -1,8 +1,9 @@
 // Original South African house score for the 60 s action cut (action.mjs),
 // synthesised offline: no samples, nothing licensed, no borrowed melodies.
-// Early-90s house bones (organ bass, house piano stabs, four-on-the-floor,
-// shuffled hats, tambourine) with a South African deep-house spin (congas,
-// syncopated rims, swung shakers, warm pads, a vowel "ah" vocal hook).
+// Early-90s New York house bones: a bright M1-style organ riff over a minimal
+// two-chord vamp, organ bass, 909-style kick, clap and off-beat open hats,
+// tambourine; with a light South African deep-house spin (congas, rims, swung
+// shakers) and a chanted "oh" vocal hook. All parts are original.
 // 120 BPM: one beat is exactly 15 frames at 30 fps; 30 bars = 60 s.
 // Cue sheet in beats (4 a bar), matching action.mjs:
 //   0-8 hook (filtered keys)   8-12 word hits   12-15 countdown, 15 gap
@@ -19,19 +20,17 @@
     const i = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
     return 440 * Math.pow(2, (i - 9) / 12 + (Number(m[3]) - 4));
   };
-  // Am9 | Fmaj9 | G6 | Em7
-  const PROG = [
-    { r: "A1", o: "A2", f: "E2", t: "C2", keys: ["G3", "B3", "C4", "E4"] },
-    { r: "F1", o: "F2", f: "C2", t: "A1", keys: ["E3", "G3", "A3", "C4"] },
-    { r: "G1", o: "G2", f: "D2", t: "B1", keys: ["E3", "G3", "B3", "D4"] },
-    { r: "E1", o: "E2", f: "B1", t: "G1", keys: ["D3", "G3", "B3", "D4"] },
-  ];
-  const ORGAN_BASS = [[0, "r", 2], [3, "o", 1], [4, "r", 1], [6, "f", 2], [8, "r", 2], [11, "o", 1], [12, "t", 2], [14, "f", 1]];
-  const STABS = [[0, 3], [3, 2], [6, 2], [10, 2], [12, 3]];
+  // Am7 | Dm7, the hypnotic two-chord vamp
+  const AM = { r: "A1", o: "A2", f: "E2", t: "C2", keys: ["G3", "C4", "E4"], top: ["A4", "G4", "E4"] };
+  const DM = { r: "D2", o: "D3", f: "A1", t: "F2", keys: ["F3", "A3", "C4"], top: ["D4", "C4", "A3"] };
+  const PROG = [AM, DM, AM, DM];
+  const ORGAN_BASS = [[0, "r", 2], [6, "o", 1], [8, "r", 2], [11, "f", 1], [14, "r", 1]];
+  // The organ riff: [step, which top note, length in steps]
+  const RIFF = [[0, 0, 2], [3, 1, 1], [4, 0, 1], [7, 2, 2], [10, 1, 1], [11, 0, 2], [14, 2, 1]];
   const CONGA = [[1, "hi"], [3, "lo"], [6, "hi"], [7, "hi"], [10, "lo"], [13, "hi"], [14, "mute"]];
   const RIM = [3, 7, 10, 14];
   // The "ah" hook (original): long, held phrases over two bars
-  const HOOK = [["E4", 0, 6], ["G4", 6, 2], ["A4", 8, 6], ["C5", 14, 2], ["B4", 16, 4], ["A4", 20, 4], ["G4", 24, 3], ["E4", 27, 5]];
+  const HOOK = [["E4", 0, 3], ["D4", 3, 1], ["C4", 4, 2], ["A3", 6, 4], ["C4", 10, 1], ["D4", 11, 1], ["E4", 12, 4]];
   const GROOVE = [[16, 52], [56, 91], [96, 120]];
 
   window.renderSoundtrack = async function (duration, sampleRate) {
@@ -108,6 +107,12 @@
       const f = hz(n);
       [[1, 1, "triangle"], [2, 0.5, "sine"], [3, 0.25, "sine"], [4.02, 0.12, "sine"], [6.01, 0.05, "sine"]].forEach(([m, a, type]) => tone(t, f * m, dur / Math.sqrt(m), { type, gain: gain * a, attack: 0.002, wet: 0.28, pan, bus, lp: 6000 }));
     };
+    // Bright M1-style house organ: drawbar partials, key click, fast decay, two-voice chorus
+    const m1 = (t, notes, dur, gain = 0.05, bus = drum) => notes.forEach((n, i) => {
+      const f = hz(n);
+      [[1, 1], [2, 0.8], [3, 0.5], [4, 0.35], [6, 0.18], [8, 0.1]].forEach(([m, a]) => [-6, 6].forEach((dt) => tone(t + i * 0.003, f * m, Math.max(0.14, dur), { gain: gain * a * 0.5, attack: 0.002, hold: dur * 0.3, detune: dt, wet: 0.3, pan: dt < 0 ? -0.25 : 0.25, bus })));
+      noise(t, 0.012, { type: "bandpass", f: 2600, q: 2, gain: gain * 0.6, wet: 0.05, bus });
+    });
     const stab = (t, notes, dur, gain = 0.05, bus = drum) => notes.forEach((n, i) => piano(t + i * 0.004, n, dur, gain, (i - 1.5) * 0.18, bus));
     const pad = (t, notes, dur, gain = 0.014) => notes.forEach((n, i) => [-10, 10].forEach((dt) => tone(t, hz(n), dur, { type: "sawtooth", gain, attack: 0.45, detune: dt, lp: 1700, wet: 0.55, pan: i % 2 ? 0.45 : -0.45 })));
     // Vowel "ah" vocal: a breathy buzz through formant filters, with vibrato and portamento
@@ -119,7 +124,7 @@
         const vib = ctx.createOscillator(); vib.frequency.value = 5.2; const vg = ctx.createGain(); vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(f * 0.014, t + Math.min(0.35, dur)); vib.connect(vg).connect(o.frequency);
         const g = ctx.createGain(); env(g, t, gain * 0.5, 0.06, dur + 0.15, dur * 0.75);
         const p = ctx.createStereoPanner(); p.pan.value = v ? 0.2 : -0.2;
-        [[800, 9, 1], [1150, 10, 0.55], [2900, 14, 0.22], [3500, 16, 0.12]].forEach(([fq, q, a]) => { const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = fq; bp.Q.value = q; const bg = ctx.createGain(); bg.gain.value = a; o.connect(bp).connect(bg).connect(g); });
+        [[450, 9, 1], [800, 10, 0.6], [2830, 14, 0.2], [3300, 16, 0.1]].forEach(([fq, q, a]) => { const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = fq; bp.Q.value = q; const bg = ctx.createGain(); bg.gain.value = a; o.connect(bp).connect(bg).connect(g); });
         g.connect(p); out(p, 0.5);
         [o, vib].forEach((x) => { x.start(t); x.stop(t + dur + 0.25); });
       });
@@ -162,7 +167,7 @@
 
     // ── Hook (beats 0-8): filtered piano stabs and pad, hats creeping in ──
     { const lpf = ctx.createBiquadFilter(); lpf.type = "lowpass"; lpf.frequency.setValueAtTime(450, 0); lpf.frequency.exponentialRampToValueAtTime(3000, b(8)); lpf.connect(master);
-      for (const bar of [0, 1]) STABS.forEach(([s, len]) => stab(at(bar, s), PROG[bar].keys, len * STEP, 0.05, lpf));
+      for (const bar of [0, 1]) RIFF.forEach(([s, k, len]) => m1(at(bar, s), [...PROG[bar].keys, PROG[bar].top[k]], len * STEP, 0.05, lpf));
       pad(0, PROG[0].keys, BAR + 0.2, 0.012); pad(BAR, PROG[1].keys, BAR + 0.2, 0.012); }
     for (let s = 0; s < 32; s += 2) hat(at(0, s) + STEP * 2, 0.02 + s * 0.0008, false);
     riser(b(4), b(8), 0.18); reverse(b(8), 1.2, 0.26);
@@ -187,9 +192,10 @@
         [2, 6, 10, 14].forEach((s) => on(s) && hat(at(bar, s), 0.06, true, -0.1));
         [2, 6, 10, 14].forEach((s) => on(s) && tamb(at(bar, s) + 0.01));
         RIM.forEach((s, i) => on(s) && rim(at(bar, s), i % 2 ? 0.08 : 0.1, i % 2 ? 0.3 : -0.3));
-        CONGA.forEach(([s, k], i) => on(s) && conga(at(bar, s), k, i % 2 ? 0.4 : -0.05));
+        CONGA.forEach(([s, k], i) => on(s) && i % 2 === 0 && conga(at(bar, s), k, -0.05));
         ORGAN_BASS.forEach(([s, n, len]) => on(s) && organBass(at(bar, s), ch[n], len * STEP * 1.02, 0.3));
-        STABS.forEach(([s, len]) => on(s) && stab(at(bar, s), ch.keys, len * STEP, 0.045));
+        RIFF.forEach(([s, k, len]) => on(s) && m1(at(bar, s), [...ch.keys, ch.top[k]], len * STEP, last ? 0.06 : 0.052));
+        if (on(0) && bar % 2 === 0) stab(at(bar), [...ch.keys, ch.top[0]], 0.6, 0.025);
         if (on(0)) pad(at(bar), ch.keys, BAR + 0.2, last ? 0.016 : 0.012);
         if (g0 === 56 && on(0)) for (let k = 0; k < 4; k++) { const beat = bar * 4 + k; if ((beat - 56) % 3 === 0 && beat < 86) whoosh(b(beat), 0.16, k % 2 ? 0.5 : -0.5); }
       }
@@ -212,14 +218,14 @@
     boom(b(56), 1.0); hit(b(56), 0.7); shout(b(56), 0.24);
     hit(b(87), 0.55);
     tapeStop(b(91), BEAT);
-    [92, 93, 94].forEach((k, i) => { boom(b(k), 0.55 + i * 0.1); stab(b(k), PROG[[0, 1, 2][i]].keys, 0.45, 0.06, master); });
+    [92, 93, 94].forEach((k, i) => { boom(b(k), 0.55 + i * 0.1); stab(b(k), PROG[i % 2].keys, 0.45, 0.06, master); });
     riser(b(94), b(95), 0.2);
     hit(b(95), 1.0); boom(b(95), 1.2); shout(b(95) + 0.03, 0.3);
-    stab(b(95), ["A3", "C4", "E4", "G4", "B4"], 0.5, 0.055, master);
+    m1(b(95), ["A3", "C4", "E4", "G4"], 0.5, 0.055, master);
     reverse(b(96), 0.45, 0.25); boom(b(96), 0.9);
     hit(b(100), 0.8); boom(b(100), 0.8);
     hit(b(116), 1.0); boom(b(116), 1.25); shout(b(116) + 0.03, 0.28);
-    stab(b(116), ["A2", "E3", "G3", "B3", "C4", "E4"], 2.0, 0.055, master);
+    m1(b(116), ["A3", "C4", "E4", "G4", "A4"], 1.6, 0.06, master);
     organBass(b(116), "A1", 1.6, 0.34);
     vox(b(116) + 0.5, "E4", 1.6, null, 0.1);
     return await ctx.startRendering();
