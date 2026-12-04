@@ -4,7 +4,9 @@
 // South African house score (sahouse.js). 120 BPM: one beat is exactly 15
 // frames and 30 bars are 60 s, so every cut, punch and flash sits on the beat.
 //
-//   node --experimental-strip-types scripts/video/action.mjs out.mp4 [--scale 2] [--shots DIR] [--preview 6.5,12] [--encode-only]
+//   node --experimental-strip-types scripts/video/action.mjs out.mp4 [--scale 2] [--shots DIR] [--preview 6.5,12] [--encode-only] [--vertical]
+// --vertical renders a 1080x1920 Instagram Reel, keeping copy clear of the
+// Reels interface (profile bar at the top, caption and buttons at the bottom).
 // Needs the built site served at http://localhost:3031 (it reads /images and
 // writes its working files under out/__video and out/__frames2, so don't
 // rebuild while it runs). --shots points at captures from capture-sites.mjs.
@@ -22,10 +24,11 @@ const OUT = path.join(ROOT, "out");
 const args = process.argv.slice(2);
 const val = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const target = path.resolve(args.find((a) => a.endsWith(".mp4")) || path.join(ROOT, "nuuhaven-2027-action.mp4"));
-const FPS = 30, W = 1920, H = 1080;
+const VERTICAL = args.includes("--vertical");
+const FPS = 30, W = VERTICAL ? 1080 : 1920, H = VERTICAL ? 1920 : 1080;
 const BEAT = 0.5, BAR = BEAT * 4;
 const DURATION = 30 * BAR;
-const SCALE = Number(val("--scale", 2));
+const SCALE = Number(val("--scale", VERTICAL ? 1 : 2));
 const FRAMES = Number(val("--frames", Math.round(DURATION * FPS)));
 const SHOTS = val("--shots", null);
 const BASE = "http://localhost:3031";
@@ -104,13 +107,15 @@ const flakes = (n, big) => Array.from({ length: n }, () => {
   const dur = big ? 5 + rnd() * 3 : 7 + rnd() * 8;
   return `<i class="fl" style="left:${f2(rnd() * 100)}%;width:${f2(s)}px;height:${f2(s)}px;opacity:${big ? 0.35 : f2(0.45 + rnd() * 0.45)};${big ? "filter:blur(6px);" : s > 7 ? "filter:blur(1.5px);" : ""}animation-duration:${f2(dur)}s,${f2(3 + rnd() * 3)}s;animation-delay:-${f2(rnd() * dur)}s,-${f2(rnd() * 3)}s"></i>`;
 }).join("");
+// Positions below are authored on the 1920x1080 frame and scaled to the output frame.
+const sx = (x) => f2((x * W) / 1920), sy = (y) => f2((y * H) / 1080);
 const fireworks = (cx, cy, t, n, hue) => Array.from({ length: n }, (_, i) => {
   const a = (i / n) * 360 + rnd() * 8, d = 200 + rnd() * 180;
-  return `<i class="fw" style="left:${cx}px;top:${cy}px;--a:${f2(a)}deg;--d:${f2(d)}px;--c:${hue};animation-delay:${s3(t)}s"></i>`;
+  return `<i class="fw" style="left:${sx(cx)}px;top:${sy(cy)}px;--a:${f2(a)}deg;--d:${f2(d)}px;--c:${hue};animation-delay:${s3(t)}s"></i>`;
 }).join("");
 const confetti = (t, n, cx = 960, cy = 540) => Array.from({ length: n }, () => {
   const a = rnd() * 360, d = 300 + rnd() * 700, c = ["#ff4d5e", "#ffd34d", "#2fd47f", "#7ee0ff", "#ff9ae0", "#dfff00", "#fff"][Math.floor(rnd() * 7)];
-  return `<i class="cf" style="left:${cx}px;top:${cy}px;--a:${f2(a)}deg;--d:${f2(d)}px;--r:${f2(rnd() * 900 - 450)}deg;background:${c};width:${f2(10 + rnd() * 14)}px;height:${f2(6 + rnd() * 8)}px;animation-delay:${s3(t + rnd() * 0.06)}s;animation-duration:${f2(1.6 + rnd() * 0.9)}s"></i>`;
+  return `<i class="cf" style="left:${sx(cx)}px;top:${sy(cy)}px;--a:${f2(a)}deg;--d:${f2(d)}px;--r:${f2(rnd() * 900 - 450)}deg;background:${c};width:${f2(10 + rnd() * 14)}px;height:${f2(6 + rnd() * 8)}px;animation-delay:${s3(t + rnd() * 0.06)}s;animation-duration:${f2(1.6 + rnd() * 0.9)}s"></i>`;
 }).join("");
 const garland = (() => {
   const span = 120, cols = ["#ff4d5e", "#ffd34d", "#2fd47f", "#7ee0ff", "#ff9ae0", "#dfff00"];
@@ -149,6 +154,55 @@ const montage = SITES.map(([id, name, kind], i) => {
 }).join("");
 const wallTiles = Array.from({ length: 24 }, (_, i) => `<img src="${shot(SITES[(i * 3) % 10][0], "desktop")}">`).join("");
 
+
+// Phone layout for --vertical: content sits between y≈240 and y≈1480, clear of
+// the Reels profile bar, caption and buttons.
+const REEL_CSS = `
+#s0 .rec{top:250px}
+#s0 .cap{top:640px;font-size:92px;padding:0 70px}
+.word b{font-size:150px;text-align:center;padding:0 50px}
+.num{font-size:560px}
+.fly{font-size:240px}
+#s3 .logo{width:960px!important}
+.sl1{top:330px}.sl2{top:270px}
+#s4 .treeimg{left:0;right:0;top:auto;width:auto;height:60%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%)}
+#s4 .cap.a{left:70px;top:300px;font-size:90px;width:940px}
+#s4 .gifts h1{font-size:170px;padding:0 50px}
+.giftwrap{top:1020px}
+@keyframes gshift{from{transform:scale(1.1)}to{transform:translate(0,330px) scale(.55)}}
+.rays{top:1000px}
+.big10{top:300px}
+@keyframes gshift2{to{transform:translate(0,-40px) scale(.72)}}
+.big10 b{font-size:320px}
+.cards{left:80px;right:80px;top:720px}
+.card{width:auto;grid-template-columns:230px 1fr;padding:26px 34px}
+.card b{font-size:84px}.card span{font-size:36px}.card small{font-size:23px}
+#s6{align-content:start;padding-top:300px}
+#s6 h2{font-size:78px;text-align:center;padding:0 60px}
+.list{width:960px;padding:12px 40px}
+.row{grid-template-columns:1fr;font-size:40px;padding:16px 0}
+.rp{grid-template-columns:230px 260px;height:56px}
+.badge{right:70px;top:1500px;font-size:48px}
+.count{font-size:360px}
+#s7 .cap{font-size:72px;padding:0 60px}
+.laptop{left:60px;top:300px;width:960px}
+.lbase{margin:0 -40px}
+.phone{left:620px;top:640px;width:360px}
+.idx{right:70px;top:240px;font-size:72px}
+.cap.lbl{left:70px;bottom:440px;font-size:64px}
+.wall{width:2200px;margin-left:-1100px;margin-top:-1075px;grid-template-columns:repeat(4,1fr)}
+#s9 h2{font-size:160px}
+#s9 .cap{font-size:58px;padding:0 60px}
+#s10 h2{font-size:104px;padding:0 50px}
+#s10 h2 .huge{font-size:1.6em}
+.ticker{height:84px;font-size:42px}.ticker.t1{top:250px}.ticker.t2{bottom:440px}
+#s11{gap:28px;padding:0 60px}
+#s11 h2{font-size:84px}
+#s11 .url{font-size:76px}
+.chips{flex-direction:column;align-items:center;gap:16px}.chip{font-size:34px}
+.legal{bottom:440px;padding:0 80px;font-size:22px}
+.santa{right:50px;bottom:1440px;width:180px}
+`;
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
 <style>
@@ -170,10 +224,10 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:#000;color:#fff;
 .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic}
 .night{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 120%,rgba(31,122,77,.4),transparent 70%),radial-gradient(60% 60% at 85% -10%,rgba(214,40,57,.32),transparent 65%),linear-gradient(180deg,#040a14,#020403 60%,#04100a)}
 .fl{position:absolute;top:-40px;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff 42%,rgba(255,255,255,0) 70%);animation:fall linear infinite,sway ease-in-out infinite alternate}
-@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(1160px)}}
+@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(${H + 80}px)}}
 @keyframes sway{from{margin-left:-16px}to{margin-left:16px}}
 .fg .fl{animation-name:fallfast,sway}
-@keyframes fallfast{from{transform:translateY(-80px) scale(1)}to{transform:translateY(1200px) scale(1.2)}}
+@keyframes fallfast{from{transform:translateY(-80px) scale(1)}to{transform:translateY(${H + 120}px) scale(1.2)}}
 .grain{position:absolute;inset:-100px;opacity:.09;mix-blend-mode:overlay;background-size:256px 256px;animation:grain .5s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-37px,21px)}40%{transform:translate(28px,-44px)}60%{transform:translate(-51px,-12px)}80%{transform:translate(43px,38px)}100%{transform:translate(0,0)}}
 .vig{position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 50%,transparent 58%,rgba(0,0,0,.65))}
@@ -242,7 +296,7 @@ ${flashKeys}
 #s3 .logo{animation:logoslam 1.1s cubic-bezier(.2,1.2,.3,1) ${s3(at(4))}s both}
 @keyframes logoslam{0%{opacity:0;transform:scale(3);filter:blur(40px) brightness(3)}16%{opacity:1;transform:scale(.94);filter:blur(0) brightness(1.8)}30%{transform:scale(1.03)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 60px rgba(223,255,0,.45))}}
 .sl1{top:90px;animation:fly1 2.4s cubic-bezier(.5,0,.5,1) ${s3(at(4, 2))}s both}
-@keyframes fly1{0%{opacity:1;transform:translate(-700px,60px) rotate(-6deg)}100%{opacity:1;transform:translate(2200px,-40px) rotate(4deg)}}
+@keyframes fly1{0%{opacity:1;transform:translate(-700px,60px) rotate(-6deg)}100%{opacity:1;transform:translate(${W + 280}px,-40px) rotate(4deg)}}
 /* 4 · giving back */
 #s4 .treeimg{position:absolute;right:0;top:0;bottom:0;width:60%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)}
 #s4 .treeimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:push ${s3(BAR * 2)}s linear ${s3(at(7))}s both}
@@ -285,7 +339,7 @@ ${flashKeys}
 #s6{display:grid;align-content:center;justify-items:center;gap:36px}
 #s6 h2{font-size:100px;font-weight:900;letter-spacing:-.04em}
 .list{position:relative;width:1420px;border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);padding:18px 56px;box-shadow:0 60px 140px rgba(0,0,0,.6);overflow:hidden}
-.list:after{content:"";position:absolute;top:0;bottom:0;width:240px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sheen .6s ease-in ${s3(at(12, 2))}s both}
+.list:after{content:"";position:absolute;top:0;bottom:0;width:240px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sheen .6s ease-in ${s3(at(12))}s both}
 @keyframes sheen{to{left:1700px}}
 .row{display:grid;grid-template-columns:1fr 540px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:44px;opacity:0;animation:rowin .3s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes rowin{from{opacity:0;transform:translateX(-200px) skewX(10deg);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
@@ -298,7 +352,7 @@ ${flashKeys}
 .new{font-size:58px;color:#dfff00;text-shadow:0 0 30px rgba(223,255,0,.55);opacity:0;animation:in .3s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes in{from{opacity:0;transform:scale(2);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 .tag2{font-family:'Geist Mono';font-size:26px;letter-spacing:.2em;color:#ff8a96;text-transform:uppercase}
-.badge{position:absolute;right:150px;top:150px;padding:22px 34px;border-radius:22px;background:#ff3045;color:#fff;font-weight:900;font-size:56px;line-height:1;text-align:center;border:5px dashed rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(255,48,69,.5);opacity:0;animation:badge .35s cubic-bezier(.2,1.6,.4,1) ${s3(at(12, 2))}s both}
+.badge{position:absolute;right:150px;top:150px;padding:22px 34px;border-radius:22px;background:#ff3045;color:#fff;font-weight:900;font-size:56px;line-height:1;text-align:center;border:5px dashed rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(255,48,69,.5);opacity:0;animation:badge .35s cubic-bezier(.2,1.6,.4,1) ${s3(at(12))}s both}
 .badge small{display:block;font-size:24px;letter-spacing:.2em;margin-top:6px}
 @keyframes badge{from{opacity:0;transform:scale(3.5) rotate(-40deg)}to{opacity:1;transform:rotate(-9deg)}}
 /* 7 · 10+ */
@@ -366,15 +420,16 @@ ${flashKeys}
 .santa .sc-arm-r{transform-origin:69px 51px;animation:wave .27s ease-in-out infinite alternate}
 @keyframes wave{from{transform:rotate(-104deg)}to{transform:rotate(-146deg)}}
 .sl2{top:70px;animation:fly2 2.6s cubic-bezier(.5,0,.5,1) ${s3(at(25, 2))}s both}
-@keyframes fly2{0%{opacity:1;transform:translate(2200px,30px) scaleX(-1)}100%{opacity:1;transform:translate(-700px,-10px) scaleX(-1)}}
+@keyframes fly2{0%{opacity:1;transform:translate(${W + 280}px,30px) scaleX(-1)}100%{opacity:1;transform:translate(-700px,-10px) scaleX(-1)}}
 .rays2{position:absolute;left:50%;top:40%;width:2400px;height:2400px;margin:-1200px;background:repeating-conic-gradient(from 0deg,rgba(223,255,0,.22) 0 4deg,transparent 4deg 14deg);-webkit-mask-image:radial-gradient(circle,#000 6%,transparent 55%);opacity:0;animation:rays 2.2s ease-out ${s3(at(29))}s both}
 .fade{position:absolute;inset:0;background:#000;opacity:0;animation:fin 1.2s ease-in ${s3(DURATION - 1.25)}s both}
+${VERTICAL ? REEL_CSS : ""}
 </style></head><body><div class="stage"><div class="rgbw"><div class="cam"><div class="pulse"><div class="hand">
 <div class="night"></div>
 <div class="flakes">${flakes(150, false)}</div>
 
 <section class="sc" id="s0" style="--a:0s;--b:${s3(at(2) - 0.2)}s;--out:zout">
-  <div class="bgshot" style="background-image:url(${shot("consoledealers", "desktop")})"></div>
+  <div class="bgshot" style="background-image:url(${shot("consoledealers", VERTICAL ? "phone" : "desktop")})"></div>
   <div class="rec">REC · 2027</div>
   ${caption([["POV:", "hl"], ["you're"], ["starting"], ["/"], ["a"], ["business"], ["in"], ["2027.", "gd"]], 0.2, 0.22, "first")}
   ${caption([["…and"], ["nobody"], ["can"], ["/"], ["find"], ["you", "rd"], ["online.", "rd"]], at(1) + 0.1, 0.22, "second")}
