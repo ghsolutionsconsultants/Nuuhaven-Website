@@ -913,6 +913,15 @@ export default function WorkPage() {
             <Link href="/contact" className="btn-accent" style={{ fontSize: "0.85rem", padding: "0.85rem 1.6rem" }}>Start your project →</Link>
           </section>
         )}
+        {!current && (
+          <section style={{ marginTop: 16, borderRadius: 18, padding: "clamp(1.5rem,4vw,2.5rem)", display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center", justifyContent: "space-between", background: "radial-gradient(80% 120% at 0% 100%, rgba(var(--water),0.1), transparent 60%), var(--surface)", boxShadow: "inset 0 0 0 1px rgba(var(--ink-rgb),0.08)" }}>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: "clamp(1.3rem,3.5vw,1.8rem)", letterSpacing: "-0.02em" }}>Make your website work around the clock.</div>
+              <div style={{ color: "rgba(var(--ink-rgb),0.6)", marginTop: 6, maxWidth: "52ch" }}>Add an AI agent that answers enquiries, books appointments and follows up every lead your website brings in.</div>
+            </div>
+            <Link href="/ai#demo" className="btn-outline" style={{ fontSize: "0.85rem", padding: "0.85rem 1.6rem" }}>Watch AI agents at work →</Link>
+          </section>
+        )}
       </main>
     </div>
   );

@@ -2,24 +2,26 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { AGENTS, agentHref, ABOUT_NUUHAVEN } from "@/lib/agents";
 import { CAMPAIGN, useFestive } from "@/lib/festive";
 
 const NAV = [
   { href: "/", label: "Home" },
+  { href: "/ai", label: "AI Agents" },
   { href: "/work", label: "Portfolio" },
+  { href: "/offer", label: "2027 Offer" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/freelancer", label: "Freelancer?" },
 ];
 
 const SERVICES = [
-  { label: "Website Development", href: "/contact" },
-  { label: "E-Commerce Website", href: "/contact" },
-  { label: "Brand Development", href: "/contact" },
-  { label: "Company Profiles", href: "/contact" },
-  { label: "Marketing Assets", href: "/contact" },
-  { label: "Strategic Advisory", href: "/contact" },
-  { label: "Retainer Support", href: "/contact" },
+  ...AGENTS.slice(0, 4).map((a) => ({ label: a.name, href: agentHref(a) })),
+  { label: "All AI agents & apps", href: "/ai" },
+  { label: "Website Development", href: "/contact?service=Website%20Development" },
+  { label: "Brand Development", href: "/contact?service=Brand%20Development" },
+  { label: "Company Profiles", href: "/contact?service=Company%20Profile" },
+  { label: "Strategic Advisory", href: "/contact?service=Strategic%20Advisory" },
 ];
 
 const TOOLS = [
@@ -72,7 +74,7 @@ export default function Footer() {
                 style={{ maxHeight: 46, marginBottom: "1.25rem" }}
               />
               <p style={{ color: "var(--text-muted)", fontSize: "0.875rem", lineHeight: 1.85 }}>
-                Your digital haven for business. We build complete brand ecosystems, from identity and web presence to documentation, marketing, and strategic advisory.
+                {ABOUT_NUUHAVEN}
               </p>
             </div>
 

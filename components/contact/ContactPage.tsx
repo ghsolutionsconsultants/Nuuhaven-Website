@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
 import Link from "next/link";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { agentBySlug } from "@/lib/agents";
 import { CAMPAIGN, isCampaignLive } from "@/lib/festive";
 
 const SERVICES = [
@@ -52,8 +53,12 @@ export default function ContactPage() {
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     const svc = q.get("service");
+    const agent = agentBySlug(q.get("agent") ?? "");
     if (svc && SERVICES.some((x) => x.label === svc)) {
-      setForm((f) => ({ ...f, service: svc, message: f.message || (svc.startsWith("AI") ? "I'd like to book a free AI discovery call about " + svc.toLowerCase() + " for my business. " : f.message) }));
+      const msg = agent
+        ? `I'd like to book a free AI discovery call about the ${agent.name} for my business. `
+        : svc.startsWith("AI") ? `I'd like to book a free AI discovery call about ${svc.toLowerCase()} for my business. ` : "";
+      setForm((f) => ({ ...f, service: svc, message: f.message || msg }));
     }
     if (q.get("offer") === CAMPAIGN.id && isCampaignLive()) {
       setOffer(true);

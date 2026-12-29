@@ -10,15 +10,15 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import DiscoveryCTA from "@/components/home/DiscoveryCTA";
 import WhatWeDo from "@/components/home/WhatWeDo";
-import AISpotlight from "@/components/home/AISpotlight";
+import AgentsLive from "@/components/home/AgentsLive";
 import FestiveSection from "@/components/festive/FestiveSection";
 
 const META = {
   path: "/",
   title: "AI Agents, Websites & Branding in South Africa | Nuuhaven",
   description: "Nuuhaven builds AI agents, AI apps and custom websites for South African businesses, plus branding and company profiles. Book a free AI discovery call.",
-  shareTitle: "Nuuhaven: brands and websites that make your business look established",
-  shareDescription: "Brand identity, websites, company profiles and marketing for South African businesses. Websites from R3,500. See 10 live client projects.",
+  shareTitle: "Nuuhaven: AI agents, websites and brands for South African businesses",
+  shareDescription: "AI agents that post on your LinkedIn, run your social media, answer customers and chase leads, plus websites from R3,500. Watch the agents at work.",
   image: "home",
   imageAlt: "Nuuhaven: your digital haven for business",
 };
@@ -29,15 +29,20 @@ export default function Home() {
     <>
       <JsonLd data={pageGraph({ name: META.title, description: META.description, image: META.image, path: "/" })} />
       <HeroSection />
-      <AISpotlight />
-      <FestiveSection />
+      {/* 1. Show it: AI agents working */}
+      <AgentsLive />
       <LiveMetricsTicker />
-      <ToolsTeaser />
-      <EcosystemVisualizer />
-      <WhyNuuhaven />
+      {/* 2. Everything we build: AI first, then websites, brand and marketing */}
+      <ServicesSection />
+      {/* 3. Proof */}
       <SelectedWork />
       <TestimonialsSection />
-      <ServicesSection />
+      {/* 4. How it fits together, and why us */}
+      <EcosystemVisualizer />
+      <WhyNuuhaven />
+      {/* 5. Reasons to start now */}
+      <FestiveSection />
+      <ToolsTeaser />
       <WhatWeDo />
       <DiscoveryCTA />
     </>

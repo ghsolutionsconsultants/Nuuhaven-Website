@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AGENTS, ABOUT_NUUHAVEN } from "./agents";
 
 // Search setup, following docs/SEO-PLAYBOOK.md.
 
@@ -34,6 +35,7 @@ export const ROUTES: { path: string; updated: string; image: string; priority: n
   { path: "/tools/impressions-audit", updated: "2026-12-22", image: "impressions-audit", priority: 0.6 },
   { path: "/tools/solution-finder", updated: "2026-12-22", image: "solution-finder", priority: 0.6 },
   { path: "/freelancer", updated: "2026-12-22", image: "freelancer", priority: 0.3 },
+  ...AGENTS.map((a) => ({ path: `/ai/agents/${a.slug}`, updated: "2026-12-29", image: "home", priority: 0.9 })),
 ];
 
 const abs = (path: string) => (path === "/" ? SITE : `${SITE}${path}`);
@@ -102,8 +104,7 @@ const organization = {
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/images/brand/logo-clean-transparent.png`, width: 2400, height: 873 },
   image: `${SITE}/og/home.jpg`,
-  description:
-    "Nuuhaven builds AI agents, AI apps and AI automation, and designs websites, brand identities, company profiles and marketing assets for South African businesses, from Johannesburg.",
+  description: ABOUT_NUUHAVEN,
   slogan: "Your digital haven for business",
   foundingDate: "2023",
   founder: { "@id": `${SITE}/about#founder` },
@@ -119,7 +120,7 @@ const organization = {
     areaServed: "ZA",
     availableLanguage: ["English"],
   },
-  knowsAbout: ["AI agents", "AI apps", "AI automation", "Website design", "E-commerce websites", "Brand identity", "Company profiles", "Marketing assets", "LinkedIn page management"],
+  knowsAbout: ["AI agents", "LinkedIn AI agents", "Social media AI agents", "AI marketing automation", "AI sales and lead agents", "WhatsApp AI customer service", "AI document automation", "AI apps", "Website design", "E-commerce websites", "Brand identity", "Company profiles", "Marketing assets", "LinkedIn page management"],
   sameAs: SOCIAL,
 };
 

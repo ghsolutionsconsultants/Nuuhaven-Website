@@ -12,19 +12,23 @@ const ShoppingCartIcon = (
   </svg>
 );
 
-const services: { icon: React.ReactNode; title: string; sub: string; desc: string; featured?: boolean }[] = [
+const services: { icon: React.ReactNode; title: string; sub: string; desc: string; featured?: boolean; href?: string; cta?: string }[] = [
   {
     icon: "✦",
     title: "Put AI Agents To Work In Your Business",
     sub: "AI Agents, Apps & Software",
     desc: "AI agents that answer customers on WhatsApp and your website, qualify leads, book appointments, draft quotes and handle admin, plus AI apps and automation built around how your business works.",
     featured: true,
+    href: "/#agents-live",
+    cta: "Watch AI agents at work →",
   },
   {
     icon: "◎",
     title: "Establish A Professional Digital Presence",
     sub: "Website Development",
     desc: "Custom-designed websites built to communicate credibility, drive trust, and convert visitors — positioned precisely for the clients you want.",
+    href: "/work",
+    cta: "See 10 live client websites →",
   },
   {
     icon: ShoppingCartIcon,
@@ -95,7 +99,7 @@ function ServiceAccordion() {
             <AnimatePresence initial={false}>
               {on && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} style={{ overflow: "hidden" }}>
-                  <p style={{ color: "var(--text-muted)", fontSize: "0.88rem", lineHeight: 1.7, padding: "0 0.25rem 1.1rem 46px", margin: 0 }}>{s.desc}</p>
+                  <p style={{ color: "var(--text-muted)", fontSize: "0.88rem", lineHeight: 1.7, padding: "0 0.25rem 1.1rem 46px", margin: 0 }}>{s.desc}{s.href && <><br /><Link href={s.href} style={{ color: "var(--accent)", fontWeight: 600, display: "inline-block", marginTop: 8 }}>{s.cta}</Link></>}</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -171,6 +175,7 @@ export default function ServicesSection() {
                 <p className="text-sm" style={{ color: "var(--text-muted)", lineHeight: 2 }}>
                   {s.desc}
                 </p>
+                {s.href && <Link href={s.href} style={{ color: "var(--accent)", fontWeight: 600, fontSize: "0.85rem", display: "inline-block", marginTop: "1rem" }}>{s.cta}</Link>}
               </HolographicCard>
             </motion.div>
           ))}

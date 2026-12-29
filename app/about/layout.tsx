@@ -3,8 +3,8 @@ import JsonLd from "@/components/seo/JsonLd";
 
 const META = {
   path: "/about",
-  title: "Our Story: Big 4 Strategy Meets Design | Nuuhaven",
-  description: "Founder Tshepang Ramatsoma brings a Big 4 advisory background to branding, websites and company profiles for South African businesses, from Johannesburg.",
+  title: "About Nuuhaven: Big 4 Strategy Meets AI & Design | Nuuhaven",
+  description: "Nuuhaven is a Johannesburg AI and digital studio. Founder Tshepang Ramatsoma brings a Big 4 advisory background to AI agents, websites and brands.",
   shareTitle: "The strategist behind Nuuhaven",
   shareDescription: "Big 4 advisory background, creative execution. Meet the founder who builds brands and websites that make businesses look established.",
   image: "about",

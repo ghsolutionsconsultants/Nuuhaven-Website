@@ -431,7 +431,7 @@ export default function HeroSection() {
               textWrap: "balance" as never,
             }}
           >
-            We build AI agents, AI apps and professional websites for South African businesses, plus the brand identities, documentation and marketing assets that strengthen credibility and drive long-term growth.
+            A Johannesburg AI and digital studio. We build AI agents that answer your customers, win you leads and run your LinkedIn and social media, plus the websites and brands they run on.
           </motion.p>
         </motion.div>
 
@@ -449,8 +449,8 @@ export default function HeroSection() {
             <MagneticButton href="/contact" variant="accent" data-cursor="START">
               Start Your Project →
             </MagneticButton>
-            <MagneticButton href="/work" variant="outline" data-cursor="EXPLORE">
-              Explore Our Work
+            <MagneticButton href="/#agents-live" variant="outline" data-cursor="WATCH">
+              Watch AI Agents Work
             </MagneticButton>
           </motion.div>
         </motion.div>

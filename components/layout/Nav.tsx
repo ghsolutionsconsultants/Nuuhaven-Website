@@ -10,12 +10,12 @@ import { LIGHT_MODE_ENABLED } from "@/lib/theme";
 
 const leftLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  { href: "/ai", label: "AI Agents" },
   { href: "/work", label: "Portfolio" },
 ];
 
 const rightLinks = [
-  { href: "/ai", label: "AI Solutions" },
+  { href: "/about", label: "About" },
   { href: "/tools", label: "Free Tools" },
   { href: "/freelancer", label: "Freelancer?" },
 ];

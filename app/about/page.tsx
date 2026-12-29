@@ -98,16 +98,16 @@ export default function AboutPage() {
                 <span className="label-mono">The Story Behind Nuuhaven</span>
               </div>
               <h1 className="display-xl" style={{ marginBottom: "1.75rem", maxWidth: "15ch" }}>
-                Strategy Meets<br />Creative<br />Execution.
+                Strategy. AI.<br />Creative<br />Execution.
               </h1>
               <p style={{ color: "var(--text-muted)", fontSize: "0.9375rem", lineHeight: 1.9, marginBottom: "1.25rem" }}>
-                Nuuhaven was born from a simple observation: most businesses operate professionally but don&apos;t look it. The ambition is there, the presentation isn&apos;t.
+                Nuuhaven is a Johannesburg AI and digital studio. We build AI agents that do real work for South African businesses, from running your LinkedIn and social media to answering customers and chasing leads, and the websites and brands they run on. It started from a simple observation: most businesses operate professionally but don&apos;t look it, and lose hours every week to work a well-built system could do for them.
               </p>
               <p style={{ color: "var(--text-muted)", fontSize: "0.9375rem", lineHeight: 1.9, marginBottom: "1.25rem" }}>
                 Founded by <strong style={{ color: "var(--text)" }}>Tshepang Ramatsoma</strong>, a Strategy, Risk &amp; Transactions consultant at one of the Big 4, with a BCom Honours in Investment Management from the University of Pretoria, Nuuhaven bridges the gap between commercial rigour and creative execution.
               </p>
               <p style={{ color: "var(--text-muted)", fontSize: "0.9375rem", lineHeight: 1.9, marginBottom: "2.5rem" }}>
-                The result is a strategic partner unlike any other: one that thinks like a CFO and executes like a creative director.
+                The result is a partner that thinks like a CFO, builds like a technologist and designs like a creative director. Every AI agent and every website starts with the same question: what will this do for the business?
               </p>
               {/* Dictionary definition */}
               <div

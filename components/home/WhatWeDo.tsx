@@ -16,14 +16,15 @@ export default function WhatWeDo() {
           <span className="label-mono">What we do</span>
         </div>
         <h2 id="what-we-do" className="display-lg" style={{ marginBottom: "1.5rem", maxWidth: "20ch" }}>
-          AI agents, website design and branding in Johannesburg.
+          AI agents, websites and branding, from Johannesburg.
         </h2>
         <div style={{ color: "var(--text-muted)", lineHeight: 1.85, fontSize: "1rem", display: "grid", gap: "1.1rem" }}>
           <p>
-            Nuuhaven is a Johannesburg studio that designs and builds AI agents, AI apps, websites, brand identities,
-            company profiles and marketing material for South African businesses. Our AI agents answer customers on
-            WhatsApp and your website, qualify leads, book appointments and handle admin around the clock. Every website is designed from scratch, works on phones and
-            is set up to be found in search.
+            Nuuhaven is a Johannesburg AI and digital studio. We build AI agents that do real work for South African
+            businesses: a LinkedIn agent that posts in your voice every week, a social media agent that runs Instagram,
+            Facebook and TikTok, a sales agent that answers every enquiry in seconds, a WhatsApp customer service agent,
+            a marketing agent and an admin agent that clears the paperwork. We also design the websites and brands they
+            run on, so your AI, your website and your brand work as one system.
           </p>
           <p>
             An Essential website starts at R{essential} and goes live in about a week. Professional websites add motion
@@ -32,7 +33,7 @@ export default function WhatWeDo() {
             pages.
           </p>
           <p>
-            Explore our <Link href="/ai" style={link}>AI agents and AI apps</Link>, see <Link href="/work" style={link}>our portfolio of 10 live client websites</Link>, price your project with
+            <Link href="/#agents-live" style={link}>Watch our AI agents at work</Link>, explore <Link href="/ai" style={link}>AI agents and AI apps</Link>, see <Link href="/work" style={link}>our portfolio of 10 live client websites</Link>, price your project with
             the <Link href="/tools/estimator" style={link}>website cost calculator</Link>, or{" "}
             <Link href="/contact" style={link}>ask us for a quote</Link> and hear back within 24 hours.
           </p>

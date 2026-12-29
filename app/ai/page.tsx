@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { pageMeta, pageGraph, SITE, ORG_REF } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
+import AgentTheatre from "@/components/ai/AgentTheatre";
+import { AGENTS, AI_PROCESS, AI_PRICE_FAQ, agentHref } from "@/lib/agents";
 
 // AI Solutions: Nuuhaven's lead service. AI agents are the flagship, with AI
 // apps and AI software/automation alongside. Server-rendered, so every word is
@@ -51,21 +53,16 @@ const USE_CASES = [
 
 const INDUSTRIES = ["Medical and dental practices", "Law and accounting firms", "Property and estate agents", "Retail and online stores", "Transport and logistics", "Hospitality and events"];
 
-const STEPS = [
-  ["Free AI discovery call", "We look at how your business runs and find the tasks where an agent or app will save the most time or win the most customers."],
-  ["Design and pilot", "We build one focused agent for one job and test it with your team on real conversations before it goes live."],
-  ["Launch", "We connect it to WhatsApp, your website or your systems, and show your team how to work alongside it."],
-  ["Improve and support", "We monitor how it performs, tune it every month and add new skills as your business grows."],
-];
 
-const FAQ: [string, string][] = [
+const FAQ_BASE: [string, string][] = [
   ["What is an AI agent?", "An AI agent is software that understands requests in everyday language and then takes action, such as booking an appointment, preparing a quote or updating a record, using the tools and information you connect it to."],
   ["How is an AI agent different from a chatbot?", "A traditional chatbot follows a fixed script and can only answer the questions it was set up for. An AI agent understands what people mean, works with your real information and completes tasks, and it hands over to a person when it should."],
   ["Can an AI agent work on WhatsApp?", "Yes. We can connect agents to WhatsApp through the WhatsApp Business Platform, as well as to your website, email and internal tools."],
   ["Is my business and customer data safe?", "We design every agent to use only the information it needs, keep personal information secure and respect South Africa's POPIA requirements. We agree what the agent can and cannot access before it is built."],
   ["How long does it take?", "It depends on what the agent needs to do and which systems it connects to. We agree the scope and timeline upfront in the discovery call and start with a focused pilot, so you see results early."],
-  ["What does an AI agent cost?", "Every AI project is scoped and priced upfront after a free discovery call: a fixed price for the build, and an optional monthly plan for hosting, monitoring and improvements."],
 ];
+
+const FAQ: [string, string][] = [...FAQ_BASE, AI_PRICE_FAQ];
 
 export default function AIPage() {
   const graph = pageGraph({
@@ -95,15 +92,30 @@ export default function AIPage() {
           </p>
           <div className="ai-ctas">
             <Link href={CALL} className="ai-btn">Book a free AI discovery call →</Link>
-            <a href="#use-cases" className="ai-btn-ghost">See what an agent can do</a>
+            <a href="#demo" className="ai-btn-ghost">Watch AI agents at work</a>
           </div>
-          <div className="ai-chat" aria-hidden="true">
-            <div className="ai-chat-head"><i /> AI agent · WhatsApp</div>
-            <p className="ai-msg ai-msg--in">Hi, can I book a check-up for Thursday afternoon?</p>
-            <p className="ai-msg ai-msg--out">Of course. Dr Mokoena has 14:30 or 16:00 free on Thursday. Which suits you?</p>
-            <p className="ai-msg ai-msg--in">16:00 please.</p>
-            <p className="ai-msg ai-msg--out">Done: Thursday at 16:00. I&apos;ve sent the confirmation and a reminder for Wednesday.</p>
-            <div className="ai-chat-foot">Example conversation</div>
+        </div>
+      </section>
+
+      <section className="ai-section" id="demo">
+        <div className="ai-wrap">
+          <div className="ai-kicker">Live demos</div>
+          <h2 className="ai-h2">Watch AI agents at work.</h2>
+          <p className="ai-lede">Six agents, six real jobs. Pick one and watch it run from trigger to result, the way it would in your business.</p>
+          <AgentTheatre />
+        </div>
+      </section>
+
+      <section className="ai-section ai-section--alt" id="agents">
+        <div className="ai-wrap">
+          <div className="ai-kicker">The AI agents</div>
+          <h2 className="ai-h2">Hire an AI agent for the job.</h2>
+          <div className="agent-grid">
+            {AGENTS.map((o) => (
+              <Link key={o.slug} href={agentHref(o)} className="agent-card">
+                <span className="agent-k">{o.short}</span><h3>{o.name}</h3><p>{o.tagline}</p><em>See it work →</em>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -126,7 +138,7 @@ export default function AIPage() {
         </div>
       </section>
 
-      <section className="ai-section ai-section--alt" id="use-cases">
+      <section className="ai-section" id="use-cases">
         <div className="ai-wrap">
           <div className="ai-kicker">AI agents in practice</div>
           <h2 className="ai-h2">Jobs an AI agent can take off your plate.</h2>
@@ -147,7 +159,7 @@ export default function AIPage() {
           <div className="ai-kicker">How it works</div>
           <h2 className="ai-h2">From first call to an agent on your team.</h2>
           <ol className="ai-steps">
-            {STEPS.map(([t, d], i) => (
+            {AI_PROCESS.map(([t, d], i) => (
               <li key={t}><span className="ai-step-n">0{i + 1}</span><b>{t}</b><span>{d}</span></li>
             ))}
           </ol>
