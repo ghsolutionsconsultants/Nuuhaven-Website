@@ -136,10 +136,10 @@ function WorkCard({ p }: { p: (typeof projects)[number] }) {
           <h3 className="font-bold" style={{ fontSize: "1.15rem", lineHeight: 1.2 }}>{p.name}</h3>
           <p className="text-sm" style={{ color: "var(--text-muted)", lineHeight: 1.6, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{p.outcome}</p>
           <div className="flex items-center justify-between gap-3" style={{ marginTop: "auto", paddingTop: "0.8rem", borderTop: "1px solid rgba(var(--ink-rgb),0.07)" }}>
-            <Link href={`/work#${p.id}`} className="text-sm font-semibold" data-cursor="OPEN" style={{ color: "var(--text)" }}>
+            <Link href={`/work#${p.id}`} className="text-sm font-semibold py-2" data-cursor="OPEN" style={{ color: "var(--text)" }}>
               Case study <span style={{ color: "var(--accent)" }}>→</span>
             </Link>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" data-cursor="OPEN"
+            <a href={p.url} target="_blank" rel="noopener noreferrer" data-cursor="OPEN" className="py-2"
               style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.45)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "55%" }}>
               {host} ↗
             </a>

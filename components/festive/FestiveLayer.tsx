@@ -13,12 +13,13 @@ const CampaignPopup = dynamic(() => import("./CampaignPopup"), { ssr: false });
 export default function FestiveLayer() {
   const { ready, season, campaign } = useFestive();
   const [compact, setCompact] = useState(false);
+  const [away, setAway] = useState(false);
 
   // The offer button shows its label for a few seconds, then tucks into a
   // small round button (it opens again on hover) so it never sits over content.
   useEffect(() => {
     let peek = true;
-    const f = () => setCompact(!peek || scrollY > 240);
+    const f = () => { setCompact(!peek || scrollY > 240); setAway(scrollY > innerHeight * 0.9); };
     f();
     const t = window.setTimeout(() => { peek = false; f(); }, 7000);
     addEventListener("scroll", f, { passive: true });
@@ -39,7 +40,7 @@ export default function FestiveLayer() {
       {season && <HolidayLights />}
       {campaign && <CampaignPopup />}
       {campaign && (
-        <div className="festive-dock" data-compact={compact ? "1" : "0"} role="group" aria-label="2027 offer">
+        <div className="festive-dock" data-compact={compact ? "1" : "0"} data-away={away ? "1" : "0"} role="group" aria-label="2027 offer">
           <button className="festive-dock-offer" onClick={() => openOffer("dock")}>
             <span aria-hidden="true" className="festive-dock-mark">%</span>
             <span className="festive-dock-label">2027 offer · 10% off</span>

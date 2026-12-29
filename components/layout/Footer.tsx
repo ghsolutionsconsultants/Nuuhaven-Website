@@ -79,7 +79,7 @@ export default function Footer() {
             </div>
 
             {/* Right: contact + CTA */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem", alignItems: "flex-start" }}>
+            <div className="footer-contact" style={{ display: "flex", flexDirection: "column", gap: "0.875rem", alignItems: "flex-start" }}>
               <a
                 href="mailto:tshepang@nuuhaven.com"
                 style={{

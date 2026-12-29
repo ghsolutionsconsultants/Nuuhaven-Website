@@ -5,11 +5,10 @@
 name: Deploy Next.js site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+  # Manual only. deploy.yml is the site's deploy: it runs `npm run build`,
+  # whose postbuild step makes /page/ addresses work. This sample workflow ran
+  # `next build` alone and, finishing second, overwrote that deploy, so every
+  # trailing-slash link (common in WhatsApp and email) returned 404.
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages

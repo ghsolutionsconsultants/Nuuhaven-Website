@@ -741,7 +741,7 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
                 <button key={c.id} onClick={() => onOpen(c.id)} className="gantt-row"
                   style={{ position: "relative", display: "grid", gridTemplateColumns: `${labelW}px 1fr`, alignItems: "center", background: "none", border: "none", borderTop: i ? "1px solid rgba(var(--ink-rgb),0.05)" : "none", padding: "0 0 0 4px", cursor: "pointer", color: "var(--text)", textAlign: "left", borderRadius: 6 }}>
                   <span style={{ minWidth: 0, paddingRight: 10 }}>
-                    <span style={{ display: "block", fontSize: isMobile ? "0.72rem" : "0.8rem", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name}</span>
+                    <span style={{ display: "block", fontSize: isMobile ? "0.72rem" : "0.8rem", fontWeight: 600, lineHeight: 1.25, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: isMobile ? "normal" : "nowrap", paddingRight: isMobile ? 6 : 0 }}>{c.name}</span>
                     <span style={{ display: "block", fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.42)", marginTop: 2, letterSpacing: "0.04em" }}>Since {c.startDate.replace(" 20", " \u2019")}</span>
                   </span>
                   <span style={{ position: "relative", height: "100%" }}>

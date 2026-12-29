@@ -1506,3 +1506,36 @@ main.water-sway { animation: water-sway 0.9s cubic-bezier(.3,.6,.3,1); }
   .fa-stack { right: 0.85rem !important; bottom: 1rem !important; gap: 0.5rem !important; }
   .fa-stack > a, .fa-stack > button:not([aria-controls="nuu-chat"]) { width: 42px !important; height: 42px !important; }
 }
+
+/* ---------- Phone fixes ---------- */
+@media (max-width: 720px) {
+  /* Offer popup scrolls inside itself: keep its close button on screen */
+  .offer-modal { height: 94vh; height: 94dvh; max-height: 94dvh; }
+  .offer-close { position: fixed; top: calc(3dvh + 10px); right: calc(1rem + 10px); width: 40px; height: 40px; background: rgba(0,0,0,0.6); z-index: 5; }
+}
+@media (max-width: 640px) {
+  /* iPhone zooms into any field under 16px and stays zoomed */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select { font-size: 16px !important; }
+  /* Finger-sized tap targets for footer and breadcrumb links */
+  footer ul { gap: 0 !important; }
+  footer ul a { display: inline-block; padding: 0.6rem 0; }
+  .footer-contact { gap: 0.1rem !important; }
+  .footer-contact > a { display: inline-block; padding: 0.6rem 0; }
+  .ai-crumbs a { display: inline-block; padding: 0.7rem 0; margin: -0.7rem 0; }
+  /* Offer badge: shown on the first screen, tucked away while reading so
+     it doesn't sit over text in the bottom-left corner */
+  .festive-dock { transition: opacity 0.25s ease, transform 0.25s ease; }
+  .festive-dock[data-away="1"] { opacity: 0; transform: translateY(12px); pointer-events: none; }
+}
+@media (max-width: 640px) {
+  /* Offer price table: stack each product so the 2027 price is visible
+     without a sideways scroll (the old layout hid it off-screen) */
+  .offer-table, .offer-table tbody { display: block; width: 100%; min-width: 0; }
+  .offer-table thead { display: none; }
+  .offer-table tbody tr:not(.offer-table-cat) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.75rem; padding: 0.8rem 1rem; border-bottom: 1px solid rgba(var(--ink-rgb),0.07); }
+  .offer-table tbody tr:not(.offer-table-cat) > * { border-bottom: 0; padding: 0; }
+  .offer-table tbody tr:not(.offer-table-cat) th[scope="row"] { grid-column: 1 / -1; margin-bottom: 0.45rem; }
+  .offer-table .offer-usual { font-size: 0.85rem; white-space: normal; }
+  .offer-table .offer-festive { text-align: right; }
+  .offer-table-cat, .offer-table-cat th { display: block; }
+}
