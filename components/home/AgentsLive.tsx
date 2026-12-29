@@ -1,6 +1,6 @@
 import Link from "next/link";
 import AgentTheatre from "@/components/ai/AgentTheatre";
-import { AGENTS, agentHref } from "@/lib/agents";
+import { AGENTS, AGENTS_FROM, agentHref, rands } from "@/lib/agents";
 
 // Home page centrepiece: AI agents working live, straight after the hero.
 export default function AgentsLive() {
@@ -19,7 +19,7 @@ export default function AgentsLive() {
         <AgentTheatre />
         <div className="agents-strip">
           {AGENTS.map((a) => <Link key={a.slug} href={agentHref(a)} className="ai-chip">{a.name}</Link>)}
-          <Link href="/ai" className="agents-strip-all">All AI solutions, including AI apps and automation →</Link>
+          <Link href="/ai#pricing" className="agents-strip-all">AI agents from {rands(AGENTS_FROM)} a month · see pricing →</Link>
         </div>
       </div>
     </section>

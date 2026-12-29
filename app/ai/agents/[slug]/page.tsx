@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { pageMeta, pageGraph, SITE, ORG_REF } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import AgentTheatre from "@/components/ai/AgentTheatre";
-import { AGENTS, AI_PRICE_FAQ, AI_PROCESS, agentBySlug, agentContactHref, agentHref, agentSeo } from "@/lib/agents";
+import AgentPricing from "@/components/ai/AgentPricing";
+import { AGENTS, AI_PRICE_FAQ, AI_PROCESS, agentBySlug, agentContactHref, agentHref, agentSeo, annual, rands } from "@/lib/agents";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = agentBySlug((await params).slug);
   if (!a) return {};
   const s = agentSeo(a);
-  return pageMeta({ path: agentHref(a), title: s.title, description: s.description, shareTitle: `${a.name}: ${a.tagline}`, image: "home", imageAlt: `Nuuhaven ${a.name}` });
+  return pageMeta({ path: agentHref(a), title: s.title, description: s.description, shareTitle: `${a.name}: ${a.tagline.replace(/\.$/, "")} | Nuuhaven`, shareDescription: `${a.summary.split(". ")[0]}. From ${rands(a.monthly)} a month, or two months free on annual. Watch it work.`, image: `agents/${a.slug}`, imageAlt: `Nuuhaven ${a.name}: ${a.tagline}` });
 }
 
 export default async function AgentPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,10 +26,14 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
   const others = AGENTS.filter((x) => x.slug !== a.slug);
   const url = `${SITE}${agentHref(a)}`;
   const graph = pageGraph({
-    name: s.title, description: s.description, image: "home", path: agentHref(a), crumb: a.name, parents: [["AI Solutions", "/ai"]],
+    name: s.title, description: s.description, image: `agents/${a.slug}`, path: agentHref(a), crumb: a.name, parents: [["AI Solutions", "/ai"]],
     mainEntity: { "@id": `${url}#service` },
     extra: [
-      { "@type": "Service", "@id": `${url}#service`, name: `AI ${a.name}`, serviceType: "AI agent", description: a.summary, provider: ORG_REF, areaServed: { "@type": "Country", name: "South Africa" } },
+      { "@type": "Service", "@id": `${url}#service`, name: `AI ${a.name}`, serviceType: "AI agent", description: a.summary, provider: ORG_REF, areaServed: { "@type": "Country", name: "South Africa" },
+        offers: [
+          { "@type": "Offer", name: "Monthly plan", priceCurrency: "ZAR", price: a.monthly, priceSpecification: { "@type": "UnitPriceSpecification", price: a.monthly, priceCurrency: "ZAR", unitCode: "MON", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } } },
+          { "@type": "Offer", name: "Annual plan", priceCurrency: "ZAR", price: annual(a), priceSpecification: { "@type": "UnitPriceSpecification", price: annual(a), priceCurrency: "ZAR", unitCode: "ANN", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "ANN" } } },
+        ] },
       { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) },
     ],
   });
@@ -45,6 +50,7 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
           <div className="ai-ctas">
             <Link href={agentContactHref(a)} className="ai-btn">Get the {a.name} →</Link>
             <a href="#demo" className="ai-btn-ghost">Watch it work</a>
+            <a href="#pricing" className="ai-btn-ghost">From {rands(a.monthly)}/month</a>
           </div>
         </div>
       </section>
@@ -74,6 +80,14 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
           <ol className="ai-steps">
             {AI_PROCESS.map(([t, d], i) => <li key={t}><span className="ai-step-n">0{i + 1}</span><b>{t}</b><span>{d}</span></li>)}
           </ol>
+        </div>
+      </section>
+
+      <section className="ai-section" id="pricing">
+        <div className="ai-wrap">
+          <div className="ai-kicker">Pricing</div>
+          <h2 className="ai-h2">{rands(a.monthly)} a month. <span>Or two months free on annual.</span></h2>
+          <AgentPricing only={a.slug} />
         </div>
       </section>
 

@@ -17,10 +17,10 @@ const META = {
   path: "/",
   title: "AI Agents, Websites & Branding in South Africa | Nuuhaven",
   description: "Nuuhaven builds AI agents, AI apps and custom websites for South African businesses, plus branding and company profiles. Book a free AI discovery call.",
-  shareTitle: "Nuuhaven: AI agents, websites and brands for South African businesses",
-  shareDescription: "AI agents that post on your LinkedIn, run your social media, answer customers and chase leads, plus websites from R3,500. Watch the agents at work.",
-  image: "home",
-  imageAlt: "Nuuhaven: your digital haven for business",
+  shareTitle: "Your next hire is an AI agent | Nuuhaven",
+  shareDescription: "AI agents that post on your LinkedIn, run your social media, answer customers and chase every lead. From R2,500 a month. Watch them work.",
+  image: "home-ai",
+  imageAlt: "Nuuhaven: your next hire is an AI agent",
 };
 export const metadata = pageMeta(META);
 

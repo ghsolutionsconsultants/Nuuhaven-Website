@@ -2,7 +2,8 @@ import Link from "next/link";
 import { pageMeta, pageGraph, SITE, ORG_REF } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import AgentTheatre from "@/components/ai/AgentTheatre";
-import { AGENTS, AI_PROCESS, AI_PRICE_FAQ, agentHref } from "@/lib/agents";
+import AgentPricing from "@/components/ai/AgentPricing";
+import { AGENTS, AGENTS_FROM, AI_PROCESS, AI_PRICE_FAQ, agentHref, rands } from "@/lib/agents";
 
 // AI Solutions: Nuuhaven's lead service. AI agents are the flagship, with AI
 // apps and AI software/automation alongside. Server-rendered, so every word is
@@ -12,9 +13,9 @@ const META = {
   path: "/ai",
   title: "AI Agents, AI Apps & Automation for SA Businesses | Nuuhaven",
   description: "Nuuhaven builds AI agents that answer customers, qualify leads, book appointments and handle admin, plus AI apps and automation for South African businesses.",
-  shareTitle: "AI agents that work for your business, around the clock",
-  shareDescription: "Nuuhaven builds AI agents, AI apps and AI automation for South African businesses. Book a free AI discovery call.",
-  image: "home",
+  shareTitle: "AI agents that work for your business, around the clock | Nuuhaven",
+  shareDescription: "LinkedIn, social media, marketing, sales, customer service and admin AI agents for South African businesses. Watch them work. From R2,500 a month.",
+  image: "ai",
   imageAlt: "Nuuhaven AI solutions: AI agents, AI apps and automation",
 };
 export const metadata = pageMeta(META);
@@ -93,6 +94,7 @@ export default function AIPage() {
           <div className="ai-ctas">
             <Link href={CALL} className="ai-btn">Book a free AI discovery call →</Link>
             <a href="#demo" className="ai-btn-ghost">Watch AI agents at work</a>
+            <a href="#pricing" className="ai-btn-ghost">See pricing</a>
           </div>
         </div>
       </section>
@@ -120,7 +122,16 @@ export default function AIPage() {
         </div>
       </section>
 
-      <section className="ai-section">
+      <section className="ai-section" id="pricing">
+        <div className="ai-wrap">
+          <div className="ai-kicker">Pricing</div>
+          <h2 className="ai-h2">AI agents from {rands(AGENTS_FROM)} a month. <span>Two months free on annual.</span></h2>
+          <p className="ai-lede">A full-time employee costs many times more, and an agent never takes leave. Every plan includes setup, connection to your tools, monitoring and monthly improvements.</p>
+          <AgentPricing />
+        </div>
+      </section>
+
+      <section className="ai-section ai-section--alt">
         <div className="ai-wrap">
           <div className="ai-kicker">What we build</div>
           <h2 className="ai-h2">Three ways to bring AI into your business.</h2>

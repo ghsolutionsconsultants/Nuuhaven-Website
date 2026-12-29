@@ -2,18 +2,17 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AGENTS, agentContactHref, agentHref, type Agent } from "@/lib/agents";
+import { AGENTS, agentContactHref, agentHref, rands, type Agent } from "@/lib/agents";
 
-// "Watch AI agents at work": each agent's workflow plays like a short film,
-// with a timeline you can scrub, captions, play/pause and auto-advance to the
-// next agent. Plays only while on screen; reduced-motion users get the
-// finished state. Demo content is simulated and labelled as such.
+// "Watch AI agents at work": each agent runs its workflow step by step, from
+// trigger to finished result, then hands over to the next agent. Runs only
+// while on screen; reduced-motion users see the finished result. The
+// businesses in the examples are samples, not named clients.
 
 const LEAD = 1.4;   // trigger appears
 const STEP = 3.1;   // per workflow step
 const HOLD = 3.4;   // result on screen before moving on
 const total = (a: Agent) => LEAD + a.steps.length * STEP + HOLD;
-const fmt = (s: number) => `0:${String(Math.floor(s)).padStart(2, "0")}`;
 
 export default function AgentTheatre({ initial, autoAdvance = true, compact = false }: { initial?: string; autoAdvance?: boolean; compact?: boolean }) {
   const start = Math.max(0, AGENTS.findIndex((a) => a.slug === initial));
@@ -49,7 +48,7 @@ export default function AgentTheatre({ initial, autoAdvance = true, compact = fa
   useEffect(() => {
     if (t < dur) return;
     if (autoAdvance) { setIdx((i) => (i + 1) % AGENTS.length); setT(0); }
-    else { setT(0); }
+    else { setT(0); } // single-agent view: runs the same agent again
   }, [t, dur, autoAdvance]);
 
   // Keep the active tab in view in the scrolling tab bar (phones), without moving the page.
@@ -59,10 +58,6 @@ export default function AgentTheatre({ initial, autoAdvance = true, compact = fa
   }, [idx]);
 
   const choose = useCallback((i: number) => { setIdx(i); setT(still ? total(AGENTS[i]) - 0.01 : 0); if (!still) setPlaying(true); }, [still]);
-  const seek = (e: React.MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setT(Math.max(0, Math.min(dur - 0.05, ((e.clientX - r.left) / r.width) * dur)));
-  };
 
   const k = (t - LEAD) / STEP;                       // workflow position
   const done = Math.max(0, Math.min(agent.steps.length, Math.floor(k)));
@@ -83,7 +78,7 @@ export default function AgentTheatre({ initial, autoAdvance = true, compact = fa
             </button>
           ))}
         </div>
-        <span className="th-sim">Simulated data</span>
+        <span className="th-sim">{finished ? "Task complete" : current < 0 ? "Starting" : `Step ${current + 1} of ${agent.steps.length}`}</span>
       </div>
 
       <div className="th-stage" key={agent.slug}>
@@ -91,6 +86,7 @@ export default function AgentTheatre({ initial, autoAdvance = true, compact = fa
           <div className="th-agent">
             <span className="th-orb" aria-hidden="true"><i /><i /></span>
             <div><b>{agent.name}</b><span>{agent.tagline}</span></div>
+            <span className="th-price">From {rands(agent.monthly)}/mo</span>
           </div>
           <div className={`th-trigger${t > 0.3 ? " is-in" : ""}`}><span>Trigger</span>{agent.trigger}</div>
           <ol className="th-steps">
@@ -116,16 +112,10 @@ export default function AgentTheatre({ initial, autoAdvance = true, compact = fa
       <div className="th-caption" aria-live="polite">{caption}</div>
 
       <div className="th-controls">
-        <button className="th-play" onClick={() => { if (finished && !playing) setT(0); setPlaying((v) => !v); }} aria-label={playing ? "Pause demo" : "Play demo"} data-no-water="">
-          {playing ? <svg viewBox="0 0 16 16" width="14" height="14"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
-                   : <svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 2.5v11l9.5-5.5z" /></svg>}
-        </button>
-        <div className="th-track" onClick={seek} role="slider" aria-label="Demo timeline" aria-valuemin={0} aria-valuemax={Math.round(dur)} aria-valuenow={Math.round(t)} tabIndex={0}
-          onKeyDown={(e) => { if (e.key === "ArrowRight") setT((v) => Math.min(dur - 0.05, v + 2)); if (e.key === "ArrowLeft") setT((v) => Math.max(0, v - 2)); }}>
-          <div className="th-track-fill" style={{ width: `${Math.min(100, (t / dur) * 100)}%` }} />
-          {agent.steps.map((_, i) => <span key={i} className="th-tick" style={{ left: `${((LEAD + i * STEP) / dur) * 100}%` }} />)}
+        <div className="th-track" role="progressbar" aria-label={`${agent.name} progress`} aria-valuemin={0} aria-valuemax={agent.steps.length} aria-valuenow={done}>
+          <div className="th-track-fill" style={{ width: `${Math.min(100, ((done + within) / agent.steps.length) * 100)}%` }} />
         </div>
-        <span className="th-time">{fmt(Math.min(t, dur))} / {fmt(dur)}</span>
+        <span className="th-state">{finished ? "Done" : "Working"}</span>
         <Link href={agentHref(agent)} className="th-link">How it works</Link>
         <Link href={agentContactHref(agent)} className="th-cta">Get the {agent.name} →</Link>
       </div>
@@ -139,12 +129,13 @@ function Result({ agent, n, p, fin, t }: { agent: Agent; n: number; p: number; f
   const count = (to: number) => (fin ? Math.round(Math.min(1, t / 2.6) * to) : 0);
   switch (agent.result) {
     case "linkedin": {
-      const body = "Most South African businesses lose leads after 5pm. Here is how we now answer every enquiry in under a minute, even on a Sunday, and what it did for our bookings.";
+      const body = "Most South African businesses lose leads after 5pm. Nobody answers until morning, and by then the customer has called someone else. Here is the four-step fix, and how to start this week.";
+      const slides = [["01", "Why leads go cold after 5pm"], ["02", "Nobody replies until morning"], ["03", "Reply in seconds, even on Sunday"], ["04", "Book the call while they are keen"], ["05", "Want this set up? Message us"]];
       return (
         <div className={`r-li${on(2)}`}>
-          <div className="r-li-head"><span className="r-av">YC</span><div><b>Your Company</b><span>Company page · Tue 08:30</span></div></div>
+          <div className="r-li-head"><span className="r-av">SA</span><div><b>Summit Advisory</b><span>Business consulting · Tue 08:30</span></div></div>
           <p>{n >= 3 ? body : n === 2 ? body.slice(0, Math.floor(body.length * p)) : ""}<span className="r-caret" /></p>
-          <div className={`r-li-slides${on(3)}`}>{[1, 2, 3, 4, 5].map((s) => <span key={s}>{s === 1 ? "After 5pm" : s === 5 ? "Book a demo" : `Step ${s - 1}`}</span>)}</div>
+          <div className={`r-li-slides${on(3)}`}>{slides.map(([k, h], i) => <span key={k} className={i === 0 ? "is-cover" : ""}><em>{k}</em>{h}<i>Summit Advisory</i></span>)}</div>
           <div className="r-li-foot">
             <span className={`r-badge${n >= 4 ? " is-in" : ""}${n >= 5 ? " is-ok" : ""}`}>{n >= 5 ? "Approved · scheduled" : "Awaiting your approval"}</span>
             <span className="r-react">{count(148)} reactions · {count(23)} comments</span>
@@ -155,11 +146,14 @@ function Result({ agent, n, p, fin, t }: { agent: Agent; n: number; p: number; f
     case "social":
       return (
         <div className="r-so">
-          {[["Instagram", "New in. Hand-finished, made in Joburg. Tap to shop."], ["Facebook", "Our newest piece just landed. Limited run, local delivery this week."], ["TikTok", "POV: you find the gift before December does."]].map(([pl, cap], i) => (
+          {[["Instagram", "/images/agents/social-1.jpg", "Deck chairs, popcorn and a film under the stars. This Saturday, gates open 18:30. Tickets in bio.", "Sat 12:00", "#joburgevents"],
+            ["Facebook", "/images/agents/social-2.jpg", "Outdoor cinema night this Saturday. Bring a blanket, we will bring the popcorn. Tickets R120.", "Thu 18:30", "#weekendplans"],
+            ["TikTok", "/images/agents/social-3.jpg", "POV: your Saturday plan just sorted itself out.", "Fri 19:00", "#datenight"]].map(([pl, img, cap, when, tag], i) => (
             <div key={pl} className={`r-so-card${on(1 + (i > 0 ? 1 : 0))}`} style={{ transitionDelay: `${i * 0.15}s` }}>
-              <div className="r-so-img"><span>{pl}</span>{n >= 2 && i === 2 && <em>Reel · 0:15</em>}</div>
+              <div className="r-so-img" style={{ backgroundImage: `url(${img})` }}><span>{pl}</span>{n >= 2 && i === 2 && <em>Reel · 0:15</em>}</div>
+              <div className="r-so-acc"><b>sunsetcinemaclub</b></div>
               <p>{n >= 1 ? cap : ""}</p>
-              <span className={`r-so-time${on(3)}`}>{["Tue 12:00", "Tue 18:30", "Wed 19:00"][i]} · #shoplocal</span>
+              <span className={`r-so-time${on(3)}`}>{when} · {tag}</span>
             </div>
           ))}
           <div className={`r-so-replies${on(5)}`}>{n >= 5 ? "14 comments answered overnight · 2 flagged for you" : ""}</div>
@@ -168,13 +162,18 @@ function Result({ agent, n, p, fin, t }: { agent: Agent; n: number; p: number; f
     case "marketing":
       return (
         <div className="r-mk">
-          <div className={`r-mk-bars${on(1)}`}>
-            {[["Ad A", 46], ["Ad B", 78], ["Ad C", 58]].map(([l, v]) => (
-              <div key={l} className="r-mk-bar"><span>{l}</span><i style={{ width: n >= 4 ? `${v}%` : n >= 2 ? "20%" : "0%" }} />{n >= 4 && l === "Ad B" && <b>Winner</b>}</div>
+          <div className={`r-mk-ads${on(1)}`}>
+            {[["A", "/images/agents/ad-1.jpg", "Summer by the water", 46], ["B", "/images/agents/ad-2.jpg", "Season tickets: 20% off", 78], ["C", "/images/agents/ad-3.jpg", "Your summer, sorted", 58]].map(([l, img, h, v]) => (
+              <div key={l as string} className={`r-mk-ad${n >= 4 && l === "B" ? " is-win" : ""}`}>
+                <div className="r-mk-ad-img" style={{ backgroundImage: `url(${img})` }}>{n >= 4 && l === "B" && <b>Winner</b>}</div>
+                <strong>{h}</strong>
+                <span className="r-mk-meter"><i style={{ width: n >= 4 ? `${v}%` : n >= 2 ? "18%" : "0%" }} /></span>
+                <small>Ad {l}{n >= 4 ? ` · ${(Number(v) / 20).toFixed(1)}% clicks` : ""}</small>
+              </div>
             ))}
           </div>
-          <div className={`r-mk-mail${on(3)}`}><span>Newsletter</span><b>{n >= 4 ? "Subject B: Winter is here. So is 20% off." : "Drafting subject lines…"}</b><em>To: 2,140 customers</em></div>
-          <div className={`r-mk-rep${on(5)}`}><b>Friday report</b>Ad B is cheapest per click. Move budget from A to B and resend to people who opened but did not buy.</div>
+          <div className={`r-mk-mail${on(3)}`}><span>Newsletter · Lakeside Amphitheatre</span><b>{n >= 4 ? "Subject B: Summer nights are back. Season tickets 20% off." : "Testing two subject lines…"}</b><em>To: 2,140 subscribers</em></div>
+          <div className={`r-mk-rep${on(5)}`}><b>Friday report</b>Ad B has the most clicks for the lowest cost. Move budget from A to B, and resend the newsletter to people who opened but did not buy.</div>
         </div>
       );
     case "sales":
@@ -207,6 +206,11 @@ function Result({ agent, n, p, fin, t }: { agent: Agent; n: number; p: number; f
     case "admin":
       return (
         <div className="r-ad">
+          <div className={`r-inv${n < 3 ? " is-scan" : ""}`} aria-hidden="true">
+            <div className="r-inv-top"><b>TAX INVOICE</b><span>Karoo Transport (Pty) Ltd</span></div>
+            <div className="r-inv-grid"><span>Invoice</span><span>INV-20431</span><span>Date</span><span>02 Jan 2027</span><span>Subtotal</span><span>R 7,130.43</span><span>VAT 15%</span><span className={n >= 2 ? "is-bad" : ""}>R 1,169.57</span><span>Total</span><span>R 8,200.00</span></div>
+            <i className="r-inv-beam" />
+          </div>
           <div className="r-ad-row r-ad-row--h"><span>Supplier</span><span>Amount</span><span>Status</span></div>
           {[["Build-It Supplies", "R 12,480.00"], ["Metro Electrical", "R 3,915.50"], ["Karoo Transport", "R 8,200.00"], ["Office Hub", "R 1,146.90"], ["Cape Steel", "R 22,760.00"]].map(([s, a], i) => {
             const flag = i === 2;
