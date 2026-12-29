@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
 import Link from "next/link";
@@ -113,12 +113,8 @@ export default function FreelancerPage() {
   });
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [selectedAiTools, setSelectedAiTools] = useState<string[]>([]);
-  const [cvFile, setCvFile] = useState<File | null>(null);
-  const [portfolioFile, setPortfolioFile] = useState<File | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [openRole, setOpenRole] = useState<string | null>(null);
-  const cvRef = useRef<HTMLInputElement>(null);
-  const portfolioRef = useRef<HTMLInputElement>(null);
 
   const currentRoleSkills = ROLES.find(r => r.title === form.role)?.skills || [];
 
@@ -130,10 +126,6 @@ export default function FreelancerPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!portfolioFile) {
-      alert("Please attach your portfolio PDF before submitting.");
-      return;
-    }
     setStatus("sending");
     try {
       const fd = new FormData();
@@ -143,8 +135,9 @@ export default function FreelancerPage() {
       Object.entries(form).forEach(([k, v]) => fd.append(k, v));
       fd.append("skills", selectedSkills.join(", "));
       fd.append("aiTools", selectedAiTools.map(id => AI_TOOLS.find(t => t.id === id)?.label || id).join(", "));
-      if (cvFile) fd.append("cv", cvFile);
-      if (portfolioFile) fd.append("portfolioFile", portfolioFile);
+      // No file attachments: the Web3Forms plan in use rejects them, which made every
+      // application fail. Applicants share links here and can send PDFs by email.
+      fd.append("replyto", form.email);
 
       const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
@@ -350,7 +343,7 @@ export default function FreelancerPage() {
                         { id: "name", label: "Full Name *", type: "text", required: true, placeholder: "Jane Smith" },
                         { id: "email", label: "Email Address *", type: "email", required: true, placeholder: "jane@studio.co.za" },
                         { id: "phone", label: "Phone Number", type: "tel", required: false, placeholder: "+27 82 000 0000" },
-                        { id: "portfolioUrl", label: "Portfolio URL", type: "url", required: false, placeholder: "https://yourportfolio.com" },
+                        { id: "portfolioUrl", label: "Portfolio URL *", type: "url", required: true, placeholder: "https://yourportfolio.com" },
                         { id: "linkedin", label: "LinkedIn URL", type: "url", required: false, placeholder: "https://linkedin.com/in/yourname" },
                       ].map(f => (
                         <div key={f.id}>
@@ -489,60 +482,12 @@ export default function FreelancerPage() {
                     </div>
                   </div>
 
-                  {/* 06 CV & Portfolio Upload */}
+                  {/* 06 CV & Portfolio */}
                   <div>
-                    <div style={sectionLabel}>06 — CV &amp; Portfolio Upload</div>
-                    <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "1rem" }}>
-                      {/* CV */}
-                      <div>
-                        <label style={labelStyle}>CV / Resume (PDF) — optional</label>
-                        <div
-                          onClick={() => cvRef.current?.click()}
-                          style={{ border: "1px dashed rgba(var(--ink-rgb),0.15)", borderRadius: 10, padding: "1.5rem", textAlign: "center", cursor: "pointer", background: cvFile ? "rgba(var(--accent-rgb),0.04)" : "rgba(var(--ink-rgb),0.02)", borderColor: cvFile ? "rgba(var(--accent-rgb),0.35)" : "rgba(var(--ink-rgb),0.15)", transition: "all 0.2s" }}
-                          onMouseEnter={e => (e.currentTarget.style.borderColor = "rgba(var(--ink-rgb),0.3)")}
-                          onMouseLeave={e => (e.currentTarget.style.borderColor = cvFile ? "rgba(var(--accent-rgb),0.35)" : "rgba(var(--ink-rgb),0.15)")}
-                        >
-                          <div style={{ fontSize: "1.5rem", color: cvFile ? "var(--accent)" : "rgba(var(--ink-rgb),0.25)", marginBottom: "0.5rem" }}>◳</div>
-                          {cvFile ? (
-                            <div>
-                              <div style={{ fontSize: "0.8rem", color: "var(--accent)", fontWeight: 600, marginBottom: "0.25rem" }}>{cvFile.name}</div>
-                              <div style={{ fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.3)" }}>{(cvFile.size / 1024).toFixed(0)} KB</div>
-                            </div>
-                          ) : (
-                            <div>
-                              <div style={{ fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.5)", marginBottom: "0.25rem" }}>Click to upload CV</div>
-                              <div style={{ fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.25)" }}>PDF, max 10MB</div>
-                            </div>
-                          )}
-                        </div>
-                        <input ref={cvRef} type="file" accept=".pdf" style={{ display: "none" }} onChange={e => setCvFile(e.target.files?.[0] || null)} />
-                      </div>
-
-                      {/* Portfolio PDF */}
-                      <div>
-                        <label style={labelStyle}>Portfolio PDF *</label>
-                        <div
-                          onClick={() => portfolioRef.current?.click()}
-                          style={{ border: "1px dashed rgba(var(--ink-rgb),0.15)", borderRadius: 10, padding: "1.5rem", textAlign: "center", cursor: "pointer", background: portfolioFile ? "rgba(var(--accent-rgb),0.04)" : "rgba(var(--ink-rgb),0.02)", borderColor: portfolioFile ? "rgba(var(--accent-rgb),0.35)" : "rgba(var(--ink-rgb),0.15)", transition: "all 0.2s" }}
-                          onMouseEnter={e => (e.currentTarget.style.borderColor = "rgba(var(--ink-rgb),0.3)")}
-                          onMouseLeave={e => (e.currentTarget.style.borderColor = portfolioFile ? "rgba(var(--accent-rgb),0.35)" : "rgba(var(--ink-rgb),0.15)")}
-                        >
-                          <div style={{ fontSize: "1.5rem", color: portfolioFile ? "var(--accent)" : "rgba(var(--ink-rgb),0.25)", marginBottom: "0.5rem" }}>◈</div>
-                          {portfolioFile ? (
-                            <div>
-                              <div style={{ fontSize: "0.8rem", color: "var(--accent)", fontWeight: 600, marginBottom: "0.25rem" }}>{portfolioFile.name}</div>
-                              <div style={{ fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.3)" }}>{(portfolioFile.size / 1024).toFixed(0)} KB</div>
-                            </div>
-                          ) : (
-                            <div>
-                              <div style={{ fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.5)", marginBottom: "0.25rem" }}>Click to upload portfolio</div>
-                              <div style={{ fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.25)" }}>PDF, max 20MB</div>
-                            </div>
-                          )}
-                        </div>
-                        <input ref={portfolioRef} type="file" accept=".pdf" style={{ display: "none" }} onChange={e => setPortfolioFile(e.target.files?.[0] || null)} />
-                      </div>
-                    </div>
+                    <div style={sectionLabel}>06 — CV &amp; Portfolio</div>
+                    <p style={{ fontSize: "0.85rem", color: "rgba(var(--ink-rgb),0.55)", lineHeight: 1.7, margin: 0 }}>
+                      Share your portfolio link above. We reply to every application by email, and you can attach your CV and portfolio PDF when you reply.
+                    </p>
                   </div>
 
                   {/* 07 About Yourself */}

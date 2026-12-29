@@ -90,7 +90,7 @@ export default function AboutPage() {
       {/* ── Hero ── */}
       <section className="section noise-overlay" style={{ background: "var(--bg-secondary)", paddingTop: "5rem", paddingBottom: "4.5rem" }}>
         <div className="section-inner">
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr auto", gap: isMobile ? "2.5rem" : "5rem", alignItems: "center" }}>
+          <div className="about-hero-grid">
 
             {/* Copy */}
             <div style={{ maxWidth: "38rem" }}>

@@ -1,35 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { CAMPAIGN, SEASON, festivePrice, useFestive, useNow } from "@/lib/festive";
+import { CAMPAIGN, festivePrice, useFestive } from "@/lib/festive";
 import { WEBSITE_FROM, group } from "@/lib/pricing";
-import dynamic from "next/dynamic";
 import Countdown from "./Countdown";
 
-const Tree3D = dynamic(() => import("./Tree3D"), { ssr: false, loading: () => <div className="tree3d tree3d--loading" /> });
-
-/** Home page: the season's greeting and the 2027 New Business Owner offer. */
+/** Home page: the 2027 New Business Owner offer, in the Nuuhaven brand. */
 export default function FestiveSection() {
   const { ready, season, campaign } = useFestive();
-  const now = useNow(60000);
   if (!ready || !campaign) return null;
-  const beforeNewYear = now !== null && now < new Date(SEASON.newYear).getTime();
 
   return (
     <section className="festive-band" aria-labelledby="festive-home-title">
       <div className="festive-band-inner">
-        <div className="festive-band-art">
-          {season ? <Tree3D /> : <div className="festive-band-year" aria-hidden="true">2027</div>}
+        <div className="festive-band-art" aria-hidden="true">
+          <div className="glass-year">
+            <span className="glass-year-orb glass-year-orb--1" /><span className="glass-year-orb glass-year-orb--2" /><span className="glass-year-orb glass-year-orb--3" />
+            <div className="festive-band-year">2027</div>
+            <div className="festive-band-hint">{season ? "Season's greetings from Nuuhaven" : "New Business Owner offer"} · until {CAMPAIGN.endsLabel}</div>
+          </div>
         </div>
 
         <div className="festive-band-copy">
-          <div className="festive-eyebrow">{season ? "Season's greetings from Nuuhaven" : "Now open"} · {CAMPAIGN.name}</div>
+          <div className="festive-eyebrow">{season ? `Season's greetings · ${CAMPAIGN.name} offer` : `${CAMPAIGN.name} offer`}</div>
           <h2 id="festive-home-title" className="festive-band-title">
-            New year. New business. <span>The gifts are on us.</span>
+            New year. New business. <span>Launch it properly.</span>
           </h2>
           <p className="festive-band-lede">
-            Starting or relaunching in 2027? Every product is <strong>10% off</strong>, and every new website comes with
-            <strong> free hosting and a free domain for a year</strong>.
+            Starting or relaunching in 2027? Every Nuuhaven product is <strong>10% off</strong>, and every new website comes with
+            <strong> free hosting and a free domain for 12 months</strong>.
           </p>
 
           <div className="festive-perks">
@@ -49,11 +48,10 @@ export default function FestiveSection() {
               <b>R{group(festivePrice(WEBSITE_FROM))}</b>
             </div>
             <Countdown to={CAMPAIGN.ends} label={`Offer ends ${CAMPAIGN.endsLabel}`} tone="dark" compact />
-            {season && beforeNewYear && <Countdown to={SEASON.newYear} label="2027 arrives in" tone="dark" compact />}
           </div>
 
           <div className="festive-band-ctas">
-            <Link href={`/contact?offer=${CAMPAIGN.id}`} className="festive-btn">Claim the festive offer →</Link>
+            <Link href={`/contact?offer=${CAMPAIGN.id}`} className="festive-btn">Claim the 2027 offer →</Link>
             <Link href={CAMPAIGN.href} className="festive-btn-ghost">See prices &amp; details</Link>
           </div>
         </div>

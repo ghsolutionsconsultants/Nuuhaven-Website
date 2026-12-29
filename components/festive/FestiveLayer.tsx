@@ -2,26 +2,20 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { openOffer, setPref, useFestive, usePref } from "@/lib/festive";
-import { fireworksShow } from "./burst";
+import { openOffer, useFestive } from "@/lib/festive";
 
-// Everything festive hangs off this one component. It decides by date (see
-// lib/campaign.ts), so the decorations retire themselves after the season.
-const Snowfall = dynamic(() => import("./Snowfall"), { ssr: false });
-const SantaCompanion = dynamic(() => import("./SantaCompanion"), { ssr: false });
-const Sleigh = dynamic(() => import("./Sleigh"), { ssr: false });
-const NavGarland = dynamic(() => import("./NavGarland"), { ssr: false });
+// The season and the 2027 New Business Owner campaign, presented the way a
+// premium brand does its holiday campaign: soft drifting points of warm light
+// (no cartoon snow, garlands, Santa or trees), the offer pop-up and one quiet
+// offer button. Decided by date (lib/campaign.ts), so it all retires by itself.
 const CampaignPopup = dynamic(() => import("./CampaignPopup"), { ssr: false });
 
 export default function FestiveLayer() {
-  const { ready, season, campaign, newYear } = useFestive();
-  const snow = usePref("snow");
-  const santa = usePref("santa");
-  const [reduce, setReduce] = useState(false);
+  const { ready, season, campaign } = useFestive();
   const [compact, setCompact] = useState(false);
 
   // The offer button shows its label for a few seconds, then tucks into a
-  // round button (it opens again on hover) so it never sits over content.
+  // small round button (it opens again on hover) so it never sits over content.
   useEffect(() => {
     let peek = true;
     const f = () => setCompact(!peek || scrollY > 240);
@@ -32,64 +26,50 @@ export default function FestiveLayer() {
   }, []);
 
   useEffect(() => {
-    const m = matchMedia("(prefers-reduced-motion: reduce)");
-    setReduce(m.matches);
-    const f = () => setReduce(m.matches);
-    m.addEventListener("change", f);
-    return () => m.removeEventListener("change", f);
-  }, []);
-
-  useEffect(() => {
     if (!ready) return;
-    document.documentElement.dataset.festive = season ? "on" : "off";
+    document.documentElement.dataset.festive = "off";
+    document.documentElement.dataset.season = season ? "on" : "off";
     document.documentElement.dataset.campaign = campaign ? "on" : "off";
   }, [ready, season, campaign]);
 
-  // New Year's Day (and the two after it): a short fireworks show, once a visit.
-  useEffect(() => {
-    if (!ready || !season || !newYear || reduce) return;
-    const ny = new Date();
-    if (ny.getMonth() !== 0 || ny.getDate() > 3) return;
-    try { if (sessionStorage.getItem("nuu-ny")) return; sessionStorage.setItem("nuu-ny", "1"); } catch {}
-    const id = window.setTimeout(() => fireworksShow(8), 2500);
-    return () => window.clearTimeout(id);
-  }, [ready, season, newYear, reduce]);
-
-  if (!ready) return null;
+  if (!ready || (!campaign && !season)) return null;
 
   return (
     <div data-festive-fx="" style={{ display: "contents" }}>
-      {season && snow && <Snowfall />}
-      {season && <NavGarland />}
-      {season && santa && !reduce && (
-        <>
-          <Sleigh dropSanta />
-          <SantaCompanion />
-        </>
-      )}
+      {season && <HolidayLights />}
       {campaign && <CampaignPopup />}
-      {(season || campaign) && (
-        <div className="festive-dock" data-compact={compact ? "1" : "0"} role="group" aria-label="Festive extras">
-          {campaign && (
-            <button className="festive-dock-offer" onClick={() => openOffer("dock")}>
-              <span aria-hidden="true">🎁</span>
-              <span className="festive-dock-label">2027 Offer · 10% off</span>
-            </button>
-          )}
-          {season && (
-            <>
-              <button className="festive-dock-toggle" aria-pressed={snow} onClick={() => setPref("snow", !snow)} title={snow ? "Stop the snow" : "Let it snow"} aria-label={snow ? "Stop the snow" : "Let it snow"}>
-                ❄️
-              </button>
-              {!reduce && (
-                <button className="festive-dock-toggle" aria-pressed={santa} onClick={() => setPref("santa", !santa)} title={santa ? "Hide Santa" : "Bring Santa back"} aria-label={santa ? "Hide Santa" : "Bring Santa back"}>
-                  🎅
-                </button>
-              )}
-            </>
-          )}
+      {campaign && (
+        <div className="festive-dock" data-compact={compact ? "1" : "0"} role="group" aria-label="2027 offer">
+          <button className="festive-dock-offer" onClick={() => openOffer("dock")}>
+            <span aria-hidden="true" className="festive-dock-mark">%</span>
+            <span className="festive-dock-label">2027 offer · 10% off</span>
+          </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Soft, slow points of warm light drifting down the page, like out-of-focus
+ *  holiday lights in a premium ad. Fixed positions so the layout never shifts. */
+const LIGHTS = Array.from({ length: 22 }, (_, i) => {
+  const r = (n: number) => ((Math.sin(i * 9301 + n * 49297) + 1) / 2);
+  return {
+    left: `${(r(1) * 100).toFixed(1)}%`,
+    size: Math.round(6 + r(2) * 26),
+    dur: (18 + r(3) * 22).toFixed(1),
+    delay: (-r(4) * 30).toFixed(1),
+    hue: i % 5 === 0 ? "lime" : i % 3 === 0 ? "white" : "gold",
+    blur: Math.round(2 + r(5) * 10),
+  };
+});
+
+function HolidayLights() {
+  return (
+    <div className="holiday-lights" aria-hidden="true">
+      {LIGHTS.map((l, i) => (
+        <i key={i} className={`hl hl--${l.hue}`} style={{ left: l.left, width: l.size, height: l.size, animationDuration: `${l.dur}s`, animationDelay: `${l.delay}s`, filter: `blur(${l.blur}px)` }} />
+      ))}
     </div>
   );
 }

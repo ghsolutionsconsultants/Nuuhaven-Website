@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useSearchParams } from "next/navigation";
 import ToolContactForm from "@/components/tools/ToolContactForm";
 import ReportModal from "@/components/tools/ReportModal";
 import BusinessMaturityReport from "@/components/tools/reports/BusinessMaturityReport";
@@ -60,19 +59,19 @@ const CATEGORIES = ["Brand", "Digital", "Documentation", "Marketing", "Strategy"
 
 export default function BusinessAssessment() {
   const isMobile = useIsMobile();
-  const searchParams = useSearchParams();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [complete, setComplete] = useState(false);
   const [showReport, setShowReport] = useState(false);
 
   useEffect(() => {
-    const pre = searchParams.get("q_logo") as Answer | null;
+    // Read once on mount (not useSearchParams) so the page still renders into the static HTML.
+    const pre = new URLSearchParams(window.location.search).get("q_logo") as Answer | null;
     if (pre && ["yes", "partial", "no"].includes(pre)) {
       setAnswers({ logo: pre });
       setStep(1);
     }
-  }, [searchParams]);
+  }, []);
 
   const q = QUESTIONS[step];
 
@@ -129,7 +128,7 @@ export default function BusinessAssessment() {
           <div className="accent-line">
             <span className="label-mono">Business Presence Assessment</span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? "3rem" : "4rem", alignItems: "end" }}>
+          <div className="tool-hero-grid">
             <div>
               <h1 className="display-xl" style={{ marginBottom: "1.5rem" }}>
                 Score Your<br />Business<br />Presence.

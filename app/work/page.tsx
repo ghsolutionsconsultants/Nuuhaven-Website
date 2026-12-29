@@ -710,7 +710,7 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0,1.75fr) minmax(0,1fr)", gap: 12 }}>
+      <div className="work-split-grid">
         {/* Timeline */}
         <Panel title="Project timeline · 2026" style={{ display: "flex", flexDirection: "column" }}
           right={<span style={{ ...mono, fontSize: "0.54rem", color: "rgba(var(--ink-rgb),0.4)" }}>{isMobile ? "Tap a row" : "Click a row to open"}</span>}>

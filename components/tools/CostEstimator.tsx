@@ -112,7 +112,7 @@ export default function CostEstimator() {
           <div className="accent-line">
             <span className="label-mono">Project Cost Estimator</span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? "3rem" : "4rem", alignItems: "end" }}>
+          <div className="tool-hero-grid">
             <div>
               <h1 className="display-xl" style={{ marginBottom: "1.5rem" }}>
                 Build Your<br />Project Scope.

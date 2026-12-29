@@ -3,12 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CAMPAIGN, OFFER_EVENT, afterIntro, festivePrice, santaSay } from "@/lib/festive";
+import { CAMPAIGN, OFFER_EVENT, afterIntro, festivePrice } from "@/lib/festive";
 import { WEBSITE_FROM, group } from "@/lib/pricing";
 import { getLenis } from "@/components/layout/LenisProvider";
-import ChristmasTree from "./ChristmasTree";
 import Countdown from "./Countdown";
-import { burst } from "./burst";
 
 const SEEN = "nuu-offer-seen";
 const AUTO_PAGES = ["/", "/work", "/about", "/tools"];
@@ -81,18 +79,19 @@ export default function CampaignPopup() {
   const claimHref = `/contact?offer=${CAMPAIGN.id}`;
 
   return (
-    <div className="offer-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) { hide(); santaSay("See you in 2027! The offer stays open until " + CAMPAIGN.endsLabel + "."); } }}>
+    <div className="offer-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) hide(); }}>
       <div className="offer-modal" role="dialog" aria-modal="true" aria-labelledby="offer-title" data-lenis-prevent>
         <button className="offer-close" onClick={hide} aria-label="Close">✕</button>
 
         <div className="offer-art" aria-hidden="true">
           <div className="offer-year">2027</div>
-          <ChristmasTree width="min(58%, 210px)" interactive={false} />
-          <div className="offer-ribbon">Festive Season Special</div>
+          <div className="offer-art-big">10<span>%</span></div>
+          <div className="offer-art-sub">off every product</div>
+          <div className="offer-ribbon">New Business Owner offer</div>
         </div>
 
         <div className="offer-body">
-          <div className="offer-eyebrow">🎄 {CAMPAIGN.name} campaign</div>
+          <div className="offer-eyebrow">{CAMPAIGN.name} offer</div>
           <h2 id="offer-title" className="offer-title">
             Start 2027 with a business that <em>looks established.</em>
           </h2>
@@ -116,7 +115,7 @@ export default function CampaignPopup() {
           <Countdown to={CAMPAIGN.ends} label="Offer ends in" tone="dark" compact />
 
           <div className="offer-ctas">
-            <Link ref={claim} href={claimHref} className="offer-cta" onClick={(e) => { burst(e.clientX, e.clientY, "confetti", 60); hide(); }}>
+            <Link ref={claim} href={claimHref} className="offer-cta" onClick={hide}>
               Claim my 10% off →
             </Link>
             <Link href={CAMPAIGN.href} className="offer-cta-2" onClick={hide}>See the full offer</Link>

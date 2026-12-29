@@ -1,16 +1,22 @@
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, pageGraph, SITE, ORG_REF } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
-export const metadata = pageMeta({
+const META = {
   path: "/about",
-  title: "About Nuuhaven | Strategic Brand & Digital Partner",
-  description: "Meet Tshepang Ramatsoma, founder of Nuuhaven. Big 4 advisory background meets creative execution: strategy-led branding, digital presence and business transformation, based in Johannesburg.",
+  title: "Our Story: Big 4 Strategy Meets Design | Nuuhaven",
+  description: "Founder Tshepang Ramatsoma brings a Big 4 advisory background to branding, websites and company profiles for South African businesses, from Johannesburg.",
   shareTitle: "The strategist behind Nuuhaven",
   shareDescription: "Big 4 advisory background, creative execution. Meet the founder who builds brands and websites that make businesses look established.",
   image: "about",
   imageAlt: "Nuuhaven founder Tshepang Ramatsoma, strategy-led brand and digital partner",
-  keywords: ["Nuuhaven founder", "Tshepang Ramatsoma", "brand strategy South Africa", "digital transformation Johannesburg"],
-});
+};
+export const metadata = pageMeta(META);
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd data={pageGraph({ name: META.title, description: META.description, image: META.image, path: "/about", type: "AboutPage", crumb: "About", mainEntity: { "@id": `${SITE}/about#founder` }, extra: [{ "@type": "Person", "@id": `${SITE}/about#founder`, name: "Tshepang Ramatsoma", jobTitle: "Founder & Managing Director", worksFor: ORG_REF, url: `${SITE}/about`, sameAs: ["https://www.linkedin.com/in/tshepang-ramatsoma-8b0518260/"] }] })} />
+      {children}
+    </>
+  );
 }

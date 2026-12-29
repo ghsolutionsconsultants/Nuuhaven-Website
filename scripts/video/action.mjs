@@ -73,18 +73,18 @@ const SHAKES = [
   [at(2), "M"], [at(2, 1), "M"], [at(2, 2), "M"], [at(2, 3), "B"],
   [at(3), "M"], [at(3, 1), "M"], [at(3, 2), "B"], [at(4), "X"],
   [at(4, 1), "S"], [at(4, 2), "S"], [at(4, 3), "S"], [at(7), "M"], [at(8), "B"], [at(8, 1), "M"],
-  [at(9, 1), "X"], [at(10), "M"], [at(10, 1), "M"], [at(10, 2), "M"], [at(11), "M"], [at(13), "S"],
-  [at(14), "X"], ...Array.from({ length: 9 }, (_, i) => [at(14, 3 * (i + 1)), "S"]), [at(21, 3), "X"],
+  [at(9, 1), "X"], [at(10), "M"], [at(10, 1), "M"], [at(10, 2), "M"], [at(12), "M"], [at(15), "S"],
+  [at(16), "X"], ...Array.from({ length: 9 }, (_, i) => [at(16, 2 * (i + 1)), "S"]), [at(21, 1), "X"],
   [at(23), "M"], [at(23, 1), "M"], [at(23, 2), "M"], [at(23, 3), "X"], [at(24), "B"], [at(25), "X"], [at(29), "X"],
 ];
 const FLASHES = [
   [at(2), 0.5], [at(2, 1), 0.5], [at(2, 2), 0.5], [at(2, 3), 0.7], [at(3), 0.4], [at(3, 1), 0.4], [at(3, 2), 0.5],
-  [at(4), 1], [at(8), 0.7], [at(9, 1), 0.9], [at(14), 0.9], [at(21, 3), 0.8], [at(23, 3), 1], [at(25), 0.9], [at(29), 1],
-  ...Array.from({ length: 9 }, (_, i) => [at(14, 3 * (i + 1)), 0.25]),
+  [at(4), 1], [at(8), 0.7], [at(9, 1), 0.9], [at(16), 0.9], [at(21, 1), 0.8], [at(23, 3), 1], [at(25), 0.9], [at(29), 1],
+  ...Array.from({ length: 9 }, (_, i) => [at(16, 2 * (i + 1)), 0.25]),
 ];
-const GLITCHES = [at(2) - 0.12, at(3) - 0.1, at(7) - 0.1, at(9) - 0.12, at(10), at(10, 1), at(10, 2), at(11) - 0.1, at(13) - 0.1, at(23) - 0.14, at(25) - 0.12, at(17, 3), at(19, 1)];
-const BURNS = [at(4), at(7), at(9, 1), at(14), at(24), at(25)];
-const PULSES = [[at(4), 36], [at(14), 35], [at(24), 20]];
+const GLITCHES = [at(2) - 0.12, at(3) - 0.1, at(7) - 0.1, at(9) - 0.12, at(10), at(10, 1), at(10, 2), at(12) - 0.1, at(15) - 0.1, at(23) - 0.14, at(25) - 0.12, at(18, 2), at(19, 2)];
+const BURNS = [at(4), at(7), at(9, 1), at(16), at(24), at(25)];
+const PULSES = [[at(4), 44], [at(16), 27], [at(24), 20]];
 const SPEED = [at(3, 3), at(4), at(23, 3)];
 
 const shakeAnim = SHAKES.map(([t, k]) => `shake${k} ${k === "X" ? 0.62 : k === "B" ? 0.5 : 0.4}s cubic-bezier(.2,.8,.3,1) ${s3(t)}s`).join(",");
@@ -139,20 +139,20 @@ const priceRows = [
   ["Essential website", "essential"], ["Professional website", "multi"], ["Enterprise website", "enterprise", "+"],
   ["Brand identity pack", "brand-basic"], ["LinkedIn page management", "linkedin"],
 ].map(([t, id, plus = ""], i) => {
-  const p = P[id], mo = p.monthly ? "<small>/mo</small>" : plus, d = at(11, 1 + i);
+  const p = P[id], mo = p.monthly ? "<small>/mo</small>" : plus, d = at(12, 1 + i);
   return `<div class="row" style="animation-delay:${s3(d)}s"><span class="rn">${t}</span><span class="rp"><b class="old" style="animation-delay:${s3(d + BEAT / 2)}s">${R(p.min)}${mo}</b><b class="new" style="animation-delay:${s3(d + BEAT / 2)}s">${F(p.min)}${mo}</b></span></div>`;
 }).join("");
 
 const WHIPS = ["whipL", "zoomIn", "whipR", "spinIn", "dropIn", "whipL", "zoomOut", "whipR", "spinIn", "zoomIn"];
 const montage = SITES.map(([id, name, kind], i) => {
-  const t = at(14, 3 * i);
-  return `<div class="cut" style="animation-delay:${s3(t)}s"><div class="inner" style="animation:${WHIPS[i]} .18s cubic-bezier(.2,.9,.3,1) ${s3(t)}s both,drift ${s3(BEAT * 3)}s linear ${s3(t)}s both">
+  const t = at(16, 2 * i);
+  return `<div class="cut" style="animation-delay:${s3(t)}s"><div class="inner" style="animation:${WHIPS[i]} .18s cubic-bezier(.2,.9,.3,1) ${s3(t)}s both,drift ${s3(BEAT * 2)}s linear ${s3(t)}s both">
     <div class="laptop"><div class="lscreen"><img src="${shot(id, "desktop")}"></div><div class="lbase"></div></div>
     <div class="phone" style="--pr:${i % 2 ? -5 : 5}deg"><div class="pscreen"><img src="${shot(id, "phone")}"></div></div></div>
     <div class="idx">${String(i + 1).padStart(2, "0")}<small>/10</small></div>
     <div class="cap lbl"><span class="w" style="animation-delay:${s3(t + 0.04)}s">${name}</span><br><span class="w tag" style="animation-delay:${s3(t + 0.12)}s">${kind}</span></div></div>`;
 }).join("");
-const wallTiles = Array.from({ length: 24 }, (_, i) => `<img src="${shot(SITES[(i * 3) % 10][0], "desktop")}">`).join("");
+const wallTiles = Array.from({ length: 36 }, (_, i) => `<img src="${shot(SITES[(i * 3) % 10][0], "desktop")}">`).join("");
 
 
 // Phone layout for --vertical: content sits between y≈240 and y≈1480, clear of
@@ -169,20 +169,22 @@ const REEL_CSS = `
 #s4 .cap.a{left:70px;top:300px;font-size:90px;width:940px}
 #s4 .gifts h1{font-size:170px;padding:0 50px}
 .giftwrap{top:1020px}
-@keyframes gshift{from{transform:scale(1.1)}to{transform:translate(0,330px) scale(.55)}}
+@keyframes gshift{from{transform:scale(1.1)}to{transform:translate(0,300px) scale(.55)}}
 .rays{top:1000px}
 .big10{top:300px}
 @keyframes gshift2{to{transform:translate(0,-40px) scale(.72)}}
 .big10 b{font-size:320px}
-.cards{left:80px;right:80px;top:720px}
+.cards{left:80px;right:80px;top:680px}
 .card{width:auto;grid-template-columns:230px 1fr;padding:26px 34px}
 .card b{font-size:84px}.card span{font-size:36px}.card small{font-size:23px}
-#s6{align-content:start;padding-top:300px}
-#s6 h2{font-size:78px;text-align:center;padding:0 60px}
-.list{width:960px;padding:12px 40px}
-.row{grid-template-columns:1fr;font-size:40px;padding:16px 0}
-.rp{grid-template-columns:230px 260px;height:56px}
-.badge{right:70px;top:1500px;font-size:48px}
+#s6{align-content:center;gap:30px;padding:250px 0 440px}
+#s6 h2{font-size:80px;text-align:center}
+.head{flex-direction:column;gap:26px}
+.badge{font-size:44px;padding:16px 28px}
+.list{width:980px;padding:6px 48px}
+.row{grid-template-columns:1fr;row-gap:4px;font-size:46px;padding:18px 0}
+.rp{grid-template-columns:auto auto;justify-content:start;column-gap:34px;height:76px}.rp b{line-height:76px}
+.old{justify-self:start;font-size:44px}.new{font-size:72px}
 .count{font-size:360px}
 #s7 .cap{font-size:72px;padding:0 60px}
 .laptop{left:60px;top:300px;width:960px}
@@ -190,7 +192,7 @@ const REEL_CSS = `
 .phone{left:620px;top:640px;width:360px}
 .idx{right:70px;top:240px;font-size:72px}
 .cap.lbl{left:70px;bottom:440px;font-size:64px}
-.wall{width:2200px;margin-left:-1100px;margin-top:-1075px;grid-template-columns:repeat(4,1fr)}
+.wall{width:2200px;margin-left:-1100px;margin-top:-1590px;grid-template-columns:repeat(4,1fr)}
 #s9 h2{font-size:160px}
 #s9 .cap{font-size:58px;padding:0 60px}
 #s10 h2{font-size:104px;padding:0 50px}
@@ -310,7 +312,7 @@ ${flashKeys}
 .giftwrap{position:absolute;left:50%;top:620px;width:340px;height:340px;margin-left:-170px;transform-style:preserve-3d;animation:antic ${s3(BEAT)}s linear ${s3(at(9))}s both,gshift .5s cubic-bezier(.65,0,.35,1) ${s3(at(9, 3))}s forwards}
 @keyframes antic{0%{transform:rotate(0)}20%{transform:rotate(-5deg) scale(1.02)}40%{transform:rotate(6deg) scale(1.04)}60%{transform:rotate(-7deg) scale(1.06)}80%{transform:rotate(8deg) scale(1.08)}100%{transform:rotate(0) scale(1.1)}}
 @keyframes gshift{from{transform:scale(1.1)}to{transform:translate(-560px,-40px) scale(.6)}}
-.box{position:absolute;inset:0;transform-style:preserve-3d;animation:bspin ${s3(BAR * 2)}s linear ${s3(at(9))}s both}
+.box{position:absolute;inset:0;transform-style:preserve-3d;animation:bspin ${s3(BAR * 3)}s linear ${s3(at(9))}s both}
 @keyframes bspin{from{transform:rotateX(-18deg) rotateY(-40deg)}to{transform:rotateX(-18deg) rotateY(320deg)}}
 .face{position:absolute;width:340px;height:280px;top:60px;background:linear-gradient(135deg,#ef3b4d,#8e1222);border:1px solid rgba(255,255,255,.15)}
 .face:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:44px;margin-left:-22px;background:linear-gradient(90deg,#c9961a,#ffe27a,#c9961a)}
@@ -323,49 +325,50 @@ ${flashKeys}
 .bow i{position:absolute;top:10px;width:100px;height:80px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:radial-gradient(circle at 70% 50%,#ffe27a,#c9961a 70%);box-shadow:inset 0 -8px 16px rgba(0,0,0,.25)}
 .bow i:first-child{left:4px;transform:rotate(-18deg)}.bow i:nth-child(2){right:4px;transform:rotate(18deg) scaleX(-1)}
 .bow b{position:absolute;left:50%;top:32px;width:44px;height:44px;margin-left:-22px;border-radius:12px;background:linear-gradient(135deg,#ffe27a,#b8820f)}
-.rays{position:absolute;left:50%;top:560px;width:2200px;height:2200px;margin:-1100px;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.4) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 58%);opacity:0;animation:rays ${s3(BAR * 2)}s ease-out ${s3(at(9, 1))}s both}
+.rays{position:absolute;left:50%;top:560px;width:2200px;height:2200px;margin:-1100px;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.4) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 58%);opacity:0;animation:rays ${s3(BAR * 3)}s ease-out ${s3(at(9, 1))}s both}
 @keyframes rays{0%{opacity:0;transform:scale(.1) rotate(0)}10%{opacity:1}100%{opacity:.6;transform:scale(1) rotate(70deg)}}
 .big10{position:absolute;left:0;right:0;top:120px;text-align:center;opacity:0;animation:rise .55s cubic-bezier(.2,1.4,.4,1) ${s3(at(9, 1))}s both,gshift2 .5s cubic-bezier(.65,0,.35,1) ${s3(at(9, 3))}s forwards}
 @keyframes rise{from{opacity:0;transform:translateY(300px) scale(.3);filter:blur(20px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes gshift2{to{transform:translate(-560px,40px) scale(.7)}}
 .big10 b{display:block;font-size:380px;font-weight:900;letter-spacing:-.06em;line-height:.85;background:linear-gradient(180deg,#fff6c8,#ffd34d 55%,#c48d0e);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 50px rgba(255,211,77,.55))}
 .big10 span{display:block;font-family:'Geist Mono';font-size:38px;letter-spacing:.3em;margin-top:14px;color:#fff;text-transform:uppercase}
-.cards{position:absolute;right:110px;top:230px;display:grid;gap:30px;perspective:1400px}
-.card{width:820px;padding:30px 44px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:300px 1fr;align-items:center;opacity:0;animation:cardin .32s cubic-bezier(.2,1.4,.4,1) both}
+.cards{position:absolute;right:110px;top:255px;display:grid;gap:30px;perspective:1400px}
+.card{width:860px;padding:30px 44px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:300px 1fr;align-items:center;opacity:0;animation:cardin .32s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes cardin{from{opacity:0;transform:translateX(700px) rotateY(-50deg) skewX(-10deg);filter:blur(20px)}to{opacity:1;transform:none;filter:blur(0)}}
 .card b{font-size:100px;font-weight:900;letter-spacing:-.04em;color:#dfff00;line-height:1;text-shadow:0 0 30px rgba(223,255,0,.5)}
-.card span{font-size:40px;font-weight:800;line-height:1.15}.card small{display:block;font-size:25px;color:rgba(255,255,255,.75);font-weight:500;margin-top:6px}
+.card span{font-size:40px;font-weight:800;line-height:1.15}.card small{display:block;white-space:nowrap;font-size:25px;color:rgba(255,255,255,.75);font-weight:500;margin-top:6px}
 /* 6 · prices */
-#s6{display:grid;align-content:center;justify-items:center;gap:36px}
+#s6{display:grid;align-content:center;justify-items:center;gap:34px}
+.head{display:flex;align-items:center;justify-content:center;gap:56px}
 #s6 h2{font-size:100px;font-weight:900;letter-spacing:-.04em}
-.list{position:relative;width:1420px;border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);padding:18px 56px;box-shadow:0 60px 140px rgba(0,0,0,.6);overflow:hidden}
-.list:after{content:"";position:absolute;top:0;bottom:0;width:240px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sheen .6s ease-in ${s3(at(12))}s both}
+.list{position:relative;width:1500px;border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);padding:10px 60px;box-shadow:0 60px 140px rgba(0,0,0,.6);overflow:hidden}
+.list:after{content:"";position:absolute;top:0;bottom:0;width:240px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sheen .6s ease-in ${s3(at(13, 2))}s both}
 @keyframes sheen{to{left:1700px}}
-.row{display:grid;grid-template-columns:1fr 540px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:44px;opacity:0;animation:rowin .3s cubic-bezier(.2,1.4,.4,1) both}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:50px;opacity:0;animation:rowin .3s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes rowin{from{opacity:0;transform:translateX(-200px) skewX(10deg);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
-.row:last-child{border-bottom:0}.rn{font-weight:700}
-.rp{display:grid;grid-template-columns:250px 290px;align-items:center;height:64px}
-.rp b{font-weight:900;white-space:nowrap;line-height:64px}.rp small{font-size:.55em;opacity:.8}
-.old{position:relative;justify-self:start;font-size:38px;color:rgba(255,255,255,.5);font-weight:600!important}
+.row:last-child{border-bottom:0}.rn{font-weight:700;white-space:nowrap}
+.rp{display:grid;grid-template-columns:250px 320px;column-gap:24px;align-items:center;height:72px}
+.rp b{font-weight:900;white-space:nowrap;line-height:72px}.rp small{font-size:.55em;opacity:.8}
+.old{position:relative;justify-self:end;font-size:42px;color:rgba(255,255,255,.5);font-weight:600!important}
 .old:after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:5px;border-radius:3px;background:#ff3045;box-shadow:0 0 12px #ff3045;transform-origin:left;transform:scaleX(0) rotate(-4deg);animation:strike .18s ease-out forwards;animation-delay:inherit}
 @keyframes strike{to{transform:scaleX(1) rotate(-4deg)}}
-.new{font-size:58px;color:#dfff00;text-shadow:0 0 30px rgba(223,255,0,.55);opacity:0;animation:in .3s cubic-bezier(.2,1.6,.4,1) both}
+.new{justify-self:start;font-size:66px;color:#dfff00;text-shadow:0 0 30px rgba(223,255,0,.55);opacity:0;animation:in .3s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes in{from{opacity:0;transform:scale(2);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 .tag2{font-family:'Geist Mono';font-size:26px;letter-spacing:.2em;color:#ff8a96;text-transform:uppercase}
-.badge{position:absolute;right:150px;top:150px;padding:22px 34px;border-radius:22px;background:#ff3045;color:#fff;font-weight:900;font-size:56px;line-height:1;text-align:center;border:5px dashed rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(255,48,69,.5);opacity:0;animation:badge .35s cubic-bezier(.2,1.6,.4,1) ${s3(at(12))}s both}
+.badge{position:relative;flex:none;padding:20px 32px;border-radius:22px;background:#ff3045;color:#fff;font-weight:900;font-size:50px;line-height:1;text-align:center;border:5px dashed rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(255,48,69,.5);opacity:0;animation:badge .35s cubic-bezier(.2,1.6,.4,1) ${s3(at(13, 2))}s both}
 .badge small{display:block;font-size:24px;letter-spacing:.2em;margin-top:6px}
 @keyframes badge{from{opacity:0;transform:scale(3.5) rotate(-40deg)}to{opacity:1;transform:rotate(-9deg)}}
 /* 7 · 10+ */
 #s7{display:grid;place-items:center;align-content:center;text-align:center}
-#s7 .zoom{animation:slowz ${s3(BAR - 0.2)}s linear ${s3(at(13))}s both}
+#s7 .zoom{animation:slowz ${s3(BAR - 0.2)}s linear ${s3(at(15))}s both}
 @keyframes slowz{from{transform:scale(.94)}to{transform:scale(1.06)}}
-.count{font-weight:900;font-size:420px;letter-spacing:-.06em;line-height:.85;counter-reset:n var(--n);animation:count 1s steps(10,end) ${s3(at(13) + 0.05)}s both;background:linear-gradient(180deg,#fff,#dfff00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(223,255,0,.4))}
+.count{font-weight:900;font-size:420px;letter-spacing:-.06em;line-height:.85;counter-reset:n var(--n);animation:count 1s steps(10,end) ${s3(at(15) + 0.05)}s both;background:linear-gradient(180deg,#fff,#dfff00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(223,255,0,.4))}
 .count:before{content:counter(n)}
 @keyframes count{from{--n:0}to{--n:10}}
 .count i{font-style:normal}
 #s7 .cap{font-size:84px;margin-top:20px}
 /* 8 · montage */
-.cut{position:absolute;inset:0;opacity:0;animation:vis ${s3(BEAT * 3)}s linear}
+.cut{position:absolute;inset:0;opacity:0;animation:vis ${s3(BEAT * 2)}s linear}
 .cut:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 45% 50%,rgba(223,255,0,.1),transparent 70%)}
 .inner{position:absolute;inset:0}
 @keyframes drift{from{scale:1}to{scale:1.05}}
@@ -389,8 +392,8 @@ ${flashKeys}
 #s9{perspective:2000px;background:#000}
 .wallwrap{position:absolute;inset:0;animation:tape ${s3(BEAT)}s cubic-bezier(.4,0,1,1) ${s3(at(22, 3))}s both}
 @keyframes tape{from{filter:none;transform:none}to{filter:grayscale(1) brightness(.2) blur(4px);transform:translateY(80px) scale(.94)}}
-.wall{position:absolute;left:50%;top:50%;width:3600px;margin-left:-1800px;margin-top:-1100px;display:grid;grid-template-columns:repeat(6,1fr);gap:26px;transform:rotateX(48deg) rotateZ(-22deg);animation:wall ${s3(BEAT * 6)}s linear ${s3(at(21, 2))}s both}
-@keyframes wall{from{translate:0 0}to{translate:-420px -560px}}
+.wall{position:absolute;left:50%;top:50%;width:3600px;margin-left:-1800px;margin-top:-1150px;display:grid;grid-template-columns:repeat(6,1fr);gap:26px;transform:rotateX(48deg) rotateZ(-22deg);animation:wall ${s3(BEAT * 7)}s linear ${s3(at(21))}s both}
+@keyframes wall{from{translate:60px 160px}to{translate:-300px -220px}}
 .wall img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 #s9 .shade{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.25),rgba(0,0,0,.85))}
 #s9 .mid{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center}
@@ -462,7 +465,7 @@ ${VERTICAL ? REEL_CSS : ""}
   ${confetti(at(8), 80, 960, 420)}
 </section>
 
-<section class="sc" id="s5" style="--a:${s3(at(9))}s;--b:${s3(at(11) - 0.2)}s;--in:zin;--out:wout">
+<section class="sc" id="s5" style="--a:${s3(at(9))}s;--b:${s3(at(12) - 0.2)}s;--in:zin;--out:wout">
   <div class="rays"></div>
   <div class="giftwrap"><div class="box"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div></div><div class="bow"><i></i><i></i><b></b></div></div>
   ${confetti(at(9, 1), 120, 960, 660)}
@@ -475,24 +478,23 @@ ${VERTICAL ? REEL_CSS : ""}
   
 </section>
 
-<section class="sc" id="s6" style="--a:${s3(at(11))}s;--b:${s3(at(13) - 0.2)}s;--in:win;--out:zout">
-  <div class="tag2 up" style="animation-delay:${s3(at(11))}s">Festive prices</div>
-  <h2 class="slam" style="animation-delay:${s3(at(11))}s">Every product, <span class="lime">10% off.</span></h2>
+<section class="sc" id="s6" style="--a:${s3(at(12))}s;--b:${s3(at(15) - 0.2)}s;--in:win;--out:zout">
+  <div class="tag2 up" style="animation-delay:${s3(at(12))}s">Festive prices</div>
+  <div class="head"><h2 class="slam" style="animation-delay:${s3(at(12))}s">Every product, <span class="lime">10% off.</span></h2><div class="badge">10% OFF<small>EVERYTHING</small></div></div>
   <div class="list">${priceRows}</div>
-  <div class="badge">10% OFF<small>EVERYTHING</small></div>
 </section>
 
-<section class="sc" id="s7" style="--a:${s3(at(13))}s;--b:${s3(at(14) - 0.2)}s;--in:zin;--out:zout">
+<section class="sc" id="s7" style="--a:${s3(at(15))}s;--b:${s3(at(16) - 0.2)}s;--in:zin;--out:zout">
   <div class="zoom"><div class="count"><i>+</i></div>
-  ${caption([["websites"], ["in"], ["the"], ["past"], ["/"], ["6", "hl"], ["months", "hl"], ["alone.", "gd"]], at(13) + 0.6, 0.15)}</div>
+  ${caption([["websites"], ["in"], ["the"], ["past"], ["/"], ["6", "hl"], ["months", "hl"], ["alone.", "gd"]], at(15) + 0.6, 0.15)}</div>
 </section>
 
-<section class="sc hard" id="s8" style="--a:${s3(at(14))}s;--b:${s3(at(21, 2))}s">${montage}</section>
+<section class="sc hard" id="s8" style="--a:${s3(at(16))}s;--b:${s3(at(21))}s">${montage}</section>
 
-<section class="sc hard" id="s9" style="--a:${s3(at(21, 2))}s;--b:${s3(at(23))}s">
+<section class="sc hard" id="s9" style="--a:${s3(at(21))}s;--b:${s3(at(23))}s">
   <div class="wallwrap"><div class="wall">${wallTiles}</div><div class="shade"></div>
-  <div class="mid"><h2><span class="slam" style="animation-delay:${s3(at(21, 3))}s"><span class="lime">10+</span> live</span><span class="slam" style="animation-delay:${s3(at(22))}s">websites.</span></h2>
-  ${caption([["Built"], ["by"], ["Nuuhaven", "hl"], ["in"], ["6"], ["months.", "gd"]], at(22, 1), 0.13)}</div></div>
+  <div class="mid"><h2><span class="slam" style="animation-delay:${s3(at(21, 1))}s"><span class="lime">10+</span> live</span><span class="slam" style="animation-delay:${s3(at(21, 2))}s">websites.</span></h2>
+  ${caption([["Built"], ["by"], ["Nuuhaven", "hl"], ["in"], ["6"], ["months.", "gd"]], at(21, 3), 0.13)}</div></div>
   
 </section>
 

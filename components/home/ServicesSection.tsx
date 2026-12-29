@@ -14,6 +14,13 @@ const ShoppingCartIcon = (
 
 const services: { icon: React.ReactNode; title: string; sub: string; desc: string; featured?: boolean }[] = [
   {
+    icon: "✦",
+    title: "Put AI Agents To Work In Your Business",
+    sub: "AI Agents, Apps & Software",
+    desc: "AI agents that answer customers on WhatsApp and your website, qualify leads, book appointments, draft quotes and handle admin, plus AI apps and automation built around how your business works.",
+    featured: true,
+  },
+  {
     icon: "◎",
     title: "Establish A Professional Digital Presence",
     sub: "Website Development",
@@ -24,7 +31,6 @@ const services: { icon: React.ReactNode; title: string; sub: string; desc: strin
     title: "Open Your Online Store. Sell Directly.",
     sub: "E-Commerce Website",
     desc: "A fully integrated online store that lets your customers browse, add to cart, and pay — without leaving your site. Turn your products into consistent online revenue.",
-    featured: true,
   },
   {
     icon: "◈",
@@ -80,7 +86,7 @@ function ServiceAccordion() {
               <span style={{ minWidth: 0 }}>
                 <span className="label-mono" style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--accent)", fontSize: "0.56rem", marginBottom: 4 }}>
                   <span>{s.sub}</span>
-                  {s.featured && <span style={{ fontSize: "0.46rem", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.12rem 0.4rem", borderRadius: 3, flexShrink: 0 }}>Most in-demand</span>}
+                  {s.featured && <span style={{ fontSize: "0.46rem", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.12rem 0.4rem", borderRadius: 3, flexShrink: 0 }}>Flagship</span>}
                 </span>
                 <span style={{ display: "block", fontWeight: 600, fontSize: "0.95rem", lineHeight: 1.35 }}>{s.title}</span>
               </span>
@@ -154,7 +160,7 @@ export default function ServicesSection() {
                   </div>
                   {s.featured && (
                     <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.5rem", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.2rem 0.55rem", borderRadius: 4 }}>
-                      Most In-Demand
+                      Flagship
                     </div>
                   )}
                 </div>

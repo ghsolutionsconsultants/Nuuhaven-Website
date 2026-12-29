@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } from "@/lib/seo";
 import { LIGHT_MODE_ENABLED } from "@/lib/theme";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
@@ -14,6 +14,7 @@ import FloatingActions from "@/components/ui/FloatingActions";
 import LimeChips from "@/components/ui/LimeChips";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import FestiveLayer from "@/components/festive/FestiveLayer";
+import LiquidFX from "@/components/ui/LiquidFX";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,24 +28,12 @@ const geistMono = Geist_Mono({
 
 const HOME = pageMeta({
   path: "/",
-  title: "Nuuhaven | Your Digital Haven For Business",
-  description: "Nuuhaven helps South African businesses establish professional brand identities, websites, company profiles and marketing assets. Websites from R3,500. 10 live client projects. Based in Johannesburg.",
+  title: "AI Agents, Websites & Branding in South Africa | Nuuhaven",
+  description: "Nuuhaven builds AI agents, AI apps and custom websites for South African businesses, plus branding and company profiles. Book a free AI discovery call.",
   shareTitle: "Nuuhaven: brands and websites that make your business look established",
   shareDescription: "Brand identity, websites, company profiles and marketing for South African businesses. Websites from R3,500. See 10 live client projects.",
   image: "home",
   imageAlt: "Nuuhaven: your digital haven for business",
-  keywords: [
-    "brand development South Africa",
-    "website design Johannesburg",
-    "company profile design",
-    "digital agency South Africa",
-    "business branding Johannesburg",
-    "marketing assets",
-    "business documentation",
-    "brand identity South Africa",
-    "digital presence",
-    "Nuuhaven",
-  ],
 });
 
 export const metadata: Metadata = {
@@ -52,10 +41,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Nuuhaven" }],
   creator: "Nuuhaven",
   metadataBase: new URL("https://nuuhaven.com"),
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true },
+  verification: {
+    ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+    ...(BING_SITE_VERIFICATION ? { other: { "msvalidate.01": BING_SITE_VERIFICATION } } : {}),
   },
 };
 
@@ -65,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en-ZA" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -100,6 +88,7 @@ export default function RootLayout({
         <FloatingActions />
         <LimeChips />
         <FestiveLayer />
+        <LiquidFX />
       </body>
     </html>
   );

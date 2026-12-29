@@ -15,6 +15,7 @@ const leftLinks = [
 ];
 
 const rightLinks = [
+  { href: "/ai", label: "AI Solutions" },
   { href: "/tools", label: "Free Tools" },
   { href: "/freelancer", label: "Freelancer?" },
 ];
@@ -50,9 +51,11 @@ export default function Nav() {
         style={{
           height: 68,
           padding: "0 40px",
-          background: scrolled ? "rgba(var(--paper-rgb),0.88)" : "transparent",
-          backdropFilter: scrolled ? "blur(24px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(var(--ink-rgb),0.07)" : "none",
+          background: scrolled ? "linear-gradient(180deg, rgba(var(--paper-rgb),0.62), rgba(var(--paper-rgb),0.42))" : "transparent",
+          backdropFilter: scrolled ? "blur(22px) saturate(180%)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(22px) saturate(180%)" : "none",
+          borderBottom: scrolled ? "1px solid rgba(255,255,255,0.10)" : "none",
+          boxShadow: scrolled ? "inset 0 -1px 0 rgba(255,255,255,0.04), 0 10px 30px rgba(0,0,0,0.25)" : "none",
           transition: "background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease",
         }}
       >
@@ -78,14 +81,14 @@ export default function Nav() {
           </Link>
 
           {/* Nav links, centered */}
-          <div className="flex items-center gap-10">
+          <div className="flex items-center" style={{ gap: "clamp(1rem, 2.2vw, 2.5rem)" }}>
             {[...leftLinks, ...rightLinks].map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 className="label-mono text-xs tracking-widest uppercase transition-colors duration-200 hover:text-white"
                 data-cursor="OPEN"
-                style={{ color: "rgba(var(--ink-rgb),0.5)" }}
+                style={{ color: l.href === "/ai" ? "var(--accent)" : "rgba(var(--ink-rgb),0.5)", whiteSpace: "nowrap" }}
               >
                 {l.label}
               </Link>

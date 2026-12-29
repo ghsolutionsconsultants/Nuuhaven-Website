@@ -5,7 +5,7 @@
 export const CAMPAIGN = {
   id: "2027-new-business-owner",
   name: "2027 New Business Owner",
-  short: "Festive Special",
+  short: "2027 Offer",
   discount: 0.1,
   /** Offer closes at the end of this moment (SAST). */
   ends: "2027-01-31T23:59:59+02:00",

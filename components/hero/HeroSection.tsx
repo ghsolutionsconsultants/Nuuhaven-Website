@@ -328,6 +328,15 @@ export default function HeroSection() {
                 priority
                 style={{ maxHeight: isMobile ? 50 : 66, filter: "drop-shadow(0 0 28px rgba(var(--accent-rgb),0.25))" }}
               />
+              {/* Water: the logo's reflection, with a droplet falling into it every few seconds. */}
+              <div className="logo-water" aria-hidden="true">
+                <div className="logo-water-reflect">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/brand/logo-transparent.png" alt="" width={isMobile ? 150 : 200} height={isMobile ? 50 : 66} />
+                </div>
+                <span className="logo-drop" />
+                <span className="logo-ring" /><span className="logo-ring logo-ring--2" /><span className="logo-ring logo-ring--3" />
+              </div>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -349,22 +358,22 @@ export default function HeroSection() {
               fontSize: isMobile ? "0.55rem" : "0.62rem",
               letterSpacing: isMobile ? "0.1em" : "0.15em",
               textTransform: "uppercase",
-              color: festive.campaign ? "var(--festive-red-ink)" : "var(--accent)",
+              color: "var(--accent)",
               padding: "0.45rem 0.875rem",
-              border: festive.campaign ? "1px solid rgba(214,40,57,0.45)" : "1px solid rgba(var(--accent-rgb),0.2)",
+              border: festive.campaign ? "1px solid rgba(var(--accent-rgb),0.4)" : "1px solid rgba(var(--accent-rgb),0.2)",
               borderRadius: 999,
-              background: festive.campaign ? "rgba(214,40,57,0.1)" : "rgba(var(--accent-rgb),0.05)",
+              background: festive.campaign ? "rgba(var(--accent-rgb),0.08)" : "rgba(var(--accent-rgb),0.05)",
             }}
           >
             {festive.campaign ? (
               <Link href={CAMPAIGN.href} className="hero-festive-pill" data-cursor="OPEN">
-                <span aria-hidden="true">{festive.season ? "🎄" : "🎁"}</span>
-                {festive.season ? "Season's greetings" : CAMPAIGN.name} · 10% off + free hosting →
+                <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
+                {festive.season ? "Season's greetings · 2027 offer" : `${CAMPAIGN.name} offer`} · 10% off + free hosting →
               </Link>
             ) : (
               <>
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
-                Brand · Systems · Strategy
+                AI Agents · Websites · Branding
               </>
             )}
           </motion.span>
@@ -422,7 +431,7 @@ export default function HeroSection() {
               textWrap: "balance" as never,
             }}
           >
-            We help businesses establish professional brand identities, digital platforms, documentation and marketing assets that strengthen credibility and drive long-term growth.
+            We build AI agents, AI apps and professional websites for South African businesses, plus the brand identities, documentation and marketing assets that strengthen credibility and drive long-term growth.
           </motion.p>
         </motion.div>
 

@@ -451,7 +451,8 @@ def clean_logo(size, keep_haze=False):
     keep_haze (for compositing before a single dehaze pass)."""
     import numpy as np
     from PIL import Image
-    src = Image.open(os.path.join(PUB, "images", "brand", "logo-transparent.png")).convert("RGBA").resize(size, Image.LANCZOS)
+    # Full-size master (4521 x 1644); public/images/brand/logo-transparent.png is the web-sized copy.
+    src = Image.open(os.path.join(ROOT, "assets", "brand", "logo-transparent-master.png")).convert("RGBA").resize(size, Image.LANCZOS)
     black = Image.new("RGBA", size, (0, 0, 0, 255))
     c = np.asarray(Image.alpha_composite(black, src)).astype(np.float32)[..., :3] / 255.0
     a = np.clip((c.max(axis=2) - 0.04) / 0.96, 0, 1)
@@ -519,3 +520,7 @@ if __name__ == "__main__":
         os.remove(png)
     if not want or "infographic" in want:
         shoot("infographic", INFOGRAPHIC, os.path.join(PUB, "images", "campaign", "nuuhaven-2027-offer.png"), 1080, 1350)
+        # The page shows a JPEG copy (about 150 KB instead of 730 KB); the PNG stays as the download.
+        from PIL import Image
+        Image.open(os.path.join(PUB, "images", "campaign", "nuuhaven-2027-offer.png")).convert("RGB").save(
+            os.path.join(PUB, "images", "campaign", "nuuhaven-2027-offer.jpg"), quality=86, optimize=True, progressive=True)

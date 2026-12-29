@@ -1,17 +1,23 @@
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, pageGraph } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import CostEstimator from "@/components/tools/CostEstimator";
 
-export const metadata = pageMeta({
+const META = {
   path: "/tools/estimator",
-  title: "Project Cost Estimator | Nuuhaven",
-  description: "Build your project scope and get an instant investment range. Websites from R3,500, plus brand identity, company profiles, marketing assets and more. No commitment required.",
+  title: "Website Cost Calculator South Africa | Nuuhaven",
+  description: "How much does a website cost in South Africa? Build your scope and get an instant price range. Websites from R3,500, plus branding and company profiles.",
   shareTitle: "What will your website cost? Price it in 60 seconds",
   shareDescription: "Pick what you need and see your investment range update live. Websites from R3,500. Free, no commitment.",
   image: "estimator",
   imageAlt: "Nuuhaven project cost estimator showing an investment range",
-  keywords: ["website cost South Africa", "brand design price", "project cost estimator", "digital agency pricing Johannesburg"],
-});
+};
+export const metadata = pageMeta(META);
 
 export default function EstimatorPage() {
-  return <CostEstimator />;
+  return (
+    <>
+      <JsonLd data={pageGraph({ name: META.title, description: META.description, image: META.image, path: "/tools/estimator", crumb: "Cost estimator", parents: [["Free tools", "/tools"]] })} />
+      <CostEstimator />
+    </>
+  );
 }

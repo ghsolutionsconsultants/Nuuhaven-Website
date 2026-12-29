@@ -7,9 +7,9 @@
 // 120 BPM: one beat is exactly 15 frames at 30 fps; 30 bars = 60 s.
 // Cue sheet in beats (4 a bar), matching action.mjs:
 //   0-8 hook (filtered keys)   8-12 word hits   12-15 countdown, 15 gap
-//   16 THE DROP; groove to 52 (gifts 32, lid 37, cards 40-42, prices 44)
-//   52-56 breakdown + riser    56-86 montage (whoosh every 3 beats)
-//   86-92 wall; tape stop on 91   92-96 drums out, big hit on 95
+//   16 THE DROP; groove to 60 (gifts 32, lid 37, cards 40-42, prices 48)
+//   60-64 breakdown + riser    64-84 montage (whoosh every 2 beats)
+//   84-92 wall; tape stop on 91   92-96 drums out, big hit on 95
 //   96 groove back; CTA 100     116 final hit and tail
 (function () {
   const BEAT = 0.5, STEP = BEAT / 4, BAR = BEAT * 4;
@@ -31,7 +31,8 @@
   const RIM = [3, 7, 10, 14];
   // The "ah" hook (original): long, held phrases over two bars
   const HOOK = [["E4", 0, 3], ["D4", 3, 1], ["C4", 4, 2], ["A3", 6, 4], ["C4", 10, 1], ["D4", 11, 1], ["E4", 12, 4]];
-  const GROOVE = [[16, 52], [56, 91], [96, 120]];
+  const PREMIUM = typeof window !== "undefined" && !!window.SCORE_PREMIUM;
+  const GROOVE = PREMIUM ? [[16, 120], [124, 152], [156, 180]] : [[16, 60], [64, 91], [96, 120]];
 
   window.renderSoundtrack = async function (duration, sampleRate) {
     const ctx = new OfflineAudioContext(2, Math.ceil(duration * sampleRate), sampleRate);
@@ -165,23 +166,32 @@
       busGain.gain.setValueAtTime(1, t + dur + 0.01);
     };
 
-    // ── Hook (beats 0-8): filtered piano stabs and pad, hats creeping in ──
-    { const lpf = ctx.createBiquadFilter(); lpf.type = "lowpass"; lpf.frequency.setValueAtTime(450, 0); lpf.frequency.exponentialRampToValueAtTime(3000, b(8)); lpf.connect(master);
-      for (const bar of [0, 1]) RIFF.forEach(([s, k, len]) => m1(at(bar, s), [...PROG[bar].keys, PROG[bar].top[k]], len * STEP, 0.05, lpf));
-      pad(0, PROG[0].keys, BAR + 0.2, 0.012); pad(BAR, PROG[1].keys, BAR + 0.2, 0.012); }
-    for (let s = 0; s < 32; s += 2) hat(at(0, s) + STEP * 2, 0.02 + s * 0.0008, false);
-    riser(b(4), b(8), 0.18); reverse(b(8), 1.2, 0.26);
-    // ── Word hits (8-12) and countdown (12-15) ──
-    for (let k = 0; k < 4; k++) { const t = b(8 + k); hit(t, k === 3 ? 0.85 : 0.6); glitch(t + 0.02, 0.05); kick(t, 0.85); }
-    for (let s = 0; s < 16; s++) hat(b(8) + s * STEP, s % 4 === 2 ? 0.05 : 0.025, false);
-    [0, 1, 2].forEach((k) => { const t = b(12 + k); hit(t, 0.75 + k * 0.1); organBass(t, ["A1", "F1", "G1"][k], BEAT * 0.8, 0.3); });
-    roll(b(14), b(15), 0.14);
-    reverse(b(16), 0.5, 0.32);
+    // ── Premium cut (window.SCORE_PREMIUM): no creator FX, a long filtered build into the drop ──
+    if (PREMIUM) {
+      const lpf = ctx.createBiquadFilter(); lpf.type = "lowpass"; lpf.frequency.setValueAtTime(380, 0); lpf.frequency.exponentialRampToValueAtTime(4200, b(16) - 0.05); lpf.connect(master);
+      for (let bar = 0; bar < 4; bar++) { RIFF.forEach(([s, k, len]) => m1(at(bar, s), [...PROG[bar].keys, PROG[bar].top[k]], len * STEP, 0.046, lpf)); pad(at(bar), PROG[bar].keys, BAR + 0.2, 0.013); }
+      for (let s = 0; s < 64; s += 2) hat(at(0, s) + STEP * 2, 0.012 + s * 0.0005, false);
+      for (let k = 8; k < 16; k++) kick(b(k), 0.35 + (k - 8) * 0.05);
+      riser(b(10), b(16), 0.12); reverse(b(16), 0.8, 0.2);
+    } else {
+      // ── Hook (beats 0-8): filtered piano stabs and pad, hats creeping in ──
+      { const lpf = ctx.createBiquadFilter(); lpf.type = "lowpass"; lpf.frequency.setValueAtTime(450, 0); lpf.frequency.exponentialRampToValueAtTime(3000, b(8)); lpf.connect(master);
+        for (const bar of [0, 1]) RIFF.forEach(([s, k, len]) => m1(at(bar, s), [...PROG[bar].keys, PROG[bar].top[k]], len * STEP, 0.05, lpf));
+        pad(0, PROG[0].keys, BAR + 0.2, 0.012); pad(BAR, PROG[1].keys, BAR + 0.2, 0.012); }
+      for (let s = 0; s < 32; s += 2) hat(at(0, s) + STEP * 2, 0.02 + s * 0.0008, false);
+      riser(b(4), b(8), 0.18); reverse(b(8), 1.2, 0.26);
+      // ── Word hits (8-12) and countdown (12-15) ──
+      for (let k = 0; k < 4; k++) { const t = b(8 + k); hit(t, k === 3 ? 0.85 : 0.6); glitch(t + 0.02, 0.05); kick(t, 0.85); }
+      for (let s = 0; s < 16; s++) hat(b(8) + s * STEP, s % 4 === 2 ? 0.05 : 0.025, false);
+      [0, 1, 2].forEach((k) => { const t = b(12 + k); hit(t, 0.75 + k * 0.1); organBass(t, ["A1", "F1", "G1"][k], BEAT * 0.8, 0.3); });
+      roll(b(14), b(15), 0.14);
+      reverse(b(16), 0.5, 0.32);
+    }
 
     // ── Grooves ──
     for (const [g0, g1] of GROOVE) {
       for (let bar = g0 / 4; bar < Math.ceil(g1 / 4); bar++) {
-        const ch = PROG[bar % 4], last = g0 === 96;
+        const ch = PROG[bar % 4], last = g0 === (PREMIUM ? 156 : 96);
         const on = (s) => { const beat = bar * 4 + s / 4; return beat >= g0 && beat < g1; };
         for (let k = 0; k < 4; k++) if (on(k * 4)) { kick(at(bar, k * 4), k ? 0.84 : 0.92); if (k % 2) clap(at(bar, k * 4)); }
         for (let s = 0; s < 16; s++) if (on(s)) {
@@ -197,37 +207,61 @@
         RIFF.forEach(([s, k, len]) => on(s) && m1(at(bar, s), [...ch.keys, ch.top[k]], len * STEP, last ? 0.06 : 0.052));
         if (on(0) && bar % 2 === 0) stab(at(bar), [...ch.keys, ch.top[0]], 0.6, 0.025);
         if (on(0)) pad(at(bar), ch.keys, BAR + 0.2, last ? 0.016 : 0.012);
-        if (g0 === 56 && on(0)) for (let k = 0; k < 4; k++) { const beat = bar * 4 + k; if ((beat - 56) % 3 === 0 && beat < 86) whoosh(b(beat), 0.16, k % 2 ? 0.5 : -0.5); }
+        if (!PREMIUM && g0 === 64 && on(0)) for (let k = 0; k < 4; k++) { const beat = bar * 4 + k; if ((beat - 64) % 2 === 0 && beat < 84) whoosh(b(beat), 0.16, k % 2 ? 0.5 : -0.5); }
       }
     }
     // The vocal hook: in the gifts/prices stretch, the montage and the finale
-    for (const start of [28, 44, 60, 72, 100, 108]) HOOK.forEach(([n, s, len], i) => { const t = b(start) + s * STEP * 2; if (t < b(start + 8) && t < duration - 0.5) vox(t, n, len * STEP * 2 * 0.95, i ? HOOK[i - 1][0] : null, start >= 100 ? 0.12 : 0.09); });
-    // ── Section accents ──
-    boom(b(16), 1.2); hit(b(16), 0.85); shout(b(16) + 0.04, 0.28);
-    [b(20), b(24)].forEach((t) => noise(t, 1.2, { type: "highpass", f: 4000, gain: 0.1, wet: 0.6 }));
-    reverse(b(28), 0.9, 0.2); hit(b(28), 0.45);
-    reverse(b(32), 0.9, 0.22); hit(b(32), 0.6); shout(b(33), 0.2);
-    riser(b(36), b(37), 0.16); boom(b(37), 0.95); hit(b(37), 0.65);
-    [b(40), b(41), b(42)].forEach((t) => { hit(t, 0.4); glitch(t, 0.06); });
-    hit(b(44), 0.5);
-    for (let i = 0; i < 5; i++) noise(b(45 + i) + BEAT / 2, 0.12, { type: "bandpass", f: 3000, f2: 800, q: 2, gain: 0.12, wet: 0.2 });
-    busFilter.frequency.setValueAtTime(18000, b(52)); busFilter.frequency.exponentialRampToValueAtTime(380, b(52.25));
-    busFilter.frequency.setValueAtTime(380, b(53)); busFilter.frequency.exponentialRampToValueAtTime(18000, b(56) - 0.02);
-    for (let k = 52; k < 56; k++) { kick(b(k), 0.6); organBass(b(k), "A1", BEAT * 0.5, 0.25); }
-    riser(b(52), b(56), 0.24); reverse(b(56), 1.0, 0.3);
-    boom(b(56), 1.0); hit(b(56), 0.7); shout(b(56), 0.24);
-    hit(b(87), 0.55);
-    tapeStop(b(91), BEAT);
-    [92, 93, 94].forEach((k, i) => { boom(b(k), 0.55 + i * 0.1); stab(b(k), PROG[i % 2].keys, 0.45, 0.06, master); });
-    riser(b(94), b(95), 0.2);
-    hit(b(95), 1.0); boom(b(95), 1.2); shout(b(95) + 0.03, 0.3);
-    m1(b(95), ["A3", "C4", "E4", "G4"], 0.5, 0.055, master);
-    reverse(b(96), 0.45, 0.25); boom(b(96), 0.9);
-    hit(b(100), 0.8); boom(b(100), 0.8);
-    hit(b(116), 1.0); boom(b(116), 1.25); shout(b(116) + 0.03, 0.28);
-    m1(b(116), ["A3", "C4", "E4", "G4", "A4"], 1.6, 0.06, master);
-    organBass(b(116), "A1", 1.6, 0.34);
-    vox(b(116) + 0.5, "E4", 1.6, null, 0.1);
+    for (const start of PREMIUM ? [24, 40, 72, 100, 112, 132, 160, 168] : [28, 48, 68, 76, 100, 108]) HOOK.forEach(([n, s, len], i) => { const t = b(start) + s * STEP * 2; if (t < b(start + 8) && t < duration - 0.5) vox(t, n, len * STEP * 2 * 0.95, i ? HOOK[i - 1][0] : null, start >= 100 ? 0.12 : 0.09); });
+    if (PREMIUM) {
+      // 90 s premium cut: showcase 16-96 (a site every 8 beats), offer 96, free 108,
+      // breakdown 120-124, prices 124, proof 140, drums out 152-156, end card 156, final hit 176
+      boom(b(16), 0.9); hit(b(16), 0.55);
+      for (let k = 24; k < 96; k += 8) reverse(b(k), 0.6, 0.07);
+      reverse(b(96), 0.9, 0.14); hit(b(96), 0.35);
+      hit(b(108), 0.3);
+      busFilter.frequency.setValueAtTime(18000, b(120)); busFilter.frequency.exponentialRampToValueAtTime(420, b(120.5));
+      busFilter.frequency.setValueAtTime(420, b(121)); busFilter.frequency.exponentialRampToValueAtTime(18000, b(124) - 0.02);
+      for (let k = 120; k < 124; k++) kick(b(k), 0.5);
+      riser(b(121), b(124), 0.16); reverse(b(124), 0.8, 0.2); boom(b(124), 0.75); hit(b(124), 0.45);
+      reverse(b(140), 0.8, 0.14); hit(b(140), 0.3);
+      [152, 153, 154].forEach((k, i) => { boom(b(k), 0.4 + i * 0.08); stab(b(k), PROG[i % 2].keys, 0.5, 0.05, master); });
+      riser(b(154), b(155), 0.14);
+      hit(b(155), 0.85); boom(b(155), 1.0);
+      m1(b(155), ["A3", "C4", "E4", "G4"], 0.5, 0.05, master);
+      reverse(b(156), 0.45, 0.18);
+      hit(b(160), 0.55);
+      hit(b(176), 0.85); boom(b(176), 1.0);
+      m1(b(176), ["A3", "C4", "E4", "G4", "A4"], 1.6, 0.055, master);
+      organBass(b(176), "A1", 1.6, 0.32);
+      vox(b(176) + 0.5, "E4", 1.6, null, 0.1);
+    } else {
+      // ── Section accents ──
+      boom(b(16), 1.2); hit(b(16), 0.85); shout(b(16) + 0.04, 0.28);
+      [b(20), b(24)].forEach((t) => noise(t, 1.2, { type: "highpass", f: 4000, gain: 0.1, wet: 0.6 }));
+      reverse(b(28), 0.9, 0.2); hit(b(28), 0.45);
+      reverse(b(32), 0.9, 0.22); hit(b(32), 0.6); shout(b(33), 0.2);
+      riser(b(36), b(37), 0.16); boom(b(37), 0.95); hit(b(37), 0.65);
+      [b(40), b(41), b(42)].forEach((t) => { hit(t, 0.4); glitch(t, 0.06); });
+      hit(b(48), 0.5);
+      for (let i = 0; i < 5; i++) noise(b(49 + i) + BEAT / 2, 0.12, { type: "bandpass", f: 3000, f2: 800, q: 2, gain: 0.12, wet: 0.2 });
+      busFilter.frequency.setValueAtTime(18000, b(60)); busFilter.frequency.exponentialRampToValueAtTime(380, b(60.25));
+      busFilter.frequency.setValueAtTime(380, b(61)); busFilter.frequency.exponentialRampToValueAtTime(18000, b(64) - 0.02);
+      for (let k = 60; k < 64; k++) { kick(b(k), 0.6); organBass(b(k), "A1", BEAT * 0.5, 0.25); }
+      riser(b(60), b(64), 0.24); reverse(b(64), 1.0, 0.3);
+      boom(b(64), 1.0); hit(b(64), 0.7); shout(b(64), 0.24);
+      hit(b(84), 0.45); hit(b(85), 0.55);
+      tapeStop(b(91), BEAT);
+      [92, 93, 94].forEach((k, i) => { boom(b(k), 0.55 + i * 0.1); stab(b(k), PROG[i % 2].keys, 0.45, 0.06, master); });
+      riser(b(94), b(95), 0.2);
+      hit(b(95), 1.0); boom(b(95), 1.2); shout(b(95) + 0.03, 0.3);
+      m1(b(95), ["A3", "C4", "E4", "G4"], 0.5, 0.055, master);
+      reverse(b(96), 0.45, 0.25); boom(b(96), 0.9);
+      hit(b(100), 0.8); boom(b(100), 0.8);
+      hit(b(116), 1.0); boom(b(116), 1.25); shout(b(116) + 0.03, 0.28);
+      m1(b(116), ["A3", "C4", "E4", "G4", "A4"], 1.6, 0.06, master);
+      organBass(b(116), "A1", 1.6, 0.34);
+      vox(b(116) + 0.5, "E4", 1.6, null, 0.1);
+    }
     return await ctx.startRendering();
   };
 })();

@@ -1,22 +1,23 @@
-import { pageMeta } from "@/lib/seo";
-import { Suspense } from "react";
+import { pageMeta, pageGraph } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import BusinessAssessment from "@/components/tools/BusinessAssessment";
 
-export const metadata = pageMeta({
+const META = {
   path: "/tools/assessment",
-  title: "Business Presence Assessment | Nuuhaven",
-  description: "Score your business across 5 areas: brand, digital, documentation, marketing and strategy. 10 questions, instant results and a ranked list of exactly what to fix first.",
+  title: "Business Presence Assessment: Free Brand Score | Nuuhaven",
+  description: "Score your business out of 100 across brand, digital, documentation, marketing and strategy. 10 questions, instant results and a list of what to fix first.",
   shareTitle: "Score your business presence out of 100",
   shareDescription: "10 questions across brand, digital, documentation, marketing and strategy. Instant score and a ranked list of what to fix first.",
   image: "assessment",
   imageAlt: "Nuuhaven business presence assessment score gauge",
-  keywords: ["business brand assessment", "digital presence score", "business maturity check South Africa", "brand audit tool"],
-});
+};
+export const metadata = pageMeta(META);
 
 export default function AssessmentPage() {
   return (
-    <Suspense>
+    <>
+      <JsonLd data={pageGraph({ name: META.title, description: META.description, image: META.image, path: "/tools/assessment", crumb: "Presence assessment", parents: [["Free tools", "/tools"]] })} />
       <BusinessAssessment />
-    </Suspense>
+    </>
   );
 }

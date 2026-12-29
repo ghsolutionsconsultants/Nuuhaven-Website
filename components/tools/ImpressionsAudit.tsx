@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useSearchParams } from "next/navigation";
 import ToolContactForm from "@/components/tools/ToolContactForm";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
@@ -110,7 +109,6 @@ const STATS = [
 
 export default function ImpressionsAudit() {
   const isMobile = useIsMobile();
-  const searchParams = useSearchParams();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [scores, setScores] = useState<Record<string, number>>({});
@@ -118,7 +116,8 @@ export default function ImpressionsAudit() {
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
-    const pre = searchParams.get("q_google");
+    // Read once on mount (not useSearchParams) so the page still renders into the static HTML.
+    const pre = new URLSearchParams(window.location.search).get("q_google");
     if (pre) {
       const q = QUESTIONS[0];
       const opt = q.options.find((o) => o.value === pre);
@@ -129,7 +128,7 @@ export default function ImpressionsAudit() {
         setStarted(true);
       }
     }
-  }, [searchParams]);
+  }, []);
 
   const current = QUESTIONS[step];
 
@@ -163,7 +162,7 @@ export default function ImpressionsAudit() {
           <div className="accent-line">
             <span className="label-mono">First Impressions Audit</span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? "3rem" : "4rem", alignItems: "end" }}>
+          <div className="tool-hero-grid">
             <div>
               <h1 className="display-xl" style={{ marginBottom: "1.5rem" }}>
                 How Does Your<br />Business Look To<br />A Stranger?

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { CAMPAIGN, setPref, useFestive, usePref } from "@/lib/festive";
+import { CAMPAIGN, useFestive } from "@/lib/festive";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -371,22 +371,11 @@ export default function Footer() {
 }
 
 function FestiveNote() {
-  const { season, campaign, newYear } = useFestive();
-  const snow = usePref("snow");
-  const santa = usePref("santa");
-  if (!season && !campaign) return null;
+  const { campaign } = useFestive();
+  if (!campaign) return null;
   return (
-    <span style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
-      <Link href={CAMPAIGN.href} className="footer-festive">
-        <span aria-hidden="true">{season ? "🎄" : "🎁"}</span>
-        {season ? (newYear ? "Happy New Year from Nuuhaven" : "Season's greetings from Nuuhaven · see you in 2027") : `${CAMPAIGN.name} offer · 10% off`}
-      </Link>
-      {season && (
-        <span className="footer-festive-toggles">
-          <button onClick={() => setPref("snow", !snow)} aria-pressed={snow}>❄️ Snow {snow ? "on" : "off"}</button>
-          <button onClick={() => setPref("santa", !santa)} aria-pressed={santa}>🎅 Santa {santa ? "on" : "off"}</button>
-        </span>
-      )}
-    </span>
+    <Link href={CAMPAIGN.href} className="footer-festive">
+      {CAMPAIGN.name} offer · 10% off until {CAMPAIGN.endsLabel}
+    </Link>
   );
 }
