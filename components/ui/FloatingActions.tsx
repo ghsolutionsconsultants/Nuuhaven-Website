@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import ChatBot from "@/components/chat/ChatBot";
 
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
@@ -100,6 +101,9 @@ export default function FloatingActions() {
           </svg>
         </button>
       )}
+
+      {/* Site assistant: answers from the site, hands off to WhatsApp/email */}
+      <ChatBot />
     </div>
   );
 }
