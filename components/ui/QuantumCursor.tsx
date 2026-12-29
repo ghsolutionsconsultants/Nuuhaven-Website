@@ -79,7 +79,7 @@ export default function QuantumCursor() {
         >
           {isHover && label && (
             <span
-              className="text-[9px] font-mono font-bold uppercase tracking-widest"
+              className="text-[11px] font-mono font-bold uppercase tracking-widest"
               style={{ color: "var(--cursor)" }}
             >
               {label}

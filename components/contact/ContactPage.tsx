@@ -138,7 +138,7 @@ export default function ContactPage() {
                   { label: "Location", value: "South Africa · Available Worldwide", href: null },
                 ].map(item => (
                   <div key={item.label} style={{ display: "flex", gap: "1.5rem", alignItems: "center", padding: "0.875rem 1.25rem", background: "rgba(var(--ink-rgb),0.035)", borderRadius: 8, border: "1px solid rgba(var(--ink-rgb),0.09)" }}>
-                    <div style={{ width: "4.5rem", fontSize: "0.62rem", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)", flexShrink: 0 }}>
+                    <div style={{ width: "4.5rem", fontSize: "0.7rem", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)", flexShrink: 0 }}>
                       {item.label}
                     </div>
                     {item.href ? (
@@ -152,7 +152,7 @@ export default function ContactPage() {
             </div>
 
             {/* Promise cards */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: "1rem" }}>
               {[
                 { icon: "◎", title: "24-Hour Response", desc: "Every enquiry gets a personal response within one business day. No automated holding patterns." },
                 { icon: "◈", title: "No Sales Pressure", desc: "We'll tell you exactly what you need and what it costs. Clearly. No runaround." },
@@ -205,7 +205,7 @@ export default function ContactPage() {
                     {i < arr.length - 1 && (
                       <div style={{ position: "absolute", left: "1rem", top: "2.5rem", bottom: "-1rem", width: 1, background: "rgba(var(--ink-rgb),0.07)" }} />
                     )}
-                    <div style={{ width: "2rem", height: "2rem", borderRadius: "50%", background: "rgba(var(--accent-rgb),0.08)", border: "1px solid rgba(var(--accent-rgb),0.2)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: "0.6rem", fontFamily: "var(--font-geist-mono)", color: "var(--accent)", fontWeight: 700, zIndex: 1 }}>
+                    <div style={{ width: "2rem", height: "2rem", borderRadius: "50%", background: "rgba(var(--accent-rgb),0.08)", border: "1px solid rgba(var(--accent-rgb),0.2)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: "0.7rem", fontFamily: "var(--font-geist-mono)", color: "var(--accent)", fontWeight: 700, zIndex: 1 }}>
                       {item.step}
                     </div>
                     <div style={{ paddingBottom: i < arr.length - 1 ? "2rem" : 0 }}>
@@ -255,7 +255,7 @@ export default function ContactPage() {
 
                     {/* Personal details */}
                     <div>
-                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
+                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
                         Your Details
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "1rem" }}>
@@ -266,7 +266,7 @@ export default function ContactPage() {
                           { id: "company", label: "Business Name", type: "text", required: false, placeholder: "Your Business (Pty) Ltd" },
                         ].map(f => (
                           <div key={f.id}>
-                            <label style={{ display: "block", fontSize: "0.65rem", color: "rgba(var(--ink-rgb),0.35)", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "0.5rem" }}>
+                            <label style={{ display: "block", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.35)", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "0.5rem" }}>
                               {f.label}
                             </label>
                             <input
@@ -286,7 +286,7 @@ export default function ContactPage() {
 
                     {/* Service */}
                     <div>
-                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
+                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
                         Service Required
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "0.625rem" }}>
@@ -318,7 +318,7 @@ export default function ContactPage() {
                     {/* Budget & Timeline */}
                     <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "2rem" }}>
                       <div>
-                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
+                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
                           Budget Range
                         </div>
                         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
@@ -338,7 +338,7 @@ export default function ContactPage() {
                                   display: "flex", alignItems: "center", gap: "0.5rem",
                                 }}
                               >
-                                {sel && <span style={{ fontSize: "0.6rem" }}>◆</span>}
+                                {sel && <span style={{ fontSize: "0.7rem" }}>◆</span>}
                                 {b}
                               </button>
                             );
@@ -346,7 +346,7 @@ export default function ContactPage() {
                         </div>
                       </div>
                       <div>
-                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
+                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
                           Timeline
                         </div>
                         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
@@ -366,7 +366,7 @@ export default function ContactPage() {
                                   display: "flex", alignItems: "center", gap: "0.5rem",
                                 }}
                               >
-                                {sel && <span style={{ fontSize: "0.6rem" }}>◆</span>}
+                                {sel && <span style={{ fontSize: "0.7rem" }}>◆</span>}
                                 {t}
                               </button>
                             );
@@ -377,7 +377,7 @@ export default function ContactPage() {
 
                     {/* Message */}
                     <div>
-                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
+                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.25rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
                         Your Message
                       </div>
                       <p style={{ fontSize: "0.8rem", color: "rgba(var(--ink-rgb),0.35)", lineHeight: 1.7, marginBottom: "0.875rem" }}>
@@ -409,7 +409,7 @@ export default function ContactPage() {
                         <span style={{ color: "var(--warn)", fontSize: "0.72rem", fontWeight: 900, lineHeight: 1 }}>!</span>
                       </div>
                       <div>
-                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--warn)", marginBottom: "0.625rem", fontWeight: 700 }}>
+                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--warn)", marginBottom: "0.625rem", fontWeight: 700 }}>
                           Conflict of Interest Notice — Please Read Before Submitting
                         </div>
                         <p style={{ color: "rgba(var(--ink-rgb),0.5)", fontSize: "0.8rem", lineHeight: 1.85, margin: 0 }}>

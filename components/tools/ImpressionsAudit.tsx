@@ -201,10 +201,10 @@ export default function ImpressionsAudit() {
           {(started || done) && (
             <div style={{ marginBottom: "2.5rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem" }}>
-                <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)" }}>
+                <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)" }}>
                   {done ? "Audit Complete" : `Question ${step + 1} of ${QUESTIONS.length}`}
                 </span>
-                <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", color: "var(--accent)" }}>{Math.round(progress)}%</span>
+                <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "var(--accent)" }}>{Math.round(progress)}%</span>
               </div>
               <div style={{ height: 2, background: "rgba(var(--ink-rgb),0.06)", borderRadius: 999, overflow: "hidden" }}>
                 <motion.div
@@ -263,7 +263,7 @@ export default function ImpressionsAudit() {
               >
                 <div style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--ink-rgb),0.08)", borderRadius: 20, overflow: "hidden" }}>
                   <div style={{ padding: "1.25rem 2rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.06)", background: "rgba(var(--ink-rgb),0.02)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)" }}>
+                    <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)" }}>
                       Question {step + 1} of {QUESTIONS.length}
                     </span>
                     <div style={{ display: "flex", gap: "0.3rem" }}>
@@ -308,7 +308,7 @@ export default function ImpressionsAudit() {
                     {step > 0 && (
                       <button
                         onClick={() => setStep(s => s - 1)}
-                        style={{ marginTop: "1.5rem", fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)", background: "none", border: "none", cursor: "pointer" }}
+                        style={{ marginTop: "1.5rem", fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)", background: "none", border: "none", cursor: "pointer" }}
                       >
                         ← Back
                       </button>
@@ -327,7 +327,7 @@ export default function ImpressionsAudit() {
               >
                 {/* Score hero */}
                 <div style={{ background: "var(--bg-card)", border: `1px solid ${label.color}22`, borderRadius: 20, padding: "3rem 2rem", textAlign: "center" }}>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.5rem" }}>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.5rem" }}>
                     Your First Impressions Score
                   </div>
                   <motion.div
@@ -346,7 +346,7 @@ export default function ImpressionsAudit() {
                 {/* Gaps */}
                 {weakGaps.length > 0 && (
                   <div style={{ background: "var(--bg-card)", border: "1px solid rgba(255,100,100,0.1)", borderRadius: 20, padding: "2rem" }}>
-                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#ff6b6b", marginBottom: "1.5rem" }}>What&apos;s Costing You Clients</div>
+                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#ff6b6b", marginBottom: "1.5rem" }}>What&apos;s Costing You Clients</div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                       {weakGaps.map(g => (
                         <div key={g.title} style={{ background: "rgba(var(--ink-rgb),0.02)", border: "1px solid rgba(var(--ink-rgb),0.06)", borderRadius: 12, padding: "1.25rem 1.5rem" }}>

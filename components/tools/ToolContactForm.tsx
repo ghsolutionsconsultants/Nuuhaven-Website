@@ -104,7 +104,7 @@ function FormContent({ toolName, toolSummary, summaryLabel, onReset }: Omit<Tool
             }}>
               <span style={{ color: "var(--accent)", fontSize: "0.7rem" }}>◆</span>
               <div>
-                <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.55rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.25rem" }}>Your {toolName} Results</div>
+                <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.25rem" }}>Your {toolName} Results</div>
                 <div style={{ color: "var(--accent)", fontSize: "0.82rem", fontWeight: 600 }}>{summaryLabel}</div>
               </div>
             </div>
@@ -119,7 +119,7 @@ function FormContent({ toolName, toolSummary, summaryLabel, onReset }: Omit<Tool
                 { id: "company", label: "Business Name", type: "text", required: false, placeholder: "Your Business" },
               ].map(f => (
                 <div key={f.id}>
-                  <label style={{ display: "block", fontSize: "0.62rem", color: "var(--text-muted)", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "0.4rem" }}>
+                  <label style={{ display: "block", fontSize: "0.7rem", color: "var(--text-muted)", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "0.4rem" }}>
                     {f.label}
                   </label>
                   <input
@@ -137,7 +137,7 @@ function FormContent({ toolName, toolSummary, summaryLabel, onReset }: Omit<Tool
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "0.62rem", color: "var(--text-muted)", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "0.4rem" }}>
+              <label style={{ display: "block", fontSize: "0.7rem", color: "var(--text-muted)", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "0.4rem" }}>
                 Anything else to add? (optional)
               </label>
               <textarea
@@ -184,7 +184,7 @@ function FormContent({ toolName, toolSummary, summaryLabel, onReset }: Omit<Tool
                 <button
                   type="button"
                   onClick={() => { onReset?.(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                  style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.2)", background: "none", border: "none", cursor: "pointer" }}
+                  style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.2)", background: "none", border: "none", cursor: "pointer" }}
                 >
                   ↺ Start Over
                 </button>

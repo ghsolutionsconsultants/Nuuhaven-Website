@@ -155,10 +155,10 @@ export default function BusinessAssessment() {
           {/* Progress bar */}
           <div style={{ marginBottom: "2.5rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem" }}>
-              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)" }}>
+              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)" }}>
                 {complete ? "Assessment Complete" : `Question ${step + 1} of ${QUESTIONS.length}`}
               </span>
-              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", color: "var(--accent)" }}>
+              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "var(--accent)" }}>
                 {Math.round(progress)}%
               </span>
             </div>
@@ -185,9 +185,9 @@ export default function BusinessAssessment() {
                   <div style={{ padding: "1.25rem 2rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.06)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(var(--ink-rgb),0.02)" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
                       <span style={{ color: "var(--accent)", fontSize: "0.9rem" }}>{CATEGORY_ICONS[currentCategory]}</span>
-                      <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)" }}>{currentCategory}</span>
+                      <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)" }}>{currentCategory}</span>
                     </div>
-                    <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", color: "rgba(var(--ink-rgb),0.25)", letterSpacing: "0.08em" }}>
+                    <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.25)", letterSpacing: "0.08em" }}>
                       {categoryStep} of {categoryQuestions.length} in this section
                     </span>
                   </div>
@@ -221,7 +221,7 @@ export default function BusinessAssessment() {
                     {step > 0 && (
                       <button
                         onClick={() => setStep((s) => s - 1)}
-                        style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)", background: "none", border: "none", cursor: "pointer" }}
+                        style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)", background: "none", border: "none", cursor: "pointer" }}
                       >
                         ← Back
                       </button>
@@ -246,7 +246,7 @@ export default function BusinessAssessment() {
               >
                 {/* Score hero */}
                 <div style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--ink-rgb),0.08)", borderRadius: 20, padding: "3rem 2rem", textAlign: "center" }}>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.5rem" }}>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.5rem" }}>
                     Your Business Presence Score
                   </div>
                   <motion.div
@@ -272,7 +272,7 @@ export default function BusinessAssessment() {
 
                 {/* Category breakdown */}
                 <div style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--ink-rgb),0.08)", borderRadius: 20, padding: "2rem" }}>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.75rem" }}>Category Breakdown</div>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1.75rem" }}>Category Breakdown</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
                     {CATEGORIES.map((cat) => {
                       const score = getCategoryScore(answers, cat);
@@ -303,7 +303,7 @@ export default function BusinessAssessment() {
                 {/* Priority gaps */}
                 {QUESTIONS.filter((q) => answers[q.id] !== "yes").length > 0 && (
                   <div style={{ background: "var(--bg-card)", border: "1px solid rgba(255,100,100,0.12)", borderRadius: 20, padding: "2rem" }}>
-                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#ff6b6b", marginBottom: "1.5rem" }}>Priority Gaps</div>
+                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#ff6b6b", marginBottom: "1.5rem" }}>Priority Gaps</div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                       {QUESTIONS.filter((q) => answers[q.id] !== "yes").slice(0, 5).map((q) => (
                         <div key={q.id} style={{ display: "flex", alignItems: "flex-start", gap: "0.875rem", padding: "0.875rem 1rem", background: "rgba(var(--ink-rgb),0.02)", borderRadius: 10, border: "1px solid rgba(var(--ink-rgb),0.05)" }}>
@@ -312,7 +312,7 @@ export default function BusinessAssessment() {
                           </span>
                           <div style={{ flex: 1 }}>
                             <span style={{ fontSize: "0.78rem", color: "rgba(var(--ink-rgb),0.55)", lineHeight: 1.6 }}>{q.text}</span>
-                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", color: answers[q.id] === "partial" ? "var(--orange-ink)" : "var(--red-ink)", marginTop: "0.25rem", letterSpacing: "0.06em" }}>
+                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: answers[q.id] === "partial" ? "var(--orange-ink)" : "var(--red-ink)", marginTop: "0.25rem", letterSpacing: "0.06em" }}>
                               {answers[q.id] === "partial" ? "PARTIALLY IN PLACE" : "NOT YET IN PLACE"}
                             </div>
                           </div>
@@ -325,7 +325,7 @@ export default function BusinessAssessment() {
                 {/* ── Inline advisory ── */}
                 {complete && (
                   <div style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--accent-rgb),0.12)", borderRadius: 20, padding: "2rem" }}>
-                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1.125rem" }}>
+                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1.125rem" }}>
                       What This Means For Your Business
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
@@ -342,7 +342,7 @@ export default function BusinessAssessment() {
 
                 {/* Download report */}
                 <div style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--ink-rgb),0.08)", borderRadius: 20, padding: "1.5rem 2rem" }}>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.625rem" }}>Your Full Report</div>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.625rem" }}>Your Full Report</div>
                   <p style={{ fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.5)", lineHeight: 1.7, marginBottom: "1.25rem" }}>
                     Download a detailed PDF report with your full breakdown, gap analysis, priority recommendations, and estimated investment to close each gap.
                   </p>

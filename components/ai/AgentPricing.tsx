@@ -25,7 +25,7 @@ export default function AgentPricing({ only }: { only?: string }) {
             {yearly ? <><b>{rands(BUNDLE.annual)}</b><span>/year</span></> : <><b>{rands(BUNDLE.monthly)}</b><span>/month</span></>}
           </div>
           <p className="pr-note">{yearly ? `Works out to ${rands(BUNDLE.annual / 12)} a month · no setup fees` : `Save on three separate plans · setup fees halved`}</p>
-          <ul><li>Pick any three: LinkedIn, social media, marketing, sales, customer service or admin</li><li>One onboarding, one monthly review</li><li>Agents share what they learn about your business</li></ul>
+          <ul><li>Pick any three: sales outreach, LinkedIn, social media, marketing, sales, customer service or admin</li><li>One onboarding, one monthly review</li><li>Agents share what they learn about your business</li></ul>
           <Link href="/contact?service=AI%20Agents" className="ai-btn">Build my AI team →</Link>
         </div>
       </div>

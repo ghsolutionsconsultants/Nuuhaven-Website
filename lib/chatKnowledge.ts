@@ -44,6 +44,7 @@ export type Entry = {
 };
 
 const L = (label: string, to: string): ChatLink => ({ label, to });
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 
 const campaignOn = () => Date.now() < new Date(CAMPAIGN.ends).getTime();
 const campaignLine = () =>
@@ -113,7 +114,7 @@ const TOPICS: Entry[] = [
     keywords: ["*services", "*service", "*offer", "*offering", "*what do you do", "*what can you do", "help with", "solutions", "provide", "do you do", "products"],
     text: ["Nuuhaven builds:"],
     bullets: [
-      "AI agents that do real work: LinkedIn, social media, marketing, sales and leads, customer service, and admin and documents",
+      "AI agents that do real work: sales outreach, LinkedIn, social media, marketing, sales and leads, customer service, and admin and documents",
       "AI apps and AI software and automation",
       `Custom websites, from ${rands(WEBSITE_FROM)}, and online stores`,
       "Brand identity, company profiles, proposals and marketing assets",
@@ -128,7 +129,7 @@ const TOPICS: Entry[] = [
     keywords: ["*ai", "*agent", "*agents", "*ai agent", "*ai agents", "*automation", "*automate", "artificial intelligence", "chatgpt", "bot", "chatbot", "ai apps", "ai software", "what can an ai agent do"],
     text: [
       "An AI agent is software that understands requests in everyday language and then takes action, such as booking an appointment, preparing a quote or updating a record, using the tools and information you connect it to. It hands over to a person when it should.",
-      "We build six agents:",
+      `We build ${NUMBER_WORDS[AGENTS.length] || AGENTS.length} agents:`,
     ],
     bullets: AGENTS.map((a) => `${a.name}: ${a.tagline}`),
     links: [L("See the agents at work", "/ai")],
@@ -338,10 +339,11 @@ const TOPICS: Entry[] = [
 
 // ── Generated: one entry per AI agent ───────────────────────────────────────
 const AGENT_TERMS: Record<string, string[]> = {
+  "sales-outreach-agent": ["*cold email", "*cold emails", "*cold emailing", "*outreach", "*prospecting", "*prospects", "*new clients", "*find clients", "*find customers", "*lead generation", "*pipeline"],
   "linkedin-agent": ["*linkedin", "*linkedin posts", "*linkedin content", "carousel"],
   "social-media-agent": ["*social media", "*instagram", "*facebook", "*tiktok", "*posts", "*socials"],
   "marketing-agent": ["*marketing agent", "*campaigns", "*email marketing", "*newsletter", "ads", "google ads"],
-  "sales-agent": ["*sales", "*leads", "*lead", "*crm", "*follow up", "*follow-ups", "prospects", "lead generation"],
+  "sales-agent": ["*sales", "*leads", "*lead", "*crm", "*follow up", "*follow-ups", "*enquiries", "*inbound"],
   "customer-service-agent": ["*customer service", "*customer support", "*support agent", "*bookings", "*appointments", "*reminders", "*faq bot", "answer customers", "answering customers", "website chat"],
   "admin-agent": ["*admin", "*invoices", "*paperwork", "*data capture", "*documents agent", "*xero", "*sage", "*quickbooks", "bookkeeping", "filing"],
 };

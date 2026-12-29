@@ -159,7 +159,7 @@ export default function Footer() {
               style={{
                 color: "rgba(var(--ink-rgb),0.28)",
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.62rem",
+                fontSize: "0.7rem",
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 marginBottom: "1.25rem",
@@ -194,7 +194,7 @@ export default function Footer() {
               style={{
                 color: "rgba(var(--ink-rgb),0.28)",
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.62rem",
+                fontSize: "0.7rem",
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 marginBottom: "1.25rem",
@@ -229,7 +229,7 @@ export default function Footer() {
               style={{
                 color: "rgba(var(--ink-rgb),0.28)",
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.62rem",
+                fontSize: "0.7rem",
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 marginBottom: "1.25rem",
@@ -271,7 +271,7 @@ export default function Footer() {
               style={{
                 color: "var(--accent)",
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.62rem",
+                fontSize: "0.7rem",
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 marginBottom: "0.75rem",
@@ -290,7 +290,7 @@ export default function Footer() {
                 gap: "0.4rem",
                 color: "var(--accent)",
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.65rem",
+                fontSize: "0.7rem",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 textDecoration: "none",
@@ -318,7 +318,7 @@ export default function Footer() {
               </div>
             </div>
             <div>
-              <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--warn)", marginBottom: "0.75rem", fontWeight: 700 }}>
+              <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--warn)", marginBottom: "0.75rem", fontWeight: 700 }}>
                 Conflict of Interest Notice
               </div>
               <p style={{ color: "rgba(var(--ink-rgb),0.45)", fontSize: "0.78rem", lineHeight: 1.85, maxWidth: "72rem" }}>
@@ -345,7 +345,7 @@ export default function Footer() {
             style={{
               color: "rgba(var(--ink-rgb),0.25)",
               fontFamily: "var(--font-geist-mono)",
-              fontSize: "0.65rem",
+              fontSize: "0.7rem",
               letterSpacing: "0.1em",
             }}
           >
@@ -358,7 +358,7 @@ export default function Footer() {
               style={{
                 color: "rgba(var(--ink-rgb),0.25)",
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.65rem",
+                fontSize: "0.7rem",
                 letterSpacing: "0.1em",
               }}
             >

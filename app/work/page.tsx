@@ -427,8 +427,8 @@ function ChipRail({ label, hint, items, active, onSelect }: {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 8 }}>
-        <span style={{ ...mono, fontSize: "0.6rem", color: "var(--accent)" }}>{label}</span>
-        <span style={{ ...mono, fontSize: "0.56rem", letterSpacing: "0.1em", color: "rgba(var(--ink-rgb),0.45)", textAlign: "right" }}>{hint}</span>
+        <span style={{ ...mono, fontSize: "0.7rem", color: "var(--accent)" }}>{label}</span>
+        <span style={{ ...mono, fontSize: "0.7rem", letterSpacing: "0.1em", color: "rgba(var(--ink-rgb),0.45)", textAlign: "right" }}>{hint}</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         {arrow(-1)}
@@ -471,21 +471,21 @@ function ProjectCard({ c, i, onOpen }: { c: Client; i: number; onOpen: () => voi
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }} />
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span className="lime-chip" style={{ ...mono, fontSize: "0.58rem", color: c.accent }}>{c.industry}</span>
-        <span style={{ ...mono, fontSize: "0.58rem", color: "rgba(var(--ink-rgb),0.3)" }}>{pad(i + 1)}</span>
+        <span className="lime-chip" style={{ ...mono, fontSize: "0.7rem", color: c.accent }}>{c.industry}</span>
+        <span style={{ ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.3)" }}>{pad(i + 1)}</span>
       </div>
       <h3 style={{ fontFamily: "var(--font-display, inherit)", fontSize: "clamp(1.5rem,4vw,2rem)", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.02em", margin: 0, color: "var(--text)" }}>{c.name}</h3>
       <p style={{ margin: 0, fontSize: "0.9rem", lineHeight: 1.55, color: "rgba(var(--ink-rgb),0.62)", maxWidth: "46ch" }}>{c.tagline}</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         {c.services.slice(0, 3).map(s => (
-          <span key={s} style={{ fontSize: "0.68rem", padding: "4px 10px", borderRadius: 999, border: "1px solid rgba(var(--ink-rgb),0.1)", color: "rgba(var(--ink-rgb),0.6)" }}>{s}</span>
+          <span key={s} style={{ fontSize: "0.7rem", padding: "4px 10px", borderRadius: 999, border: "1px solid rgba(var(--ink-rgb),0.1)", color: "rgba(var(--ink-rgb),0.6)" }}>{s}</span>
         ))}
-        {c.services.length > 3 && <span style={{ fontSize: "0.68rem", padding: "4px 10px", color: "rgba(var(--ink-rgb),0.4)" }}>+{c.services.length - 3}</span>}
+        {c.services.length > 3 && <span style={{ fontSize: "0.7rem", padding: "4px 10px", color: "rgba(var(--ink-rgb),0.4)" }}>+{c.services.length - 3}</span>}
       </div>
       <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, paddingTop: 14, borderTop: "1px solid rgba(var(--ink-rgb),0.07)" }}>
         <span style={{ fontWeight: 600, fontSize: "0.85rem", color: "var(--text)" }}>View case study <span style={{ color: c.accent }}>→</span></span>
         <a href={c.url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
-          style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.66rem", color: "rgba(var(--ink-rgb),0.5)", textDecoration: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "50%" }}>
+          style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.5)", textDecoration: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "50%" }}>
           {host} ↗
         </a>
       </div>
@@ -500,7 +500,7 @@ function LivePreview({ c, isMobile }: { c: Client; isMobile: boolean }) {
   const host = c.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const seg = (m: "shot" | "live", label: string) => (
     <button onClick={() => { setMode(m); if (m === "live") setLoaded(false); }} aria-pressed={mode === m}
-      style={{ padding: "5px 11px", borderRadius: 999, border: "none", cursor: "pointer", fontSize: "0.68rem", fontWeight: 600, whiteSpace: "nowrap",
+      style={{ padding: "5px 11px", borderRadius: 999, border: "none", cursor: "pointer", fontSize: "0.7rem", fontWeight: 600, whiteSpace: "nowrap",
         background: mode === m ? "var(--accent)" : "transparent", color: mode === m ? "#000" : "rgba(var(--ink-rgb),0.65)" }}>
       {label}
     </button>
@@ -534,7 +534,7 @@ function LivePreview({ c, isMobile }: { c: Client; isMobile: boolean }) {
             <div style={{ position: "absolute", inset: 0, zIndex: 1, display: "grid", placeItems: "center", background: "var(--surface)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/images/work/${c.id}.jpg`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", opacity: 0.35 }} />
-              <span style={{ position: "relative", ...mono, fontSize: "0.6rem", color: "#fff", background: "rgba(0,0,0,0.7)", padding: "8px 14px", borderRadius: 999 }}>Loading live site…</span>
+              <span style={{ position: "relative", ...mono, fontSize: "0.7rem", color: "#fff", background: "rgba(0,0,0,0.7)", padding: "8px 14px", borderRadius: 999 }}>Loading live site…</span>
             </div>
           )}
           <iframe src={c.url} title={`${c.name} live website`} onLoad={() => setLoaded(true)}
@@ -551,15 +551,15 @@ function CaseStudy({ c, list, onOpen, onClose, isMobile }: { c: Client; list: Cl
   const prev = list[(i - 1 + list.length) % list.length];
   const next = list[(i + 1) % list.length];
   const section: React.CSSProperties = { borderRadius: 16, border: "1px solid rgba(var(--ink-rgb),0.08)", background: "var(--surface)", padding: "clamp(1.25rem,3vw,1.75rem)" };
-  const h4: React.CSSProperties = { ...mono, fontSize: "0.6rem", color: c.accent, margin: "0 0 12px" };
+  const h4: React.CSSProperties = { ...mono, fontSize: "0.7rem", color: c.accent, margin: "0 0 12px" };
   return (
     <motion.div key={c.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
       <header style={{ padding: "clamp(1.5rem,4vw,3rem) 0 clamp(1.25rem,3vw,2rem)", display: "grid", gap: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
           <button onClick={onClose} style={{ background: "none", border: "none", color: "rgba(var(--ink-rgb),0.6)", cursor: "pointer", fontSize: "0.85rem", padding: "8px 0" }}>← All work</button>
-          <span style={{ ...mono, fontSize: "0.6rem", color: "rgba(var(--ink-rgb),0.4)" }}>{pad(i + 1)} / {pad(list.length)}</span>
+          <span style={{ ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.4)" }}>{pad(i + 1)} / {pad(list.length)}</span>
         </div>
-        <span className="lime-chip" style={{ ...mono, fontSize: "0.62rem", color: c.accent, width: "fit-content" }}>{c.industry}</span>
+        <span className="lime-chip" style={{ ...mono, fontSize: "0.7rem", color: c.accent, width: "fit-content" }}>{c.industry}</span>
         <h1 style={{ margin: 0, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 0.98, fontSize: "clamp(2.2rem,7vw,4.5rem)", color: "var(--text)", textWrap: "balance" as React.CSSProperties["textWrap"] }}>{c.name}</h1>
         <p style={{ margin: 0, fontSize: "clamp(1rem,2.4vw,1.2rem)", color: "rgba(var(--ink-rgb),0.65)", maxWidth: "52ch", lineHeight: 1.5 }}>{c.tagline}</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 6 }}>
@@ -603,8 +603,8 @@ function CaseStudy({ c, list, onOpen, onClose, isMobile }: { c: Client; list: Cl
               {c.colors.map((col, k) => (
                 <div key={col} style={{ flex: 1, minWidth: 0 }}>
                   <div data-keep-colors style={{ height: 48, borderRadius: 10, background: col, border: "1px solid rgba(var(--ink-rgb),0.12)" }} />
-                  <div style={{ fontSize: "0.68rem", marginTop: 6, color: "rgba(var(--ink-rgb),0.7)" }}>{c.colorNames[k]}</div>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", color: "rgba(var(--ink-rgb),0.4)" }}>{col}</div>
+                  <div style={{ fontSize: "0.7rem", marginTop: 6, color: "rgba(var(--ink-rgb),0.7)" }}>{c.colorNames[k]}</div>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.4)" }}>{col}</div>
                 </div>
               ))}
             </div>
@@ -616,7 +616,7 @@ function CaseStudy({ c, list, onOpen, onClose, isMobile }: { c: Client; list: Cl
         {[{ c: prev, l: "← Previous" }, { c: next, l: "Next →" }].map(({ c: x, l }, k) => (
           <button key={l} onClick={() => onOpen(x.id)}
             style={{ textAlign: k ? "right" : "left", cursor: "pointer", borderRadius: 16, border: "1px solid rgba(var(--ink-rgb),0.09)", background: `radial-gradient(100% 100% at ${k ? "100%" : "0%"} 0%, ${x.accent}22, transparent 60%), var(--surface)`, padding: "clamp(1rem,3vw,1.5rem)", color: "var(--text)", minWidth: 0 }}>
-            <div style={{ ...mono, fontSize: "0.56rem", color: "rgba(var(--ink-rgb),0.45)", marginBottom: 8 }}>{l}</div>
+            <div style={{ ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.45)", marginBottom: 8 }}>{l}</div>
             <div style={{ fontWeight: 700, fontSize: "clamp(0.95rem,2.6vw,1.3rem)", lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis" }}>{x.name}</div>
           </button>
         ))}
@@ -652,7 +652,7 @@ function Panel({ title, right, children, style }: { title: string; right?: React
   return (
     <section style={{ borderRadius: 16, border: "1px solid rgba(var(--ink-rgb),0.08)", background: "linear-gradient(180deg, rgba(var(--ink-rgb),0.025), rgba(var(--ink-rgb),0.01)), var(--surface)", padding: "1rem 1.1rem 1.15rem", minWidth: 0, ...style }}>
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 14 }}>
-        <span style={{ ...mono, fontSize: "0.58rem", color: "rgba(var(--ink-rgb),0.55)" }}>{title}</span>
+        <span style={{ ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.55)" }}>{title}</span>
         {right}
       </header>
       {children}
@@ -686,9 +686,9 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
     <div style={{ display: "grid", gap: 12 }}>
       {/* Status bar */}
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "0.65rem 1rem", borderRadius: 12, border: "1px solid rgba(var(--accent-rgb),0.2)", background: "rgba(var(--accent-rgb),0.04)" }}>
-        <span style={{ ...mono, fontSize: "0.6rem", color: "var(--accent)" }}>Nuuhaven · Command Centre</span>
+        <span style={{ ...mono, fontSize: "0.7rem", color: "var(--accent)" }}>Nuuhaven · Command Centre</span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, ...mono, fontSize: "0.56rem", color: "var(--live)" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, ...mono, fontSize: "0.7rem", color: "var(--live)" }}>
             <span className="live-dot" style={{ width: 7, height: 7, borderRadius: "50%", background: "#4ade80", boxShadow: "0 0 8px #4ade80" }} />All systems live
           </span>
           <LiveClock />
@@ -699,7 +699,7 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
       <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", gap: 12 }}>
         {kpis.map(k => (
           <div key={k.l} style={{ borderRadius: 14, border: "1px solid rgba(var(--ink-rgb),0.08)", background: "var(--surface)", padding: "0.95rem 1rem 1rem", minWidth: 0 }}>
-            <div style={{ ...mono, fontSize: "0.54rem", color: "rgba(var(--ink-rgb),0.5)" }}>{k.l}</div>
+            <div style={{ ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.5)" }}>{k.l}</div>
             <div style={{ fontWeight: 700, fontSize: "clamp(1.8rem,4vw,2.4rem)", lineHeight: 1.05, margin: "8px 0 4px", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>{k.v}</div>
             <div style={{ fontSize: "0.72rem", color: "rgba(var(--ink-rgb),0.45)", marginBottom: 10 }}>{k.sub}</div>
             <div style={{ height: 4, borderRadius: 4, background: "rgba(var(--ink-rgb),0.07)", overflow: "hidden" }}>
@@ -713,12 +713,12 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
       <div className="work-split-grid">
         {/* Timeline */}
         <Panel title="Project timeline · 2026" style={{ display: "flex", flexDirection: "column" }}
-          right={<span style={{ ...mono, fontSize: "0.54rem", color: "rgba(var(--ink-rgb),0.4)" }}>{isMobile ? "Tap a row" : "Click a row to open"}</span>}>
+          right={<span style={{ ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.4)" }}>{isMobile ? "Tap a row" : "Click a row to open"}</span>}>
           <div style={{ display: "grid", gridTemplateColumns: `${labelW}px 1fr`, alignItems: "end", marginBottom: 8 }}>
-            <span style={{ ...mono, fontSize: "0.5rem", color: "rgba(var(--ink-rgb),0.35)" }}>Client</span>
+            <span style={{ ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.35)" }}>Client</span>
             <div style={{ display: "grid", gridTemplateColumns: `repeat(${GANTT_SPAN}, 1fr)` }}>
               {MONTHS.map((m, i) => (
-                <span key={m} style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.52rem", color: "rgba(var(--ink-rgb),0.4)", textAlign: "center" }}>
+                <span key={m} style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.4)", textAlign: "center" }}>
                   {isMobile ? (i % 2 ? "" : m[0]) : m}
                 </span>
               ))}
@@ -742,7 +742,7 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
                   style={{ position: "relative", display: "grid", gridTemplateColumns: `${labelW}px 1fr`, alignItems: "center", background: "none", border: "none", borderTop: i ? "1px solid rgba(var(--ink-rgb),0.05)" : "none", padding: "0 0 0 4px", cursor: "pointer", color: "var(--text)", textAlign: "left", borderRadius: 6 }}>
                   <span style={{ minWidth: 0, paddingRight: 10 }}>
                     <span style={{ display: "block", fontSize: isMobile ? "0.72rem" : "0.8rem", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name}</span>
-                    <span style={{ display: "block", fontFamily: "var(--font-geist-mono)", fontSize: "0.55rem", color: "rgba(var(--ink-rgb),0.42)", marginTop: 2, letterSpacing: "0.04em" }}>Since {c.startDate.replace(" 20", " \u2019")}</span>
+                    <span style={{ display: "block", fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.42)", marginTop: 2, letterSpacing: "0.04em" }}>Since {c.startDate.replace(" 20", " \u2019")}</span>
                   </span>
                   <span style={{ position: "relative", height: "100%" }}>
                     <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
@@ -756,11 +756,11 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
             })}
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 14, marginTop: 14, flexWrap: "wrap" }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: "0.68rem", color: "rgba(var(--ink-rgb),0.55)" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.55)" }}>
               <span style={{ width: 20, height: 8, borderRadius: 4, background: "linear-gradient(90deg, rgba(var(--ink-rgb),0.7), rgba(var(--ink-rgb),0.2))" }} />
               Active retainer &middot; start to today
             </span>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, ...mono, fontSize: "0.54rem", color: "rgba(var(--ink-rgb),0.55)" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.55)" }}>
               <span style={{ width: 2, height: 12, borderRadius: 2, background: "var(--accent)", boxShadow: "0 0 8px rgba(var(--accent-rgb),0.6)" }} />Today
             </span>
           </div>
@@ -776,9 +776,9 @@ function CommandCentre({ onOpen, isMobile }: { onOpen: (id: string) => void; isM
                     <span style={{ width: 8, height: 8, borderRadius: "50%", background: f.accent, marginTop: 5 }} />
                     <span style={{ minWidth: 0 }}>
                       <span style={{ display: "block", fontSize: "0.8rem", lineHeight: 1.35 }}>{f.text}</span>
-                      <span style={{ display: "block", fontSize: "0.68rem", color: "rgba(var(--ink-rgb),0.45)", marginTop: 2 }}>{f.name}</span>
+                      <span style={{ display: "block", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.45)", marginTop: 2 }}>{f.name}</span>
                     </span>
-                    <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", color: "rgba(var(--ink-rgb),0.4)", whiteSpace: "nowrap", marginTop: 2 }}>{f.time}</span>
+                    <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.4)", whiteSpace: "nowrap", marginTop: 2 }}>{f.time}</span>
                   </button>
                 </li>
               ))}
@@ -819,7 +819,7 @@ function ProjectStatus({ c, isMobile }: { c: Client; isMobile: boolean }) {
     <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", gap: 1, borderRadius: 14, overflow: "hidden", border: "1px solid rgba(var(--ink-rgb),0.08)", background: "rgba(var(--ink-rgb),0.08)", marginBottom: 16 }}>
       {cells.map(x => (
         <div key={x.l} style={{ background: "var(--surface)", padding: "0.8rem 0.95rem", minWidth: 0 }}>
-          <div style={{ ...mono, fontSize: "0.52rem", color: "rgba(var(--ink-rgb),0.45)", marginBottom: 6 }}>{x.l}</div>
+          <div style={{ ...mono, fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.45)", marginBottom: 6 }}>{x.l}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: "0.82rem", fontWeight: 600, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {x.dot && <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#4ade80", boxShadow: "0 0 8px #4ade80", flexShrink: 0 }} />}
             {x.v}
@@ -862,7 +862,7 @@ export default function WorkPage() {
 
       {!current && (
         <section style={{ ...wrap, padding: `clamp(2.5rem,7vw,5rem) clamp(1rem,4vw,2.5rem) clamp(1.5rem,4vw,2.5rem)` }}>
-          <div style={{ ...mono, fontSize: "0.62rem", color: "var(--accent)", marginBottom: 14 }}>Portfolio</div>
+          <div style={{ ...mono, fontSize: "0.7rem", color: "var(--accent)", marginBottom: 14 }}>Portfolio</div>
           <h1 style={{ margin: 0, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1, fontSize: "clamp(2.2rem,7vw,4.8rem)", maxWidth: "16ch", textWrap: "balance" as React.CSSProperties["textWrap"] }}>
             Brands and websites we&apos;ve <span style={{ color: "var(--accent)" }}>built</span>.
           </h1>

@@ -68,7 +68,7 @@ export default function ReportModal({ isOpen, onClose, title, children }: Report
         }}
       >
         <div style={{ flex: "1 1 0", minWidth: 0 }}>
-          <div style={{ fontFamily: "var(--font-geist-mono, monospace)", fontSize: "0.52rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.3)", marginBottom: "0.15rem" }}>
+          <div style={{ fontFamily: "var(--font-geist-mono, monospace)", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.3)", marginBottom: "0.15rem" }}>
             Nuuhaven · Report
           </div>
           <div style={{ fontFamily: "var(--font-geist-mono, monospace)", fontSize: "0.7rem", color: "rgba(255,255,255,0.75)", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -80,7 +80,7 @@ export default function ReportModal({ isOpen, onClose, title, children }: Report
           <button
             type="button"
             onClick={() => window.print()}
-            style={{ height: 40, padding: "0 1.25rem", background: "#dfff00", color: "#000", border: "none", borderRadius: 8, cursor: "pointer", fontFamily: "var(--font-geist-mono, monospace)", fontSize: "0.65rem", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: "0.35rem", WebkitTapHighlightColor: "transparent" }}
+            style={{ height: 40, padding: "0 1.25rem", background: "#dfff00", color: "#000", border: "none", borderRadius: 8, cursor: "pointer", fontFamily: "var(--font-geist-mono, monospace)", fontSize: "0.7rem", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: "0.35rem", WebkitTapHighlightColor: "transparent" }}
           >
             ↓ Save as PDF
           </button>

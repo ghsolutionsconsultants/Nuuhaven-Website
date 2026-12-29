@@ -151,7 +151,7 @@ export default function CostEstimator() {
                 {selected.size > 0 && (
                   <button
                     onClick={() => setSelected(new Set())}
-                    style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", background: "none", border: "none", cursor: "pointer" }}
+                    style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", background: "none", border: "none", cursor: "pointer" }}
                   >
                     Clear all
                   </button>
@@ -202,7 +202,7 @@ export default function CostEstimator() {
                       >
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem", marginBottom: "0.75rem" }}>
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.55rem", letterSpacing: "0.12em", textTransform: "uppercase", color: isSelected ? "var(--accent)" : "rgba(var(--ink-rgb),0.25)", marginBottom: "0.3rem" }}>{service.category}</div>
+                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: isSelected ? "var(--accent)" : "rgba(var(--ink-rgb),0.25)", marginBottom: "0.3rem" }}>{service.category}</div>
                             <div style={{ fontWeight: 600, fontSize: "0.875rem", lineHeight: 1.3, color: "var(--text)" }}>{service.label}</div>
                             {service.subLabel && (
                               <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "0.25rem", lineHeight: 1.4 }}>{service.subLabel}</div>
@@ -225,7 +225,7 @@ export default function CostEstimator() {
                             {service.baseMin === service.baseMax ? formatZAR(service.baseMin) : <>{formatZAR(service.baseMin)} – {formatZAR(service.baseMax)}</>}
                           </div>
                           {service.id === "multi" && (
-                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.5rem", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.15rem 0.4rem", borderRadius: 3, flexShrink: 0 }}>
+                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.15rem 0.4rem", borderRadius: 3, flexShrink: 0 }}>
                               Most popular
                             </div>
                           )}
@@ -238,7 +238,7 @@ export default function CostEstimator() {
 
               {/* Guide note */}
               <div style={{ marginTop: "2rem", padding: "1.25rem 1.5rem", background: "rgba(var(--ink-rgb),0.02)", border: "1px solid rgba(var(--ink-rgb),0.06)", borderRadius: 12 }}>
-                <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)", marginBottom: "0.75rem" }}>How to use this tool</div>
+                <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)", marginBottom: "0.75rem" }}>How to use this tool</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                   {[
                     "Select every service you think you might need — you can always narrow it down later.",
@@ -247,7 +247,7 @@ export default function CostEstimator() {
                     "When you're happy with the scope, click 'Get An Exact Quote' to kick off a real conversation.",
                   ].map((tip, i) => (
                     <div key={i} style={{ display: "flex", gap: "0.625rem", alignItems: "flex-start" }}>
-                      <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", color: "var(--accent)", flexShrink: 0, marginTop: "0.1rem" }}>0{i + 1}</span>
+                      <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "var(--accent)", flexShrink: 0, marginTop: "0.1rem" }}>0{i + 1}</span>
                       <span style={{ fontSize: "0.78rem", color: "rgba(var(--ink-rgb),0.4)", lineHeight: 1.6 }}>{tip}</span>
                     </div>
                   ))}
@@ -259,7 +259,7 @@ export default function CostEstimator() {
             <div style={{ position: isMobile ? "static" : "sticky", top: 88 }}>
               <div style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--ink-rgb),0.09)", borderRadius: 16, overflow: "hidden" }}>
                 <div style={{ padding: "1.25rem 1.5rem", borderBottom: "1px solid rgba(var(--ink-rgb),0.06)", background: "rgba(var(--accent-rgb),0.03)" }}>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)" }}>Project Summary</div>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)" }}>Project Summary</div>
                 </div>
 
                 <div style={{ padding: "1.5rem" }}>
@@ -286,7 +286,7 @@ export default function CostEstimator() {
                       >
                         {/* Investment */}
                         <div style={{ padding: "1.25rem", background: "rgba(var(--accent-rgb),0.05)", border: "1px solid rgba(var(--accent-rgb),0.15)", borderRadius: 12 }}>
-                          <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)", marginBottom: "0.75rem" }}>Investment Range</div>
+                          <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)", marginBottom: "0.75rem" }}>Investment Range</div>
                           <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "1.75rem", fontWeight: 900, color: "var(--accent)", lineHeight: 1, marginBottom: "0.3rem" }}>{formatZAR(totalMin)}</div>
                           <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.4)" }}>to {formatZAR(totalMax)}</div>
                         </div>
@@ -295,8 +295,8 @@ export default function CostEstimator() {
                         {campaign && (
                           <div className="festive-quote" style={{ padding: "1.1rem 1.25rem", borderRadius: 12, border: "1px solid rgba(214,40,57,0.35)", background: "linear-gradient(135deg, rgba(214,40,57,0.12), rgba(22,120,74,0.10))" }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: "0.6rem" }}>
-                              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.56rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--festive-red-ink)" }}>🎁 {CAMPAIGN.name}</span>
-                              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.56rem", letterSpacing: "0.1em", color: "rgba(var(--ink-rgb),0.5)" }}>−10%</span>
+                              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--festive-red-ink)" }}>🎁 {CAMPAIGN.name}</span>
+                              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", color: "rgba(var(--ink-rgb),0.5)" }}>−10%</span>
                             </div>
                             <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "1.35rem", fontWeight: 900, color: "var(--text)", lineHeight: 1.1 }}>
                               {formatZAR(festivePrice(totalMin))} <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "rgba(var(--ink-rgb),0.5)" }}>to {formatZAR(festivePrice(totalMax))}</span>
@@ -313,26 +313,26 @@ export default function CostEstimator() {
                         {/* Timeline + Complexity */}
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
                           <div style={{ padding: "1rem", background: "rgba(var(--ink-rgb),0.03)", border: "1px solid rgba(var(--ink-rgb),0.07)", borderRadius: 10 }}>
-                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.55rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.5rem" }}>Timeline</div>
+                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.5rem" }}>Timeline</div>
                             <div style={{ fontWeight: 800, fontSize: "1.4rem", fontFamily: "var(--font-geist-mono)", color: "var(--text)", lineHeight: 1 }}>{totalWeeks}</div>
                             <div style={{ fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.35)", marginTop: "0.2rem" }}>week{totalWeeks !== 1 ? "s" : ""}</div>
                           </div>
                           <div style={{ padding: "1rem", background: "rgba(var(--ink-rgb),0.03)", border: "1px solid rgba(var(--ink-rgb),0.07)", borderRadius: 10 }}>
-                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.55rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.5rem" }}>Complexity</div>
+                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.5rem" }}>Complexity</div>
                             <div style={{ fontWeight: 700, fontSize: "0.82rem", color: COMPLEXITY_COLORS[complexityLevel] || "var(--accent)", lineHeight: 1.2 }}>{COMPLEXITY_LABELS[complexityLevel] || "Custom"}</div>
                           </div>
                         </div>
 
                         {/* Selected list */}
                         <div>
-                          <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.875rem" }}>
+                          <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.875rem" }}>
                             Included ({selectedServices.length})
                           </div>
                           <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                             {selectedServices.map((s) => (
                               <div key={s.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
                                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flex: 1, minWidth: 0 }}>
-                                  <span style={{ color: "var(--accent)", fontSize: "0.65rem", flexShrink: 0 }}>✓</span>
+                                  <span style={{ color: "var(--accent)", fontSize: "0.7rem", flexShrink: 0 }}>✓</span>
                                   <span style={{ fontSize: "0.78rem", color: "rgba(var(--ink-rgb),0.55)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label}</span>
                                 </div>
                                 <button
@@ -349,7 +349,7 @@ export default function CostEstimator() {
                         {/* ── Inline advisory ── */}
                         {advisoryLine1 && (
                           <div style={{ padding: "1.125rem 1.25rem", background: "rgba(var(--accent-rgb),0.03)", border: "1px solid rgba(var(--accent-rgb),0.12)", borderRadius: 10 }}>
-                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.52rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.625rem" }}>
+                            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.625rem" }}>
                               Our Take
                             </div>
                             <p style={{ fontSize: "0.75rem", color: "rgba(var(--ink-rgb),0.55)", lineHeight: 1.8, margin: "0 0 0.625rem" }}>{advisoryLine1}</p>

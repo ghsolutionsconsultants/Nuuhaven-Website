@@ -310,10 +310,10 @@ export default function SolutionFinder() {
           {/* Progress */}
           <div style={{ marginBottom: "2.5rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem" }}>
-              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)" }}>
+              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)" }}>
                 {complete ? "Complete" : `Question ${step + 1} of ${QUESTIONS.length}`}
               </span>
-              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", color: "var(--accent)" }}>
+              <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "var(--accent)" }}>
                 {Math.round(progress)}%
               </span>
             </div>
@@ -343,7 +343,7 @@ export default function SolutionFinder() {
                     )}
                     {question.type === "multi" && (
                       <div style={{ display: "inline-flex", marginTop: "0.75rem", padding: "0.3rem 0.75rem", background: "rgba(255,149,0,0.1)", border: "1px solid rgba(255,149,0,0.25)", borderRadius: 999 }}>
-                        <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#ff9500" }}>Select all that apply</span>
+                        <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#ff9500" }}>Select all that apply</span>
                       </div>
                     )}
                   </div>
@@ -380,7 +380,7 @@ export default function SolutionFinder() {
                             </div>
                             {isSelected && (
                               <div style={{ width: 18, height: 18, borderRadius: 4, background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                                <span style={{ fontSize: "0.6rem", fontWeight: 900, color: "#000" }}>✓</span>
+                                <span style={{ fontSize: "0.7rem", fontWeight: 900, color: "#000" }}>✓</span>
                               </div>
                             )}
                           </div>
@@ -403,7 +403,7 @@ export default function SolutionFinder() {
                     {step > 0 && (
                       <button
                         onClick={() => setStep((s) => s - 1)}
-                        style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.65rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", background: "none", border: "none", cursor: "pointer", transition: "color 0.2s" }}
+                        style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", background: "none", border: "none", cursor: "pointer", transition: "color 0.2s" }}
                         data-cursor="BACK"
                       >
                         ← Back
@@ -429,11 +429,11 @@ export default function SolutionFinder() {
                 <div style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--ink-rgb),0.08)", borderRadius: 20, overflow: "hidden" }}>
                   {/* Result header */}
                   <div style={{ padding: "2rem 2.5rem", background: "rgba(var(--accent-rgb),0.04)", borderBottom: "1px solid rgba(var(--accent-rgb),0.1)" }}>
-                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.75rem" }}>Your Recommended Solution</div>
+                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.75rem" }}>Your Recommended Solution</div>
                     <h2 style={{ fontSize: "2rem", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: "0.5rem" }}>{recommendation?.name}</h2>
                     {recommendation?.badge && (
                       <div style={{ display: "inline-flex", padding: "0.3rem 0.875rem", background: "rgba(var(--accent-rgb),0.1)", border: "1px solid rgba(var(--accent-rgb),0.25)", borderRadius: 999 }}>
-                        <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--accent)" }}>{recommendation.badge}</span>
+                        <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--accent)" }}>{recommendation.badge}</span>
                       </div>
                     )}
                   </div>
@@ -442,14 +442,14 @@ export default function SolutionFinder() {
                     <p style={{ fontSize: "0.9375rem", color: "rgba(var(--ink-rgb),0.65)", lineHeight: 1.85, marginBottom: "2rem" }}>{recommendation?.desc}</p>
 
                     <div style={{ marginBottom: "2rem" }}>
-                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1rem" }}>What&apos;s Included</div>
+                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "1rem" }}>What&apos;s Included</div>
                       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                         {recommendation?.services.map((s) => {
                           const cost = SERVICE_COSTS[s];
                           return (
                             <div key={s} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", padding: "0.875rem 1rem", background: "rgba(var(--ink-rgb),0.03)", border: "1px solid rgba(var(--ink-rgb),0.06)", borderRadius: 8 }}>
                               <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
-                                <span style={{ color: "var(--accent)", fontSize: "0.65rem", flexShrink: 0 }}>✓</span>
+                                <span style={{ color: "var(--accent)", fontSize: "0.7rem", flexShrink: 0 }}>✓</span>
                                 <span style={{ fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.7)", lineHeight: 1.4 }}>{s}</span>
                               </div>
                               {cost && (
@@ -459,20 +459,20 @@ export default function SolutionFinder() {
                           );
                         })}
                       </div>
-                      <p style={{ fontSize: "0.68rem", color: "rgba(var(--ink-rgb),0.25)", marginTop: "0.75rem", fontStyle: "italic" }}>
+                      <p style={{ fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.25)", marginTop: "0.75rem", fontStyle: "italic" }}>
                         Indicative ranges only. Final pricing confirmed after discovery session. No total shown — each deliverable is scoped individually.
                       </p>
                     </div>
 
                     <div style={{ padding: "1.25rem 1.5rem", background: "rgba(var(--accent-rgb),0.04)", border: "1px solid rgba(var(--accent-rgb),0.15)", borderRadius: 12, marginBottom: "0" }}>
-                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.625rem" }}>Why This Fits You</div>
+                      <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.625rem" }}>Why This Fits You</div>
                       <p style={{ fontSize: "0.875rem", color: "rgba(var(--ink-rgb),0.6)", lineHeight: 1.8 }}>{recommendation?.why}</p>
                     </div>
 
                     {/* ── Inline advisory ── */}
                     {(stageAdvice || outcomeAdvice) && (
                       <div style={{ marginTop: "1.5rem", padding: "1.5rem", background: "rgba(var(--accent-rgb),0.03)", border: "1px solid rgba(var(--accent-rgb),0.12)", borderRadius: 12 }}>
-                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.55rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>What This Means For You</div>
+                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>What This Means For You</div>
                         <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                           {stageAdvice && <p style={{ fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.6)", lineHeight: 1.85, margin: 0 }}>{stageAdvice}</p>}
                           {outcomeAdvice && <p style={{ fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.6)", lineHeight: 1.85, margin: 0 }}>{outcomeAdvice}</p>}

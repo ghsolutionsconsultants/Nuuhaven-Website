@@ -18,7 +18,7 @@ const META = {
   title: "AI Agents, Websites & Branding in South Africa | Nuuhaven",
   description: "Nuuhaven builds AI agents, AI apps and custom websites for South African businesses, plus branding and company profiles. Book a free AI discovery call.",
   shareTitle: "Your next hire is an AI agent | Nuuhaven",
-  shareDescription: "AI agents that post on your LinkedIn, run your social media, answer customers and chase every lead. From R2,500 a month. Watch them work.",
+  shareDescription: "AI agents that post on your LinkedIn, run your social media, answer customers and chase every lead. From R1,500 a month. Watch them work.",
   image: "home-ai",
   imageAlt: "Nuuhaven: your next hire is an AI agent",
 };

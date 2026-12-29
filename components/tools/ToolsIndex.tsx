@@ -102,7 +102,7 @@ export default function ToolsIndex() {
                 { label: "No signup required", value: "Start immediately" },
               ].map(item => (
                 <div key={item.label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.875rem 1.25rem", background: "rgba(var(--ink-rgb),0.03)", borderRadius: 8, border: "1px solid rgba(var(--ink-rgb),0.06)" }}>
-                  <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.65rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)" }}>{item.label}</span>
+                  <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.35)" }}>{item.label}</span>
                   <span style={{ fontSize: "0.85rem", color: "var(--accent)", fontWeight: 600 }}>{item.value}</span>
                 </div>
               ))}
@@ -115,10 +115,10 @@ export default function ToolsIndex() {
       <section style={{ padding: "2.5rem 0", borderBottom: "1px solid rgba(var(--ink-rgb),0.05)" }}>
         <div className="section-inner" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 clamp(1.25rem, 4vw, 4rem)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
-            <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)" }}>Recommended order:</span>
+            <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.25)" }}>Recommended order:</span>
             {["Assessment", "Impressions Audit", "Solution Finder", "Cost Estimator"].map((t, i) => (
               <div key={t} style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "rgba(var(--ink-rgb),0.2)" }}>0{i + 1}</span>
+                <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.2)" }}>0{i + 1}</span>
                 <span style={{ fontSize: "0.82rem", color: i === 0 ? "var(--accent)" : "rgba(var(--ink-rgb),0.5)", fontWeight: i === 0 ? 600 : 400 }}>{t}</span>
                 {i < 3 && <span style={{ color: "rgba(var(--ink-rgb),0.15)", fontSize: "0.7rem" }}>→</span>}
               </div>
@@ -159,14 +159,14 @@ export default function ToolsIndex() {
                 {/* Left: icon + meta */}
                 <div>
                   <div style={{ fontSize: "2.5rem", color: "var(--accent)", marginBottom: "1.5rem", opacity: 0.9 }}>{tool.icon}</div>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.5rem" }}>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)", marginBottom: "0.5rem" }}>
                     Tool {tool.number}
                   </div>
                   <h2 style={{ fontSize: "1.25rem", fontWeight: 700, lineHeight: 1.2, marginBottom: "0.75rem", letterSpacing: "-0.01em" }}>{tool.title}</h2>
                   <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontStyle: "italic", lineHeight: 1.6, opacity: 0.85 }}>{tool.tagline}</p>
 
                   {tool.badge && (
-                    <div style={{ display: "inline-flex", marginTop: "1rem", padding: "0.3rem 0.75rem", borderRadius: 999, fontSize: "0.65rem", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.1em", textTransform: "uppercase", background: `${tool.badgeColor}18`, border: `1px solid ${tool.badgeColor}40`, color: tool.badgeColor }}>
+                    <div style={{ display: "inline-flex", marginTop: "1rem", padding: "0.3rem 0.75rem", borderRadius: 999, fontSize: "0.7rem", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.1em", textTransform: "uppercase", background: `${tool.badgeColor}18`, border: `1px solid ${tool.badgeColor}40`, color: tool.badgeColor }}>
                       {tool.badge}
                     </div>
                   )}
@@ -175,7 +175,7 @@ export default function ToolsIndex() {
                 {/* Middle: description + features */}
                 <div>
                   <p style={{ color: "rgba(var(--ink-rgb),0.65)", lineHeight: 1.9, fontSize: "0.9rem", marginBottom: "2rem" }}>{tool.desc}</p>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: "0.75rem" }}>
                     {tool.features.map(f => (
                       <div key={f.text} style={{ display: "flex", alignItems: "flex-start", gap: "0.625rem" }}>
                         <span style={{ color: "var(--accent)", fontSize: "0.7rem", marginTop: "0.1rem", flexShrink: 0 }}>✓</span>
@@ -185,7 +185,7 @@ export default function ToolsIndex() {
                   </div>
                   {tool.when && (
                     <div style={{ marginTop: "1.75rem", padding: "0.875rem 1.125rem", background: "rgba(var(--accent-rgb),0.04)", border: "1px solid rgba(var(--accent-rgb),0.12)", borderRadius: 8 }}>
-                      <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)" }}>When to use: </span>
+                      <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)" }}>When to use: </span>
                       <span style={{ fontSize: "0.82rem", color: "rgba(var(--ink-rgb),0.55)" }}>{tool.when}</span>
                     </div>
                   )}
@@ -201,7 +201,7 @@ export default function ToolsIndex() {
                   >
                     {tool.cta}
                   </Link>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.2)", textAlign: "center" }}>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.2)", textAlign: "center" }}>
                     Free · No signup
                   </div>
                 </div>
@@ -214,7 +214,7 @@ export default function ToolsIndex() {
       {/* Bottom CTA */}
       <section className="section" style={{ background: "var(--bg-secondary)" }}>
         <div className="section-inner" style={{ textAlign: "center" }}>
-          <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1.5rem" }}>Already know what you need?</div>
+          <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1.5rem" }}>Already know what you need?</div>
           <h2 className="display-xl" style={{ maxWidth: "18ch", margin: "0 auto 1.5rem" }}>
             Skip the Tools.<br />Start the Conversation.
           </h2>

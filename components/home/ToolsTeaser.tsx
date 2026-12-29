@@ -146,7 +146,7 @@ export default function ToolsTeaser() {
                   onClick={() => setExpanded(isOpen ? null : tool.id)}
                   data-cursor="EXPLORE"
                 >
-                  <span className="label-mono" style={{ color: "rgba(var(--accent-rgb),0.4)", fontSize: "0.65rem", flexShrink: 0 }}>
+                  <span className="label-mono" style={{ color: "rgba(var(--accent-rgb),0.4)", fontSize: "0.7rem", flexShrink: 0 }}>
                     {tool.number}
                   </span>
                   <span style={{ color: "var(--accent)", fontSize: "1.25rem", flexShrink: 0 }}>

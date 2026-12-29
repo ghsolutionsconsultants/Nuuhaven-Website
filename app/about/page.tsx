@@ -122,7 +122,7 @@ export default function AboutPage() {
                 <div style={{ display: "flex", alignItems: "baseline", gap: "0.625rem", flexWrap: "wrap", marginBottom: "0.4rem" }}>
                   <span style={{ fontWeight: 800, fontSize: "1rem", letterSpacing: "-0.01em" }}>nuuhaven</span>
                   <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.75rem", color: "rgba(var(--ink-rgb),0.4)", letterSpacing: "0.05em" }}>/njuːˈheɪvən/</span>
-                  <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.65rem", color: "var(--accent)", letterSpacing: "0.1em", textTransform: "uppercase" }}>noun</span>
+                  <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "var(--accent)", letterSpacing: "0.1em", textTransform: "uppercase" }}>noun</span>
                 </div>
                 <p style={{ color: "rgba(var(--ink-rgb),0.65)", fontSize: "0.85rem", lineHeight: 1.75, marginBottom: "0.625rem" }}>
                   A new place of safety, clarity, and professional refuge, a foundation built to protect and elevate a business&apos; identity in the world.
@@ -132,7 +132,7 @@ export default function AboutPage() {
                 </p>
                 <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
                   {["refuge", "foundation", "haven", "launchpad", "home"].map((s, i, arr) => (
-                    <span key={s} style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", color: "rgba(var(--ink-rgb),0.3)", letterSpacing: "0.08em" }}>
+                    <span key={s} style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.3)", letterSpacing: "0.08em" }}>
                       {s}{i < arr.length - 1 && <span style={{ color: "rgba(var(--ink-rgb),0.15)", marginLeft: "0.5rem" }}>·</span>}
                     </span>
                   ))}
@@ -159,9 +159,9 @@ export default function AboutPage() {
                   <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%)" }} />
                 </div>
                 <div style={{ padding: "1.375rem 1.375rem 1.625rem" }}>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.57rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.35rem" }}>Founder & Managing Director</div>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.35rem" }}>Founder & Managing Director</div>
                   <div style={{ fontWeight: 700, fontSize: "1.05rem", marginBottom: "0.35rem" }}>Tshepang Ramatsoma</div>
-                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.6rem", color: "rgba(var(--ink-rgb),0.35)", letterSpacing: "0.08em", marginBottom: "0.875rem" }}>Strategy & Transactions · Big 4 · Nuuhaven</div>
+                  <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", color: "rgba(var(--ink-rgb),0.35)", letterSpacing: "0.08em", marginBottom: "0.875rem" }}>Strategy & Transactions · Big 4 · Nuuhaven</div>
                   <p style={{ color: "var(--text-muted)", fontSize: "0.78rem", lineHeight: 1.8, marginBottom: "1.125rem" }}>
                     Strategist. Brand architect. Digital builder. BCom Honours, University of Pretoria. Advisor to founders navigating growth and market positioning.
                   </p>
@@ -170,11 +170,11 @@ export default function AboutPage() {
                       href="https://www.linkedin.com/in/tshepang-ramatsoma-8b0518260/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", fontFamily: "var(--font-geist-mono)", fontSize: "0.63rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", textDecoration: "none", padding: "0.45rem 0.875rem", border: "1px solid rgba(var(--accent-rgb),0.25)", borderRadius: 6, transition: "background 0.2s" }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", textDecoration: "none", padding: "0.45rem 0.875rem", border: "1px solid rgba(var(--accent-rgb),0.25)", borderRadius: 6, transition: "background 0.2s" }}
                     >
                       LinkedIn ↗
                     </a>
-                    <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", fontFamily: "var(--font-geist-mono)", fontSize: "0.63rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.45)", textDecoration: "none", padding: "0.45rem 0.875rem", border: "1px solid rgba(var(--ink-rgb),0.1)", borderRadius: 6, transition: "all 0.2s" }}>
+                    <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.45)", textDecoration: "none", padding: "0.45rem 0.875rem", border: "1px solid rgba(var(--ink-rgb),0.1)", borderRadius: 6, transition: "all 0.2s" }}>
                       Contact
                     </Link>
                   </div>
@@ -230,7 +230,7 @@ export default function AboutPage() {
                     background: step.highlight ? "var(--accent)" : "var(--bg-card)",
                     border: `1px solid ${step.highlight ? "var(--accent)" : "rgba(var(--ink-rgb),0.15)"}`,
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: "0.55rem",
+                    fontSize: "0.7rem",
                     color: step.highlight ? "#000" : "rgba(var(--ink-rgb),0.45)",
                     zIndex: 1, flexShrink: 0,
                   }}>
@@ -253,16 +253,16 @@ export default function AboutPage() {
                         <div>
                           {/* Tag + period */}
                           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.4rem", flexWrap: "wrap" }}>
-                            <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.14em", textTransform: "uppercase", color: step.highlight ? "var(--accent)" : "rgba(var(--ink-rgb),0.28)" }}>{step.period}</span>
+                            <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: step.highlight ? "var(--accent)" : "rgba(var(--ink-rgb),0.28)" }}>{step.period}</span>
                             <span style={{ width: 3, height: 3, borderRadius: "50%", background: "rgba(var(--ink-rgb),0.2)", display: "inline-block" }} />
-                            <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.1em", textTransform: "uppercase", color: step.highlight ? "rgba(var(--accent-rgb),0.7)" : "rgba(var(--ink-rgb),0.22)" }}>{step.tag}</span>
+                            <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", color: step.highlight ? "rgba(var(--accent-rgb),0.7)" : "rgba(var(--ink-rgb),0.22)" }}>{step.tag}</span>
                           </div>
                           {/* Title */}
                           <div style={{ fontWeight: 700, fontSize: "0.975rem", color: step.highlight ? "var(--accent)" : "var(--text)", marginBottom: "0.2rem" }}>{step.title}</div>
                           {/* Institution */}
-                          <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", letterSpacing: "0.08em", color: "rgba(var(--ink-rgb),0.3)" }}>{step.institution}</div>
+                          <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.08em", color: "rgba(var(--ink-rgb),0.3)" }}>{step.institution}</div>
                         </div>
-                        <span style={{ color: "rgba(var(--ink-rgb),0.25)", fontSize: "0.65rem", flexShrink: 0, paddingTop: "0.15rem" }}>
+                        <span style={{ color: "rgba(var(--ink-rgb),0.25)", fontSize: "0.7rem", flexShrink: 0, paddingTop: "0.15rem" }}>
                           {activeStep === i ? "▲" : "▼"}
                         </span>
                       </div>
@@ -315,7 +315,7 @@ export default function AboutPage() {
               <MagneticButton href="/contact" variant="accent">Book A Strategy Session →</MagneticButton>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: "1rem" }}>
               {ADVISORY.map((item, i) => (
                 <motion.div
                   key={item.title}

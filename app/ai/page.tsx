@@ -14,7 +14,7 @@ const META = {
   title: "AI Agents, AI Apps & Automation for SA Businesses | Nuuhaven",
   description: "Nuuhaven builds AI agents that answer customers, qualify leads, book appointments and handle admin, plus AI apps and automation for South African businesses.",
   shareTitle: "AI agents that work for your business, around the clock | Nuuhaven",
-  shareDescription: "LinkedIn, social media, marketing, sales, customer service and admin AI agents for South African businesses. Watch them work. From R2,500 a month.",
+  shareDescription: "LinkedIn, social media, marketing, sales, customer service and admin AI agents for South African businesses. Watch them work. From R1,500 a month.",
   image: "ai",
   imageAlt: "Nuuhaven AI solutions: AI agents, AI apps and automation",
 };
@@ -103,7 +103,7 @@ export default function AIPage() {
         <div className="ai-wrap">
           <div className="ai-kicker">Live demos</div>
           <h2 className="ai-h2">Watch AI agents at work.</h2>
-          <p className="ai-lede">Six agents, six real jobs. Pick one and watch it run from trigger to result, the way it would in your business.</p>
+          <p className="ai-lede">Seven agents, seven real jobs. Pick one and watch it run from trigger to result, the way it would in your business.</p>
           <AgentTheatre />
         </div>
       </section>

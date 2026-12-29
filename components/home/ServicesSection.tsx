@@ -88,9 +88,9 @@ function ServiceAccordion() {
                 {typeof s.icon === "string" ? s.icon : <span style={{ display: "inline-flex", transform: "scale(0.7)" }}>{s.icon}</span>}
               </span>
               <span style={{ minWidth: 0 }}>
-                <span className="label-mono" style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--accent)", fontSize: "0.56rem", marginBottom: 4 }}>
+                <span className="label-mono" style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--accent)", fontSize: "0.7rem", marginBottom: 4 }}>
                   <span>{s.sub}</span>
-                  {s.featured && <span style={{ fontSize: "0.46rem", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.12rem 0.4rem", borderRadius: 3, flexShrink: 0 }}>Flagship</span>}
+                  {s.featured && <span style={{ fontSize: "0.7rem", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.12rem 0.4rem", borderRadius: 3, flexShrink: 0 }}>Flagship</span>}
                 </span>
                 <span style={{ display: "block", fontWeight: 600, fontSize: "0.95rem", lineHeight: 1.35 }}>{s.title}</span>
               </span>
@@ -163,7 +163,7 @@ export default function ServicesSection() {
                     {s.icon}
                   </div>
                   {s.featured && (
-                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.5rem", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.2rem 0.55rem", borderRadius: 4 }}>
+                    <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, color: "#000", background: "var(--accent)", padding: "0.2rem 0.55rem", borderRadius: 4 }}>
                       Flagship
                     </div>
                   )}
@@ -197,7 +197,7 @@ export default function ServicesSection() {
             <span style={{ color: "var(--warn)", fontSize: "0.72rem", fontWeight: 900 }}>!</span>
           </div>
           <div>
-            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--warn)", marginBottom: "0.5rem", fontWeight: 700 }}>
+            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--warn)", marginBottom: "0.5rem", fontWeight: 700 }}>
               Conflict of Interest Notice
             </div>
             <p style={{ color: "rgba(var(--ink-rgb),0.4)", fontSize: "0.78rem", lineHeight: 1.85, margin: 0 }}>

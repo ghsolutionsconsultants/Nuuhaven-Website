@@ -29,7 +29,7 @@ export default function FloatingActions() {
   });
 
   return (
-    <div style={{
+    <div className="fa-stack" style={{
       position: "fixed",
       bottom: "1.75rem",
       right: "1.25rem",
@@ -42,6 +42,7 @@ export default function FloatingActions() {
       {/* Instagram — top of the stack */}
       <a
         href="https://www.instagram.com/nuuhaven"
+        className="fa-hide-sm"
         target="_blank"
         rel="noopener noreferrer"
         style={btnStyle("rgba(225,48,108,0.5)")}
@@ -76,6 +77,7 @@ export default function FloatingActions() {
       {/* Email */}
       <a
         href="mailto:tshepang@nuuhaven.com"
+        className="fa-hide-sm"
         style={btnStyle("rgba(var(--accent-rgb),0.3)")}
         title="Email us"
         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(var(--accent-rgb),0.08)"; (e.currentTarget as HTMLElement).style.transform = "scale(1.1)"; }}

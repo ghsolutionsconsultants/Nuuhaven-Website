@@ -176,6 +176,26 @@ function Result({ agent, n, p, fin, t }: { agent: Agent; n: number; p: number; f
           <div className={`r-mk-rep${on(5)}`}><b>Friday report</b>Ad B has the most clicks for the lowest cost. Move budget from A to B, and resend the newsletter to people who opened but did not buy.</div>
         </div>
       );
+    case "outreach":
+      return (
+        <div className="r-ou">
+          <div className={`r-ou-list${on(1)}`}>
+            <div className="r-ou-h"><b>New prospects</b><span>{n >= 1 ? "25 found" : "Searching…"}</span></div>
+            {[["Ridge Logistics", "Fleet of 40 trucks, no online quote form"], ["Bloom Dental Studio", "Two new branches, hiring a practice manager"], ["Apex Engineering", "Tendering for municipal work this quarter"]].map(([b, w], i) => (
+              <div key={b} className={`r-ou-row${n >= 2 ? " is-done" : ""}`} style={{ transitionDelay: `${i * 120}ms` }}><b>{b}</b><span>{n >= 2 ? w : "Researching…"}</span></div>
+            ))}
+          </div>
+          <div className={`r-ou-mail${on(3)}`}>
+            <div className="r-ou-meta"><span>From: lerato@summitadvisory.co.za</span><span>To: operations@ridgelogistics.co.za</span></div>
+            <b>Quote requests after hours at Ridge Logistics</b>
+            <p>Hi Sipho, I saw Ridge now runs 40 trucks across Gauteng, but quote requests still come in by phone only. We helped a similar fleet answer quotes within minutes, even at night. Worth a 15-minute call on Thursday?</p>
+            <em>Lerato · Summit Advisory · Reply &quot;no thanks&quot; and I will not email again.</em>
+            {n >= 4 && <span className="r-ou-sent">Sent · 25 of 25 personal emails</span>}
+          </div>
+          <div className={`r-msg r-msg--in${on(5)}`}>Hi Lerato, good timing. Thursday at 11:00 works for us. Sipho</div>
+          <div className={`r-sa-cal${on(5)}`}>Meeting booked · Thu 11:00 · Ridge Logistics</div>
+        </div>
+      );
     case "sales":
       return (
         <div className="r-sa">

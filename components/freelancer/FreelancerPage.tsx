@@ -85,7 +85,7 @@ const inputStyle: React.CSSProperties = {
 
 const labelStyle: React.CSSProperties = {
   display: "block",
-  fontSize: "0.62rem",
+  fontSize: "0.7rem",
   color: "rgba(var(--ink-rgb),0.35)",
   fontFamily: "var(--font-geist-mono)",
   letterSpacing: "0.14em",
@@ -95,7 +95,7 @@ const labelStyle: React.CSSProperties = {
 
 const sectionLabel: React.CSSProperties = {
   fontFamily: "var(--font-geist-mono)",
-  fontSize: "0.6rem",
+  fontSize: "0.7rem",
   letterSpacing: "0.2em",
   textTransform: "uppercase",
   color: "var(--accent)",
@@ -252,7 +252,7 @@ export default function FreelancerPage() {
                               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                                 {role.skills.map(skill => (
                                   <div key={skill} style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: "rgba(var(--ink-rgb),0.7)" }}>
-                                    <span style={{ color: "var(--accent)", fontSize: "0.6rem" }}>◆</span> {skill}
+                                    <span style={{ color: "var(--accent)", fontSize: "0.7rem" }}>◆</span> {skill}
                                   </div>
                                 ))}
                               </div>
@@ -438,7 +438,7 @@ export default function FreelancerPage() {
                     <div style={{ background: "rgba(var(--warn-rgb),0.04)", border: "1px solid rgba(var(--warn-rgb),0.2)", borderRadius: 10, padding: "1.125rem 1.375rem", marginBottom: "1.5rem", display: "flex", gap: "0.875rem", alignItems: "flex-start" }}>
                       <span style={{ color: "var(--warn)", fontSize: "0.72rem", fontWeight: 900, flexShrink: 0, marginTop: "0.1rem" }}>!</span>
                       <div>
-                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.58rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--warn)", marginBottom: "0.4rem", fontWeight: 700 }}>
+                        <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--warn)", marginBottom: "0.4rem", fontWeight: 700 }}>
                           Important Notice — AI Subscriptions &amp; Hardware
                         </div>
                         <p style={{ color: "rgba(var(--ink-rgb),0.5)", fontSize: "0.78rem", lineHeight: 1.8, margin: 0 }}>

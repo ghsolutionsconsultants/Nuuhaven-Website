@@ -202,7 +202,7 @@ export default function LoadingScreen() {
                     transition={{ duration: 1.0, delay: 0.5 + i * 0.25 }}
                     style={{
                       fontFamily: "monospace",
-                      fontSize: "0.52rem",
+                      fontSize: "0.7rem",
                       textTransform: "uppercase",
                       color: i === 1 ? "var(--accent)" : "rgba(255,255,255,0.6)",
                       marginBottom: "0.6rem",
@@ -302,7 +302,7 @@ export default function LoadingScreen() {
                   style={{
                     marginTop: "1.2rem",
                     fontFamily: "monospace",
-                    fontSize: "0.58rem",
+                    fontSize: "0.7rem",
                     letterSpacing: "0.32em",
                     textTransform: "uppercase",
                     color: "rgba(255,255,255,0.3)",
@@ -392,12 +392,12 @@ export default function LoadingScreen() {
                   {["Brand", "Presence", "Systems", "Strategy"].map((w, i) => (
                     <span key={w} className="flex items-center gap-6">
                       {i > 0 && (
-                        <span style={{ color: "var(--accent)", fontSize: "0.5rem" }}>◆</span>
+                        <span style={{ color: "var(--accent)", fontSize: "0.7rem" }}>◆</span>
                       )}
                       <span
                         style={{
                           fontFamily: "monospace",
-                          fontSize: "0.55rem",
+                          fontSize: "0.7rem",
                           letterSpacing: "0.25em",
                           textTransform: "uppercase",
                           color: "rgba(255,255,255,0.25)",
@@ -482,7 +482,7 @@ export default function LoadingScreen() {
                   transition={{ duration: 1.2, delay: 0.75, ease: "easeOut" }}
                   style={{
                     fontFamily: "monospace",
-                    fontSize: "0.62rem",
+                    fontSize: "0.7rem",
                     textTransform: "uppercase",
                     color: "var(--accent)",
                     textAlign: "center",
@@ -518,7 +518,7 @@ export default function LoadingScreen() {
                   style={{
                     marginTop: "0.75rem",
                     fontFamily: "monospace",
-                    fontSize: "0.5rem",
+                    fontSize: "0.7rem",
                     color: "rgba(255,255,255,0.2)",
                     letterSpacing: "0.25em",
                     textTransform: "uppercase",

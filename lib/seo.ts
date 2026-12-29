@@ -120,7 +120,7 @@ const organization = {
     areaServed: "ZA",
     availableLanguage: ["English"],
   },
-  knowsAbout: ["AI agents", "LinkedIn AI agents", "Social media AI agents", "AI marketing automation", "AI sales and lead agents", "WhatsApp AI customer service", "AI document automation", "AI apps", "Website design", "E-commerce websites", "Brand identity", "Company profiles", "Marketing assets", "LinkedIn page management"],
+  knowsAbout: ["AI agents", "AI sales outreach agents", "LinkedIn AI agents", "Social media AI agents", "AI marketing automation", "AI sales and lead agents", "WhatsApp AI customer service", "AI document automation", "AI apps", "Website design", "E-commerce websites", "Brand identity", "Company profiles", "Marketing assets", "LinkedIn page management"],
   sameAs: SOCIAL,
 };
 

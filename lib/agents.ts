@@ -3,7 +3,7 @@
 // the sitemap. Demo scripts use sample businesses (no real clients named).
 
 export const ABOUT_NUUHAVEN =
-  "Nuuhaven is a Johannesburg AI and digital studio. We build AI agents that do real work for South African businesses, answering customers, winning leads and running your LinkedIn and social media, and the websites and brands they run on.";
+  "Nuuhaven is a Johannesburg AI and digital studio. We build AI agents that do real work for South African businesses, finding new clients, answering customers and running your LinkedIn and social media, and the websites and brands they run on.";
 export const ABOUT_SHORT = "AI agents, websites and brands for South African businesses.";
 
 export type DemoStep = { tool: string; text: string };
@@ -18,7 +18,7 @@ export type Agent = {
   forWho: string[];
   trigger: string;
   steps: DemoStep[];
-  result: "linkedin" | "social" | "marketing" | "sales" | "support" | "admin";
+  result: "outreach" | "linkedin" | "social" | "marketing" | "sales" | "support" | "admin";
   faq: [string, string][];
   /** Pricing (rand). Annual = 10 x monthly (two months free) and no setup fee. */
   setup: number;
@@ -27,6 +27,42 @@ export type Agent = {
 };
 
 export const AGENTS: Agent[] = [
+  {
+    slug: "sales-outreach-agent",
+    name: "Sales Outreach Agent",
+    short: "Sales outreach",
+    tagline: "Cold emails that win you new clients, every week.",
+    summary:
+      "Runs your cold email outreach. It finds businesses that match your ideal customer, researches each one, writes a personal cold email about what it found, follows up politely and books meetings in your calendar, so your pipeline fills itself while you do the work.",
+    jobs: [
+      "Finds new businesses that match your ideal customer every week",
+      "Researches each one: their website, services, size and what they need",
+      "Writes a personal cold email for each prospect, never a template blast",
+      "Sends polite follow-ups to people who have not replied",
+      "Sends from your own mailbox at a steady, safe pace",
+      "Sorts replies, books meetings and stops the moment someone says no",
+    ],
+    connects: ["Your email (Microsoft 365, Google Workspace or your own domain)", "Google or Outlook calendar", "Your CRM or a simple Google Sheet", "LinkedIn and company websites for research"],
+    forWho: ["B2B service businesses", "Agencies and consultants", "Suppliers and manufacturers", "Software and IT companies"],
+    trigger: "Monday 06:00 · weekly prospecting run",
+    steps: [
+      { tool: "Find", text: "Finds 25 new businesses that match your ideal customer" },
+      { tool: "Research", text: "Reads each website and notes what they need" },
+      { tool: "Write", text: "Writes a personal cold email for each one, mentioning what it found" },
+      { tool: "Send", text: "Sends from your mailbox at a steady pace, each with an opt-out" },
+      { tool: "Book", text: "Two replies: books a meeting and logs both in your CRM" },
+    ],
+    result: "outreach",
+    faq: [
+      ["Is cold outreach legal in South Africa?", "We set the agent up with POPIA in mind: business contacts only, a clear opt-out in every message, your do-not-contact list respected and no further emails once someone says no. We take you through the rules for your industry in the discovery call."],
+      ["Will it send from my own email address?", "Yes. It sends from your mailbox on your domain, at a steady pace that protects your email reputation, and we set up the technical records (SPF, DKIM and DMARC) so your emails land in the inbox, not spam."],
+      ["Will the emails sound robotic?", "No. Each email is written for that business, using what the agent found on their website, in your voice. You approve the first batches before anything sends on its own."],
+      ["Who do the replies go to?", "Replies land in your own inbox. The agent sorts them, books meetings with interested prospects and flags anything that needs you."],
+    ],
+    setup: 2500,
+    monthly: 2500,
+    includes: ["Up to 300 new prospects researched and cold-emailed a month", "Personal cold emails and polite follow-ups", "Reply sorting and meeting booking", "Weekly pipeline report"],
+  },
   {
     slug: "linkedin-agent",
     name: "LinkedIn Agent",
@@ -57,8 +93,8 @@ export const AGENTS: Agent[] = [
       ["Will it sound like me?", "We set it up with your past posts, your website and a short voice guide, so drafts read like you. You can correct it and it learns your preferences."],
       ["Can it manage a company page and my personal profile?", "Yes. It can plan and draft for both, with separate voices for the company and for you."],
     ],
-    setup: 4500,
-    monthly: 3500,
+    setup: 1500,
+    monthly: 2000,
     includes: ["Up to 12 posts and 4 carousels a month", "Your company page and one personal profile", "Reply suggestions for comments and messages", "Weekly performance report"],
   },
   {
@@ -91,8 +127,8 @@ export const AGENTS: Agent[] = [
       ["Which platforms does it work with?", "Instagram, Facebook and TikTok, with LinkedIn covered by our LinkedIn Agent. We confirm the exact set in the discovery call."],
       ["What if someone complains in the comments?", "Complaints and sensitive messages are flagged to you straight away rather than answered automatically."],
     ],
-    setup: 4500,
-    monthly: 3500,
+    setup: 1500,
+    monthly: 2000,
     includes: ["Up to 3 platforms: Instagram, Facebook, TikTok", "Up to 20 posts a month, plus stories and Reel scripts", "Comment and DM replies, with complaints flagged to you", "Monthly growth report"],
   },
   {
@@ -125,8 +161,8 @@ export const AGENTS: Agent[] = [
       ["Do I need an existing customer list?", "No. It can run ads and content to build one, and it works with the list you have if you do."],
       ["How do I see results?", "A short weekly report by email or WhatsApp, in plain English, with the numbers that matter and what to do next."],
     ],
-    setup: 7500,
-    monthly: 4500,
+    setup: 2500,
+    monthly: 2500,
     includes: ["Up to 2 campaigns a month", "Email newsletters, ad copy and landing page headlines", "Subject line and ad testing", "Weekly report (ad spend billed separately)"],
   },
   {
@@ -159,8 +195,8 @@ export const AGENTS: Agent[] = [
       ["Does it work after hours?", "Yes. It answers 24/7, which is when many enquiries arrive and go cold."],
       ["Do I need a CRM?", "No. It can keep leads in a simple Google Sheet, or connect to the CRM you already use."],
     ],
-    setup: 9500,
-    monthly: 3500,
+    setup: 2500,
+    monthly: 2000,
     includes: ["Enquiries from your website, WhatsApp, email and social media", "Up to 500 leads a month", "Lead scoring and calendar booking", "Automatic follow-ups and CRM updates"],
   },
   {
@@ -193,8 +229,8 @@ export const AGENTS: Agent[] = [
       ["What if it does not know the answer?", "It says so and hands the conversation to your team, rather than guessing."],
       ["Which languages does it speak?", "English by default, and it can reply in other languages your customers use. We test the languages you need before launch."],
     ],
-    setup: 7500,
-    monthly: 2500,
+    setup: 2500,
+    monthly: 1500,
     includes: ["WhatsApp and website chat", "Up to 1,000 conversations a month", "Bookings, reminders and hand-over to your team", "WhatsApp message fees from Meta billed at cost"],
   },
   {
@@ -227,8 +263,8 @@ export const AGENTS: Agent[] = [
       ["Which systems does it work with?", "Common ones include Xero, Sage, QuickBooks, Excel and Google Sheets. We confirm your setup in the discovery call."],
       ["Is our financial data safe?", "It only gets access to the folders and systems it needs, and we design it with POPIA in mind."],
     ],
-    setup: 9500,
-    monthly: 3500,
+    setup: 2500,
+    monthly: 2000,
     includes: ["Up to 500 documents a month", "Capture into your accounting system or spreadsheet", "Checks, flags and filing", "Weekly summary"],
   },
 ];
@@ -250,14 +286,15 @@ export const AI_PROCESS: [string, string][] = [
    tools run about R500 to R2,500 a month with no custom build, agency
    WhatsApp automation about R1,500 to R5,000 a month, custom agent builds
    R20,000 to R150,000 upfront, social media management about R3,000 to
-   R9,000 a month. Nuuhaven sits between self-serve and custom agencies:
+   R9,000 a month, outsourced lead generation about R8,000 to R25,000 a
+   month. Nuuhaven sits between self-serve and custom agencies:
    a done-for-you agent with a small setup fee and a monthly subscription.
    Annual plans: pay for 10 months, get 12, and no setup fee. */
 export const ANNUAL_MONTHS = 10;
 export const MIN_TERM_MONTHS = 3;
 export const annual = (a: Pick<Agent, "monthly">) => a.monthly * ANNUAL_MONTHS;
 export const AGENTS_FROM = Math.min(...AGENTS.map((a) => a.monthly));
-export const BUNDLE = { name: "AI Team", agents: 3, monthly: 8900, annual: 8900 * ANNUAL_MONTHS };
+export const BUNDLE = { name: "AI Team", agents: 3, monthly: 4900, annual: 4900 * ANNUAL_MONTHS };
 export const rands = (n: number) => "R" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 export const AI_PRICE_FAQ: [string, string] = [

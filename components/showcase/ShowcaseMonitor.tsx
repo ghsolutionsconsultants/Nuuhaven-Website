@@ -103,7 +103,7 @@ export default function ShowcaseMonitor() {
                 style={{
                   background: "rgba(var(--ink-rgb),0.05)",
                   height: 22,
-                  fontSize: "0.65rem",
+                  fontSize: "0.7rem",
                   color: "var(--text-muted)",
                 }}
               >
@@ -116,7 +116,7 @@ export default function ShowcaseMonitor() {
                 rel="noopener noreferrer"
                 data-cursor="OPEN"
                 className="text-xs px-3 py-1 rounded transition-colors hover:text-white"
-                style={{ color: "var(--accent)", fontSize: "0.65rem", border: "1px solid rgba(var(--accent-rgb),0.3)" }}
+                style={{ color: "var(--accent)", fontSize: "0.7rem", border: "1px solid rgba(var(--accent-rgb),0.3)" }}
               >
                 Full Site ↗
               </a>

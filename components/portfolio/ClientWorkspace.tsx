@@ -245,7 +245,7 @@ export default function ClientWorkspace({ client }: { client: ClientData }) {
                       >
                         <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
                           style={{ background: "rgba(var(--accent-rgb),0.15)", border: "1px solid var(--accent)" }}>
-                          <span style={{ color: "var(--accent)", fontSize: "0.6rem" }}>✓</span>
+                          <span style={{ color: "var(--accent)", fontSize: "0.7rem" }}>✓</span>
                         </div>
                         <span style={{ color: "var(--text-muted)" }}>{o}</span>
                       </motion.div>
